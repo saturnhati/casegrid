@@ -1,0 +1,78 @@
+export const DIFFICULTIES = ['very easy', 'easy', 'medium', 'hard', 'expert'];
+
+export const FLOOR_PATTERNS = [
+  { id: 'plain', label: 'Plain' },
+  { id: 'checker', label: 'Checker' },
+  { id: 'planks', label: 'Planks' },
+  { id: 'tiles', label: 'Tiles' },
+  { id: 'dots', label: 'Dots' },
+  { id: 'stripes', label: 'Stripes' },
+  { id: 'grass', label: 'Grass', color: '#9dbb7c' },
+  { id: 'asphalt', label: 'Asphalt', color: '#8b9097' },
+  { id: 'stone', label: 'Stone path', color: '#b3b6b9' },
+  { id: 'sand', label: 'Sand', color: '#d8c9a6' }
+];
+
+export const FLOOR_COLORS = [
+  '#cbb8a6', '#b8c4c9', '#c9cfb0', '#d6c4a8',
+  '#bfc0c9', '#c4b7c9', '#b9c6c0', '#cfc1b5'
+];
+
+
+export const OBJECT_TYPES = [
+  { id: 'rug', label: 'Rug', icon: '🧶', walkable: true, multi: true, color: '#d9856f' },
+  { id: 'chair', label: 'Chair', icon: '🪑', walkable: true, variants: [
+    { id: 'brown', label: 'Brown', img: 'assets/chair_brown.png' },
+    { id: 'grey', label: 'Grey', img: 'assets/chair_grey.png' },
+    { id: 'purple', label: 'Purple', img: 'assets/chair_purple.png' },
+    { id: 'turquoise', label: 'Turquoise', img: 'assets/chair_turquoise.png' }
+  ] },
+  { id: 'bed', label: 'Bed', icon: '🛏️', walkable: true, cells: 2, rotatable: true, img: 'assets/bed.png' },
+  { id: 'horse', label: 'Horse', icon: '🐴', walkable: true },
+  { id: 'oil_stain', label: 'Oil stain', icon: '⚫', walkable: true },
+  { id: 'tarp', label: 'Tarp', icon: '🟩', walkable: true, cells: 2, rotatable: true },
+  { id: 'car', label: 'Car', icon: '🚗', walkable: true, cells: 2 },
+  { id: 'bus', label: 'Bus', icon: '🚌', walkable: true, cells: 3 },
+  { id: 'mud', label: 'Mud', icon: '🟫', walkable: true },
+  { id: 'plant', label: 'Plant', icon: '🪴', walkable: false, img: 'assets/plant.png' },
+  { id: 'table', label: 'Table', icon: '🪵', walkable: false, multi: true, img: 'assets/table.png' },
+  { id: 'tv', label: 'TV', icon: '📺', walkable: false, img: 'assets/tv.png' },
+  { id: 'shelf', label: 'Shelf', icon: '🗄️', walkable: false, img: 'assets/shelf.png' },
+  { id: 'crate', label: 'Crate', icon: '🧰', walkable: false, img: 'assets/crate.png' },
+  { id: 'box', label: 'Box', icon: '📦', walkable: false },
+  { id: 'boulder', label: 'Boulder', icon: '🪨', walkable: false, img: 'assets/boulder.png' },
+  { id: 'barrel', label: 'Barrel', icon: '🛢️', walkable: false, img: 'assets/barrel.png' },
+  { id: 'lion', label: 'Lion', icon: '🦁', walkable: false },
+  { id: 'bush', label: 'Bush', icon: '🌿', walkable: false, img: 'assets/bush.png' },
+  { id: 'flowers', label: 'Flowers', icon: '🌼', walkable: false, img: 'assets/flowers.png' },
+  { id: 'tree', label: 'Tree', icon: '🌳', walkable: false, img: 'assets/tree.png' },
+  { id: 'cactus', label: 'Cactus', icon: '🌵', walkable: false, img: 'assets/cactus.png' },
+  { id: 'statue', label: 'Statue', icon: '🗿', walkable: false, img: 'assets/statue.png' },
+  { id: 'weapon_rack', label: 'Weapon rack', icon: '🗡️', walkable: false },
+  { id: 'cash_register', label: 'Cash register', icon: '🧾', walkable: false },
+  { id: 'trash_can', label: 'Trash can', icon: '🗑️', walkable: false },
+  { id: 'debris', label: 'Debris', icon: '🧱', walkable: false },
+  { id: 'gift_box', label: 'Gift box', icon: '🎁', walkable: false },
+  { id: 'locker', label: 'Locker', icon: '🗄️', walkable: false },
+  { id: 'punching_bag', label: 'Punching bag', icon: '🥊', walkable: false },
+  { id: 'gas_pump', label: 'Gas pump', icon: '⛽', walkable: false },
+  { id: 'catapult', label: 'Catapult', icon: '🎯', walkable: false },
+  { id: 'vase', label: 'Vase', icon: '🏺', walkable: false },
+  { id: 'pumpkin', label: 'Pumpkin', icon: '🎃', walkable: false },
+  { id: 'cow', label: 'Cow', icon: '🐮', walkable: false },
+  { id: 'bear', label: 'Bear', icon: '🐻', walkable: false },
+  { id: 'pig', label: 'Pig', icon: '🐷', walkable: false }
+];
+
+export const CHARACTER_COLORS = [
+  '#e74c3c', '#2980b9', '#27ae60', '#8e44ad', '#d35400', '#16a085',
+  '#f39c12', '#c0392b', '#2c3e50', '#e84393', '#0984e3', '#6c5ce7',
+  '#00b894', '#d63031', '#b8860b', '#7f8c8d'
+];
+
+export const ROOM_COLORS = [
+  '#fdecea', '#eaf3fd', '#eafaf1', '#f5ecf7', '#fdf2e9', '#e8f8f5',
+  '#fef9e7', '#fdedec', '#eef2f7', '#f9ebea'
+];
+
+export const objectById = (id) => OBJECT_TYPES.find((o) => o.id === id);

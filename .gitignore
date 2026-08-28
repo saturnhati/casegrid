@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# Node (per tooling/build futuri)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Env / segreti
+.env
+.env.*
+!.env.example
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Log
+*.log

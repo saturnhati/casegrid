@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Murdoku Editor</title>
+<meta name="description" content="Editor and solver for Murdoku (Sudoku + murder mystery) puzzles. Your data stays on your device.">
+<meta name="theme-color" content="#1f2430">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Murdoku">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="topbar">
+      <button class="icon-btn" id="btn-sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+      <h1 class="brand">MURDOKU</h1>
+      <div class="mode-toggle" id="mode-toggle">
+        <button id="btn-mode-edit" class="mode-btn active">Edit</button>
+        <button id="btn-mode-play" class="mode-btn">Play</button>
+      </div>
+      <div class="head-actions">
+        <button class="icon-btn" id="btn-theme" aria-label="Toggle theme">🌙</button>
+        <button class="btn" id="btn-new">New</button>
+        <button class="btn" id="btn-load">Load</button>
+        <button class="btn" id="btn-save">Save</button>
+        <button class="btn" id="btn-undo" title="Undo">↩ Undo</button>
+        <button class="btn hidden" id="btn-verify" title="Verify solution">✓ Verify</button>
+      </div>
+      <input type="file" id="file-input" accept="application/json,.json" hidden>
+    </header>
+
+    <div class="body">
+      <aside class="sidebar" id="sidebar"></aside>
+      <main class="canvas-wrap" id="canvas-wrap">
+        <div class="toolbar" id="toolbar"></div>
+        <div class="grid-scroll">
+          <div class="grid" id="grid"></div>
+        </div>
+      </main>
+    </div>
+
+  </div>
+
+  <div class="overlay hidden" id="overlay">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modal-title">New level</h2>
+        <button class="modal-close" id="btn-modal-close" aria-label="Close">✕</button>
+      </div>
+      <label class="field">
+        <span>Name</span>
+        <input type="text" id="new-name" placeholder="Untitled level">
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>Rows</span>
+          <input type="number" id="new-rows" min="2" max="40" value="9">
+        </label>
+        <label class="field">
+          <span>Columns</span>
+          <input type="number" id="new-cols" min="2" max="40" value="9">
+        </label>
+      </div>
+      <p class="hint" id="modal-hint"></p>
+      <div class="modal-actions">
+        <button class="btn" id="btn-modal-cancel">Cancel</button>
+        <button class="btn primary" id="btn-modal-ok">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

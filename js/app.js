@@ -1,0 +1,381 @@
+import { store, setMode, setTool, newLevel, undo, addRoom, renameRoom, deleteRoom, selectCharacter, addCharacter, updateCharacter, deleteCharacter, setClues, setNotes, resizeGrid, verify, ensureSelectedRoom, rotateCW, mirror, renameLevel } from './state.js';
+import { renderAll, renderGrid, renderSidebar, renderToolbar, setConflicts, updateTopbar } from './render.js';
+import * as edit from './edit.js';
+import * as play from './play.js';
+import { saveToFile, loadFromFile } from './io.js';
+import { objectById } from './defaults.js';
+
+let editingCharacterId = null;
+
+const $ = (id) => document.getElementById(id);
+
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.add('hidden'), 2200);
+}
+
+function refresh() {
+  setConflicts(null);
+  renderAll();
+}
+
+function zoomBy(factor) {
+  store.zoom = Math.max(0.25, Math.min(4, (store.zoom || 1) * factor));
+  renderToolbar();
+  renderGrid();
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  $('btn-theme').textContent = theme === 'dark' ? '☀' : '🌙';
+  try { localStorage.setItem('murdoku-theme', theme); } catch {}
+}
+
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+}
+
+function openPopover(id, x, y) {
+  store.popover = { id, x, y };
+  renderPopover();
+}
+
+function closePopover() {
+  store.popover = null;
+  renderPopover();
+}
+
+function renderPopover() {
+  let el = document.getElementById('popover');
+  if (el) el.remove();
+  if (!store.popover) return;
+  const o = objectById(store.popover.id);
+  if (!o || !o.variants) return;
+  el = document.createElement('div');
+  el.id = 'popover';
+  el.className = 'popover';
+  el.style.left = `${store.popover.x}px`;
+  el.style.top = `${store.popover.y}px`;
+  el.innerHTML = o.variants.map((v) =>
+    `<button class="variant-btn${store.objectVariant === v.id ? ' active' : ''}" data-action="variant" data-variant="${v.id}"><img src="${v.img}" alt="${v.label}"><small>${v.label}</small></button>`
+  ).join('');
+  document.body.appendChild(el);
+}
+
+function openNewModal() {
+  $('modal-title').textContent = 'New level';
+  $('modal-hint').textContent = 'Start with an empty grid: carve holes with Void, then add Rooms and paint cells into them.';
+  $('btn-modal-ok').textContent = 'Create';
+  $('new-name').value = 'Untitled level';
+  $('new-rows').value = store.doc.grid.rows;
+  $('new-cols').value = store.doc.grid.cols;
+  $('overlay').classList.remove('hidden');
+}
+
+function closeModal() {
+  $('overlay').classList.add('hidden');
+}
+
+function submitCharacter() {
+  const name = $('char-name').value.trim();
+  const gender = $('char-gender').value;
+  const clue = $('char-clue').value.trim();
+  if (!name) return;
+  if (editingCharacterId) {
+    updateCharacter(editingCharacterId, { name, gender, clue });
+    editingCharacterId = null;
+  } else {
+    addCharacter(name, gender, clue);
+  }
+  resetCharForm();
+  refresh();
+}
+
+function resetCharForm() {
+  editingCharacterId = null;
+  $('char-name').value = '';
+  $('char-clue').value = '';
+  $('char-gender').value = 'female';
+  $('char-submit').textContent = '+ Add';
+  $('char-cancel').classList.add('hidden');
+}
+
+function startEditCharacter(id) {
+  const ch = store.doc.characters.find((c) => c.id === id);
+  if (!ch) return;
+  editingCharacterId = id;
+  $('char-name').value = ch.name;
+  $('char-gender').value = ch.gender || 'female';
+  $('char-clue').value = ch.clue || '';
+  $('char-submit').textContent = 'Update';
+  $('char-cancel').classList.remove('hidden');
+}
+
+function onClick(e) {
+  if (e.target.matches('.room-name-input')) return;
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const action = el.dataset.action;
+  const id = el.dataset.id;
+
+  switch (action) {
+    case 'tool': {
+      const tool = el.dataset.tool;
+      if (tool === 'room') {
+        ensureSelectedRoom();
+        setTool({ type: 'room', objectType: null });
+      } else if (tool === 'select') setTool({ type: 'select', objectType: null });
+      else if (tool === 'grid') setTool({ type: 'grid', objectType: null });
+      else if (tool === 'void') setTool({ type: 'void', objectType: null });
+      else if (tool === 'wand') { ensureSelectedRoom(); setTool({ type: 'wand', objectType: null }); }
+      else if (tool === 'window') setTool({ type: 'window', objectType: null });
+      else if (tool === 'door') setTool({ type: 'door', objectType: null });
+      else if (tool === 'floor') setTool({ type: 'floor', objectType: null });
+      else if (tool === 'character') setTool({ type: 'character', objectType: null });
+      else if (tool === 'mark') setTool({ type: 'mark', objectType: null });
+      else if (tool === 'erase') setTool({ type: 'erase', objectType: null });
+      refresh();
+      break;
+    }
+    case 'resize': {
+      const rows = Math.max(2, Math.min(40, Number($('grid-rows').value) || 2));
+      const cols = Math.max(2, Math.min(40, Number($('grid-cols').value) || 2));
+      resizeGrid(rows, cols);
+      refresh();
+      break;
+    }
+    case 'object': {
+      const o = objectById(el.dataset.type);
+      if (o && o.variants) {
+        const rect = el.getBoundingClientRect();
+        if (store.popover && store.popover.id === o.id) closePopover();
+        else openPopover(o.id, rect.left, rect.bottom + 4);
+      } else {
+        closePopover();
+        store.objectVariant = null;
+        setTool({ type: 'object', objectType: el.dataset.type });
+        refresh();
+      }
+      break;
+    }
+    case 'variant': {
+      store.objectVariant = el.dataset.variant;
+      const oid = store.popover ? store.popover.id : null;
+      closePopover();
+      if (oid) setTool({ type: 'object', objectType: oid });
+      refresh();
+      break;
+    }
+    case 'eraser': setTool({ type: 'object', objectType: null }); refresh(); break;
+    case 'floor-pattern': store.floorType = el.dataset.type; if (el.dataset.color) store.floorColor = el.dataset.color; setTool({ type: 'floor', objectType: null }); refresh(); break;
+    case 'floor-color': store.floorColor = el.dataset.color; setTool({ type: 'floor', objectType: null }); refresh(); break;
+    case 'floor-water': store.floorType = 'water'; setTool({ type: 'floor', objectType: null }); refresh(); break;
+    case 'floor-eraser': store.floorType = null; setTool({ type: 'floor', objectType: null }); refresh(); break;
+    case 'rotate': rotateCW(); refresh(); break;
+    case 'mirror': mirror(); refresh(); break;
+    case 'zoom-in': zoomBy(1.2); break;
+    case 'zoom-out': zoomBy(1 / 1.2); break;
+    case 'zoom-reset': store.zoom = 1; refresh(); break;
+    case 'select-room': {
+      store.selectedRoomId = id;
+      setTool({ type: 'room', objectType: null });
+      refresh();
+      break;
+    }
+    case 'add-room': addRoom(); setTool({ type: 'room', objectType: null }); refresh(); break;
+    case 'delete-room': deleteRoom(id); refresh(); break;
+    case 'edit-character': startEditCharacter(id); break;
+    case 'cancel-edit-character': resetCharForm(); break;
+    case 'delete-character': deleteCharacter(id); resetCharForm(); refresh(); break;
+    case 'select-character': selectCharacter(id); refresh(); break;
+    case 'tab': store.sidebarTab = el.dataset.tab; renderSidebar(); break;
+    default: break;
+  }
+}
+
+function onChange(e) {
+  if (e.target.matches('[data-room-name]')) {
+    const id = e.target.dataset.roomName;
+    renameRoom(id, e.target.value.trim() || 'Room');
+    refresh();
+  } else if (e.target.id === 'level-difficulty') {
+    store.doc.difficulty = e.target.value;
+  } else if (e.target.id === 'water-walkable') {
+    store.waterWalkable = e.target.checked;
+  }
+}
+
+function onInput(e) {
+  if (e.target.id === 'clues-input') setClues(e.target.value);
+  else if (e.target.id === 'notes-input') setNotes(e.target.value);
+  else if (e.target.id === 'level-name') renameLevel(e.target.value);
+  else if (e.target.id === 'floor-color-picker') {
+    store.floorColor = e.target.value;
+    renderSidebar();
+  }
+}
+
+let gridPointerActive = false;
+
+function isStampActive() {
+  if (store.mode !== 'edit' || store.tool.type !== 'object') return false;
+  const o = objectById(store.tool.objectType);
+  return !!(o && o.cells > 1);
+}
+
+function onPointerDown(e) {
+  const cellEl = e.target.closest ? e.target.closest('.cell') : null;
+  if (cellEl) {
+    gridPointerActive = true;
+    if (store.mode === 'edit') edit.handlePointerDown(e);
+    else play.handlePointerDown(e);
+    if (isStampActive()) store.preview = null;
+    setConflicts(null);
+    renderGrid();
+    updateTopbar();
+    store.dragging = store.mode === 'edit';
+  } else {
+    store.dragging = false;
+  }
+  store.dragStart = edit.cellFromPoint(e.clientX, e.clientY);
+}
+
+function onPointerMove(e) {
+  if (isStampActive()) {
+    const cell = edit.cellFromPoint(e.clientX, e.clientY);
+    const prev = store.preview;
+    if (cell) {
+      if (!prev || prev.r !== cell.r || prev.c !== cell.c) {
+        store.preview = { r: cell.r, c: cell.c };
+        renderGrid();
+      }
+    } else if (prev) {
+      store.preview = null;
+      renderGrid();
+    }
+    return;
+  }
+  if (store.mode === 'edit') edit.handlePointerMove(e);
+  else play.handlePointerMove(e);
+  if (store.dragging) renderGrid();
+}
+
+function onPointerUp(e) {
+  if (!gridPointerActive) return;
+  gridPointerActive = false;
+  if (store.mode === 'edit') edit.handlePointerUp();
+  else play.handlePointerUp(e);
+  store.dragging = false;
+  store.dragStart = null;
+  renderGrid();
+  renderSidebar();
+  updateTopbar();
+}
+
+function bindUI() {
+  $('btn-mode-edit').addEventListener('click', () => { setMode('edit'); setTool({ type: 'select', objectType: null }); refresh(); });
+  $('btn-mode-play').addEventListener('click', () => { setMode('play'); setTool({ type: 'character', objectType: null }); refresh(); });
+
+  $('btn-new').addEventListener('click', openNewModal);
+  $('btn-save').addEventListener('click', () => { saveToFile(); toast('Saved JSON file.'); });
+  $('btn-load').addEventListener('click', () => $('file-input').click());
+  $('btn-undo').addEventListener('click', () => { if (undo()) { setConflicts(null); renderAll(); } });
+  $('btn-verify').addEventListener('click', () => {
+    const conflicts = verify();
+    if (conflicts.length === 0) { setConflicts(null); renderAll(); toast('No conflicts found ✓'); }
+    else {
+      const keys = new Set();
+      for (const cf of conflicts) for (const k of cf.cells) keys.add(k);
+      setConflicts(keys);
+      renderAll();
+      toast(`${conflicts.length} conflict${conflicts.length > 1 ? 's' : ''} found`);
+    }
+  });
+
+  $('file-input').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try { await loadFromFile(file); refresh(); toast('Level loaded.'); } catch { toast('Invalid file.'); }
+    e.target.value = '';
+  });
+
+  $('btn-modal-ok').addEventListener('click', () => {
+    const rows = Math.max(2, Math.min(40, Number($('new-rows').value) || 9));
+    const cols = Math.max(2, Math.min(40, Number($('new-cols').value) || 9));
+    const name = $('new-name').value.trim() || 'Untitled level';
+    newLevel(rows, cols, name);
+    closeModal();
+    refresh();
+  });
+  $('btn-modal-cancel').addEventListener('click', closeModal);
+  $('btn-modal-close').addEventListener('click', closeModal);
+  $('overlay').addEventListener('click', (e) => { if (e.target.id === 'overlay') closeModal(); });
+
+  $('btn-sidebar-toggle').addEventListener('click', () => {
+    document.body.classList.toggle('sidebar-open');
+  });
+
+  $('btn-theme').addEventListener('click', toggleTheme);
+
+  document.addEventListener('click', onClick);
+  document.addEventListener('change', onChange);
+  document.addEventListener('input', onInput);
+
+  document.addEventListener('pointerdown', (e) => {
+    if (store.popover && !e.target.closest('#popover') && !e.target.closest('[data-action="object"]')) {
+      closePopover();
+    }
+  });
+
+  document.addEventListener('submit', (e) => {
+    if (e.target.id === 'char-form') { e.preventDefault(); submitCharacter(); }
+  });
+
+  const grid = $('grid');
+  grid.addEventListener('pointerdown', onPointerDown);
+  window.addEventListener('pointermove', onPointerMove);
+  window.addEventListener('pointerup', onPointerUp);
+  grid.addEventListener('contextmenu', (e) => e.preventDefault());
+  grid.addEventListener('pointerleave', () => {
+    if (store.preview) { store.preview = null; renderGrid(); }
+  });
+
+  grid.addEventListener('wheel', (e) => {
+    if (store.mode !== 'edit') return;
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    zoomBy(e.deltaY < 0 ? 1.15 : 1 / 1.15);
+  }, { passive: false });
+
+  window.addEventListener('keydown', (e) => {
+    if (store.mode !== 'edit' || store.tool.type !== 'object') return;
+    const o = objectById(store.tool.objectType);
+    if (!o || !o.rotatable) return;
+    const k = e.key.toLowerCase();
+    if (k === 'r') { e.preventDefault(); rotateCW(); }
+    else if (k === 'm') { e.preventDefault(); mirror(); }
+    else return;
+    renderToolbar();
+    renderGrid();
+  });
+
+  window.addEventListener('resize', () => renderGrid());
+}
+
+function init() {
+  bindUI();
+  store.selectedRoomId = store.doc.rooms[0] ? store.doc.rooms[0].id : null;
+  let theme = 'light';
+  try { theme = localStorage.getItem('murdoku-theme') || 'light'; } catch {}
+  applyTheme(theme);
+  renderAll();
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
+
+init();

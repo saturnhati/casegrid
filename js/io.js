@@ -1,0 +1,64 @@
+import { store, createDocument, buildRoomIndex } from './state.js';
+
+function sanitizeFilename(name) {
+  return (name || 'murdoku-level').replace(/[^a-zA-Z0-9 _-]/g, '').trim() || 'murdoku-level';
+}
+
+export function saveToFile() {
+  const data = JSON.stringify(store.doc, null, 2);
+  const blob = new Blob([data], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${sanitizeFilename(store.doc.name)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function normalize(doc) {
+  const base = createDocument(9, 9);
+  const d = Object.assign(base, doc);
+  if (!d.grid || !d.grid.rows || !d.grid.cols) d.grid = base.grid;
+  if (!d.name) d.name = base.name;
+  if (!d.difficulty) d.difficulty = base.difficulty;
+  d.rooms = Array.isArray(d.rooms) ? d.rooms : [];
+  d.void = Array.isArray(d.void) ? d.void : [];
+  d.windows = Array.isArray(d.windows) ? d.windows : [];
+  d.doors = Array.isArray(d.doors) ? d.doors : [];
+  d.objects = d.objects && typeof d.objects === 'object' ? d.objects : {};
+  d.objectRotation = d.objectRotation && typeof d.objectRotation === 'object' ? d.objectRotation : {};
+  d.objectVariant = d.objectVariant && typeof d.objectVariant === 'object' ? d.objectVariant : {};
+  d.flooring = d.flooring && typeof d.flooring === 'object' ? d.flooring : {};
+  d.characters = Array.isArray(d.characters) ? d.characters : [];
+  d.play = d.play && typeof d.play === 'object' ? d.play : {};
+  d.play.pencils = d.play.pencils || {};
+  d.play.definitive = d.play.definitive || {};
+  d.play.marks = d.play.marks || {};
+  return d;
+}
+
+export function loadFromFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const doc = normalize(JSON.parse(reader.result));
+        store.doc = doc;
+        store.history = [];
+        store.undoEnabled = false;
+        store.selectedRoomId = doc.rooms[0] ? doc.rooms[0].id : null;
+        store.activeCharacterId = null;
+        store.tool = { type: 'select', objectType: null };
+        resolve();
+      } catch (err) {
+        reject(err);
+      }
+    };
+    reader.onerror = () => reject(reader.error);
+    reader.readAsText(file);
+  });
+}
+
+export function buildRoomIndexFromDoc(doc) { return buildRoomIndex(doc); }
