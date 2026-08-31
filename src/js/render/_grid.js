@@ -179,7 +179,15 @@ export function renderGrid() {
   renderGhostStamp(grid, cell);
 }
 
-function bedHolderHTML(w, h, rot, cell, ghost) {
+function bedImage(o, variantId) {
+  if (o.variants && o.variants.length) {
+    const v = o.variants.find((x) => x.id === variantId) || o.variants[0];
+    return v.img;
+  }
+  return o.img;
+}
+
+function bedHolderHTML(w, h, rot, cell, ghost, img) {
   const inset = Math.max(1, Math.round(cell * 0.05));
   const holderW = w * cell - inset * 2;
   const holderH = h * cell - inset * 2;
@@ -187,7 +195,7 @@ function bedHolderHTML(w, h, rot, cell, ghost) {
   const short = Math.min(w, h) * cell - inset * 2;
   const imgStyle = `width:${short}px;height:${long}px;transform:translate(-50%,-50%) rotate(${rot * 90}deg);`;
   const cls = ghost ? 'bed ghost' : 'bed';
-  return `<div class="${cls}" style="left:${inset}px;top:${inset}px;width:${holderW}px;height:${holderH}px;"><img src="assets/bed.png" alt="Bed" draggable="false" style="${imgStyle}"></div>`;
+  return `<div class="${cls}" style="left:${inset}px;top:${inset}px;width:${holderW}px;height:${holderH}px;"><img src="${img}" alt="Bed" draggable="false" style="${imgStyle}"></div>`;
 }
 
 function renderGhostStamp(grid, cell) {
@@ -201,7 +209,7 @@ function renderGhostStamp(grid, cell) {
   if (o.id === 'bed') {
     const w = a.vertical ? 1 : a.n;
     const h = a.vertical ? a.n : 1;
-    anchor.insertAdjacentHTML('beforeend', bedHolderHTML(w, h, store.rotation, cell, true));
+    anchor.insertAdjacentHTML('beforeend', bedHolderHTML(w, h, store.rotation, cell, true, bedImage(o, store.objectVariant)));
   } else {
     const holderW = (a.vertical ? 1 : a.n) * cell - 4;
     const holderH = (a.vertical ? a.n : 1) * cell - 4;
@@ -236,13 +244,14 @@ function renderBeds(grid, doc, s, cell) {
     const w = maxC - minC + 1;
     const h = maxR - minR + 1;
     const horizontal = w >= h;
-    let rot = doc.objectRotation && doc.objectRotation[key(minR, minC)];
+    const anchorKey = key(minR, minC);
+    let rot = doc.objectRotation && doc.objectRotation[anchorKey];
     if (rot === undefined) rot = horizontal ? 1 : 0;
     if (horizontal) rot = (rot % 2 === 0) ? 1 : rot;
     else rot = (rot % 2 === 1) ? 0 : rot;
     const anchor = grid.querySelector(`.cell[data-r="${minR}"][data-c="${minC}"]`);
     if (!anchor) continue;
-    anchor.insertAdjacentHTML('beforeend', bedHolderHTML(w, h, rot, cell, false));
+    anchor.insertAdjacentHTML('beforeend', bedHolderHTML(w, h, rot, cell, false, bedImage(objectById('bed'), s.objectVariant[anchorKey])));
   }
 }
 

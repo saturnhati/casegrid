@@ -29,9 +29,11 @@ export function stampObject(type, r, c) {
     else cells.push([a.r0, a.c0 + i]);
   }
   const anchorKey = key(a.r0, a.c0);
+  const variant = (o.variants && store.objectVariant) ? store.objectVariant : null;
   const changed = cells.some(([rr, cc]) =>
     rr >= 0 && cc >= 0 && rr < doc.grid.rows && cc < doc.grid.cols && !isVoidCell(doc, rr, cc) && (doc.objects[key(rr, cc)] || null) !== type
-  ) || (o.rotatable && doc.objectRotation[anchorKey] !== store.rotation);
+  ) || (o.rotatable && doc.objectRotation[anchorKey] !== store.rotation)
+    || (variant && (doc.objectVariant[anchorKey] || null) !== variant);
   if (!changed) return false;
   pushHistory();
   for (const [rr, cc] of cells) {
@@ -40,6 +42,8 @@ export function stampObject(type, r, c) {
     doc.objects[key(rr, cc)] = type;
   }
   if (o.rotatable) doc.objectRotation[anchorKey] = store.rotation;
+  if (variant) doc.objectVariant[anchorKey] = variant;
+  else delete doc.objectVariant[anchorKey];
   return true;
 }
 

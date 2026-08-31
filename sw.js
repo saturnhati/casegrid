@@ -1,4 +1,4 @@
-const CACHE = 'murdoku-v17';
+const CACHE = 'murdoku-v18';
 const ASSETS = [
   './',
   './index.html',
@@ -42,7 +42,12 @@ const ASSETS = [
   './icons/maskable-512.png',
   './icons/apple-touch-icon.png',
   './assets/barrel.png',
-  './assets/bed.png',
+  './assets/bed_blue.png',
+  './assets/bed_green.png',
+  './assets/bed_grey.png',
+  './assets/bed_purple.png',
+  './assets/bed_red.png',
+  './assets/bed_turquoise.png',
   './assets/boulder.png',
   './assets/bush.png',
   './assets/cactus.png',
@@ -51,7 +56,11 @@ const ASSETS = [
   './assets/chair_purple.png',
   './assets/chair_turquoise.png',
   './assets/crate.png',
-  './assets/flowers.png',
+  './assets/flowers_blue.png',
+  './assets/flowers_orange.png',
+  './assets/flowers_pink.png',
+  './assets/flowers_purple.png',
+  './assets/flowers_red.png',
   './assets/plant.png',
   './assets/shelf.png',
   './assets/statue.png',

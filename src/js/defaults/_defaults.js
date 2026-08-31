@@ -27,7 +27,14 @@ export const OBJECT_TYPES = [
     { id: 'purple', label: 'Purple', img: 'assets/chair_purple.png' },
     { id: 'turquoise', label: 'Turquoise', img: 'assets/chair_turquoise.png' }
   ] },
-  { id: 'bed', label: 'Bed', icon: '🛏️', walkable: true, cells: 2, rotatable: true, img: 'assets/bed.png' },
+  { id: 'bed', label: 'Bed', icon: '🛏️', walkable: true, cells: 2, rotatable: true, variants: [
+    { id: 'blue', label: 'Blue', img: 'assets/bed_blue.png' },
+    { id: 'green', label: 'Green', img: 'assets/bed_green.png' },
+    { id: 'grey', label: 'Grey', img: 'assets/bed_grey.png' },
+    { id: 'purple', label: 'Purple', img: 'assets/bed_purple.png' },
+    { id: 'red', label: 'Red', img: 'assets/bed_red.png' },
+    { id: 'turquoise', label: 'Turquoise', img: 'assets/bed_turquoise.png' }
+  ] },
   { id: 'horse', label: 'Horse', icon: '🐴', walkable: true },
   { id: 'oil_stain', label: 'Oil stain', icon: '⚫', walkable: true },
   { id: 'tarp', label: 'Tarp', icon: '🟩', walkable: true, cells: 2, rotatable: true },
@@ -44,7 +51,13 @@ export const OBJECT_TYPES = [
   { id: 'barrel', label: 'Barrel', icon: '🛢️', walkable: false, img: 'assets/barrel.png' },
   { id: 'lion', label: 'Lion', icon: '🦁', walkable: false },
   { id: 'bush', label: 'Bush', icon: '🌿', walkable: false, img: 'assets/bush.png' },
-  { id: 'flowers', label: 'Flowers', icon: '🌼', walkable: false, img: 'assets/flowers.png' },
+  { id: 'flowers', label: 'Flowers', icon: '🌼', walkable: false, variants: [
+    { id: 'blue', label: 'Blue', img: 'assets/flowers_blue.png' },
+    { id: 'orange', label: 'Orange', img: 'assets/flowers_orange.png' },
+    { id: 'pink', label: 'Pink', img: 'assets/flowers_pink.png' },
+    { id: 'purple', label: 'Purple', img: 'assets/flowers_purple.png' },
+    { id: 'red', label: 'Red', img: 'assets/flowers_red.png' }
+  ] },
   { id: 'tree', label: 'Tree', icon: '🌳', walkable: false, img: 'assets/tree.png' },
   { id: 'cactus', label: 'Cactus', icon: '🌵', walkable: false, img: 'assets/cactus.png' },
   { id: 'statue', label: 'Statue', icon: '🗿', walkable: false, img: 'assets/statue.png' },
