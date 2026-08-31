@@ -94,12 +94,13 @@ function cellHTML(r, c, s) {
     if (o) {
       const dim = o.walkable ? ' obj-dim' : '';
       if (o.variants) {
-        const v = o.variants.find((x) => x.id === s.objectVariant[k]) || o.variants[0];
-        content += `<img class="obj-img${dim}" src="${v.img}" alt="${o.label}" draggable="false">`;
+        const v = variantOf(o, s.objectVariant[k]);
+        if (v.img) content += `<img class="obj-img${dim}" src="${v.img}" alt="${o.label}" draggable="false">`;
+        else content += shapeHTML(r, c, s, objType, dim, v.color || o.color);
       } else if (o.img) {
         content += `<img class="obj-img${dim}" src="${o.img}" alt="${o.label}" draggable="false">`;
       } else if (o.color) {
-        content += shapeHTML(r, c, s, objType, dim);
+        content += shapeHTML(r, c, s, objType, dim, o.color);
       } else {
         content += `<div class="obj-icon${dim}">${o.icon}</div>`;
       }
@@ -120,8 +121,12 @@ function cellHTML(r, c, s) {
   return `<div class="cell${floorCls}${conflict}" data-r="${r}" data-c="${c}" style="${bgStyle}border-top:${b.top};border-left:${b.left};border-right:${b.right};border-bottom:${b.bottom}">${content}</div>`;
 }
 
-function shapeHTML(r, c, s, type, dim = '') {
-  const o = objectById(type);
+function variantOf(o, id) {
+  if (!o.variants || !o.variants.length) return null;
+  return o.variants.find((x) => x.id === id) || o.variants[0];
+}
+
+function shapeHTML(r, c, s, type, dim = '', color) {
   const same = (rr, cc) => rr >= 0 && cc >= 0 && rr < s.rows && cc < s.cols && s.objects[key(rr, cc)] === type;
   const hasTop = same(r - 1, c);
   const hasBottom = same(r + 1, c);
@@ -139,7 +144,14 @@ function shapeHTML(r, c, s, type, dim = '') {
   const rbr = (!hasBottom && !hasRight) ? rad : '0';
   const rbl = (!hasBottom && !hasLeft) ? rad : '0';
 
-  return `<div class="shape${dim}" style="background:${o.color};margin:${mt} ${mr} ${mb} ${ml};border-radius:${rtl} ${rtr} ${rbr} ${rbl};"></div>`;
+  const bw = 'calc(var(--cell) * 0.08)';
+  const bc = shade(color, -48);
+  const bt = hasTop ? '0' : `${bw} solid ${bc}`;
+  const bb = hasBottom ? '0' : `${bw} solid ${bc}`;
+  const bl = hasLeft ? '0' : `${bw} solid ${bc}`;
+  const br = hasRight ? '0' : `${bw} solid ${bc}`;
+
+  return `<div class="shape${dim}" style="background:${color};margin:${mt} ${mr} ${mb} ${ml};border-radius:${rtl} ${rtr} ${rbr} ${rbl};border-top:${bt};border-bottom:${bb};border-left:${bl};border-right:${br};"></div>`;
 }
 
 export function renderGrid() {

@@ -60,9 +60,12 @@ function renderPopover() {
   el.className = 'popover';
   el.style.left = `${store.popover.x}px`;
   el.style.top = `${store.popover.y}px`;
-  el.innerHTML = o.variants.map((v) =>
-    `<button class="variant-btn${store.objectVariant === v.id ? ' active' : ''}" data-action="variant" data-variant="${v.id}"><img src="${v.img}" alt="${v.label}"><small>${v.label}</small></button>`
-  ).join('');
+  el.innerHTML = o.variants.map((v) => {
+    const swatch = v.img
+      ? `<img src="${v.img}" alt="${v.label}">`
+      : `<span class="variant-swatch" style="background:${v.color}"></span>`;
+    return `<button class="variant-btn${store.objectVariant === v.id ? ' active' : ''}" data-action="variant" data-variant="${v.id}">${swatch}<small>${v.label}</small></button>`;
+  }).join('');
   document.body.appendChild(el);
 }
 

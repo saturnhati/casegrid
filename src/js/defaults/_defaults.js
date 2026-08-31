@@ -20,7 +20,14 @@ export const FLOOR_COLORS = [
 
 
 export const OBJECT_TYPES = [
-  { id: 'rug', label: 'Rug', icon: '🧶', walkable: true, multi: true, color: '#d9856f' },
+  { id: 'rug', label: 'Rug', icon: '🧶', walkable: true, multi: true, color: '#d9856f', variants: [
+    { id: 'terracotta', label: 'Terracotta', color: '#d9856f' },
+    { id: 'blue', label: 'Blue', color: '#7a9ec9' },
+    { id: 'green', label: 'Green', color: '#8bb87c' },
+    { id: 'purple', label: 'Purple', color: '#a88bc4' },
+    { id: 'grey', label: 'Grey', color: '#9aa0a6' },
+    { id: 'sand', label: 'Sand', color: '#d8c9a6' }
+  ] },
   { id: 'chair', label: 'Chair', icon: '🪑', walkable: true, variants: [
     { id: 'brown', label: 'Brown', img: 'assets/chair_brown.png' },
     { id: 'grey', label: 'Grey', img: 'assets/chair_grey.png' },
