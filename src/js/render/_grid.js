@@ -94,12 +94,17 @@ function cellHTML(r, c, s) {
     bgStyle = `background:${room ? room.color : 'var(--cell-bg)'};`;
   }
   let content = '';
+  let rugFilter = '';
   const objType = s.objects[k];
   if (objType) {
     const o = objectById(objType);
     if (o && !isStampObject(o)) {
       const dim = o.walkable ? ' obj-dim' : '';
-      if (o.variants) {
+      if (o.tiles) {
+        const v = variantOf(o, s.objectVariant[k]);
+        rugFilter = (v && v.filter) || '';
+        content += rugTileHTML(r, c, s, o, dim);
+      } else if (o.variants) {
         const v = variantOf(o, s.objectVariant[k]);
         if (v.img) content += `<img class="obj-img${dim}" src="${v.img}" alt="${o.label}" draggable="false">`;
         else content += shapeHTML(r, c, s, objType, dim, v.color || o.color);
@@ -124,7 +129,7 @@ function cellHTML(r, c, s) {
       content += `<div class="pencils">${pencils.map((l) => `<span style="color:${s.letterColor[l] || '#111'}">${l}</span>`).join('')}</div>`;
     }
   }
-  return `<div class="cell${floorCls}${conflict}" data-r="${r}" data-c="${c}" style="${bgStyle}border-top:${b.top};border-left:${b.left};border-right:${b.right};border-bottom:${b.bottom}">${floorLayer}${content}</div>`;
+  return `<div class="cell${floorCls}${conflict}" data-r="${r}" data-c="${c}" style="${bgStyle}border-top:${b.top};border-left:${b.left};border-right:${b.right};border-bottom:${b.bottom};--rug-filter:${rugFilter}">${floorLayer}${content}</div>`;
 }
 
 function variantOf(o, id) {
@@ -179,6 +184,102 @@ function shapeHTML(r, c, s, type, dim = '', color) {
   const br = hasRight ? '0' : `${bw} solid ${bc}`;
 
   return `<div class="shape${dim}" style="background:${color};margin:${mt} ${mr} ${mb} ${ml};border-radius:${rtl} ${rtr} ${rbr} ${rbl};border-top:${bt};border-bottom:${bb};border-left:${bl};border-right:${br};"></div>`;
+}
+
+function rugTileHTML(r, c, s, o, dim) {
+  const same = (rr, cc) => rr >= 0 && cc >= 0 && rr < s.rows && cc < s.cols && s.objects[key(rr, cc)] === 'rug';
+  const N = same(r - 1, c), E = same(r, c + 1), S = same(r + 1, c), W = same(r, c - 1);
+  const NE = same(r - 1, c + 1), SE = same(r + 1, c + 1), SW = same(r + 1, c - 1), NW = same(r - 1, c - 1);
+  const count = (N ? 1 : 0) + (E ? 1 : 0) + (S ? 1 : 0) + (W ? 1 : 0);
+
+  if (count === 4) {
+    const d = (NE ? 1 : 0) + (SE ? 1 : 0) + (SW ? 1 : 0) + (NW ? 1 : 0);
+    if (d === 4) return rugFill(o, dim);
+    if (d === 3) {
+      let rot;
+      if (!NE) rot = 0;
+      else if (!SE) rot = 90;
+      else if (!SW) rot = 180;
+      else rot = 270;
+      return rugImg(o.tiles.inner, rot, o, dim);
+    }
+    if (d === 2) {
+      if (!NW && !SW) return rugImg(o.tiles.thinInner, 0, o, dim);
+      if (!NE && !NW) return rugImg(o.tiles.thinInner, 90, o, dim);
+      if (!NE && !SE) return rugImg(o.tiles.thinInner, 180, o, dim);
+      if (!SE && !SW) return rugImg(o.tiles.thinInner, 270, o, dim);
+      return rugFill(o, dim);
+    }
+    if (d === 0) return rugImg(o.tiles.fourInner, 0, o, dim);
+    return rugFill(o, dim);
+  }
+
+  if (count === 3) {
+    let rot, mirror = false, type = 'side';
+    if (!N) {
+      rot = 0;
+      if (SE && SW) type = 'side';
+      else if (SE && !SW) type = 'sideInner';
+      else if (!SE && SW) { type = 'sideInner'; mirror = true; }
+      else type = 'sideInner2';
+    } else if (!E) {
+      rot = 90;
+      if (NW && SW) type = 'side';
+      else if (SW && !NW) type = 'sideInner';
+      else if (!SW && NW) { type = 'sideInner'; mirror = true; }
+      else type = 'sideInner2';
+    } else if (!S) {
+      rot = 180;
+      if (NE && NW) type = 'side';
+      else if (NW && !NE) type = 'sideInner';
+      else if (!NW && NE) { type = 'sideInner'; mirror = true; }
+      else type = 'sideInner2';
+    } else {
+      rot = 270;
+      if (NE && SE) type = 'side';
+      else if (NE && !SE) type = 'sideInner';
+      else if (!NE && SE) { type = 'sideInner'; mirror = true; }
+      else type = 'sideInner2';
+    }
+
+    if (type === 'sideInner2') rot = (rot + 270) % 360;
+
+    const src = type === 'side' ? o.tiles.side : (type === 'sideInner' ? o.tiles.sideInner : o.tiles.sideInner2);
+    return rugImg(src, rot, o, dim, mirror);
+  }
+
+  if (count === 2 && ((N && S) || (E && W))) {
+    return rugImg(o.tiles.thin, (N && S) ? 90 : 0, o, dim);
+  }
+
+  if (count === 2) {
+    let rot, thick;
+    if (N && E) { rot = 180; thick = NE; }
+    else if (E && S) { rot = 270; thick = SE; }
+    else if (S && W) { rot = 0; thick = SW; }
+    else { rot = 90; thick = NW; }
+    return rugImg(thick ? o.tiles.corner : o.tiles.thinCorner, rot, o, dim);
+  }
+
+  if (count === 1) {
+    let rot;
+    if (W) rot = 0;
+    else if (N) rot = 90;
+    else if (E) rot = 180;
+    else rot = 270;
+    return rugImg(o.tiles.thinEnd, rot, o, dim);
+  }
+
+  return rugImg(o.tiles.single, 0, o, dim);
+}
+
+function rugFill(o, dim) {
+  return `<div class="rug-fill${dim}" style="background:${o.color}"></div>`;
+}
+
+function rugImg(src, rot, o, dim, mirror) {
+  const t = mirror ? `rotate(${rot}deg) scaleX(-1)` : `rotate(${rot}deg)`;
+  return `<img class="rug-tile${dim}" src="${src}" alt="${o.label}" draggable="false" style="transform:${t}">`;
 }
 
 export function renderGrid() {

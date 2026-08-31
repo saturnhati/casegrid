@@ -58,6 +58,25 @@
   z-index: 0;
 }
 
+.rug-fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  filter: var(--rug-filter, none);
+}
+
+.rug-tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  image-rendering: pixelated;
+  z-index: 0;
+  filter: var(--rug-filter, none);
+}
+
 .def-letter {
   position: absolute;
   top: 50%;

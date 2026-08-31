@@ -23,14 +23,26 @@ export const FLOOR_COLORS = [
 
 
 export const OBJECT_TYPES = [
-  { id: 'rug', label: 'Rug', icon: '🧶', walkable: true, multi: true, color: '#d9856f', variants: [
-    { id: 'terracotta', label: 'Terracotta', color: '#d9856f' },
-    { id: 'blue', label: 'Blue', color: '#7a9ec9' },
-    { id: 'green', label: 'Green', color: '#8bb87c' },
-    { id: 'purple', label: 'Purple', color: '#a88bc4' },
-    { id: 'grey', label: 'Grey', color: '#9aa0a6' },
-    { id: 'sand', label: 'Sand', color: '#d8c9a6' }
-  ] },
+  { id: 'rug', label: 'Rug', icon: '🧶', walkable: true, multi: true, color: '#b39ddb', variants: [
+    { id: 'purple', label: 'Purple', filter: '' },
+    { id: 'blue', label: 'Blue', filter: 'hue-rotate(-40deg)' },
+    { id: 'teal', label: 'Teal', filter: 'hue-rotate(-80deg)' },
+    { id: 'green', label: 'Green', filter: 'hue-rotate(-130deg)' },
+    { id: 'red', label: 'Red', filter: 'hue-rotate(100deg)' },
+    { id: 'pink', label: 'Pink', filter: 'hue-rotate(60deg)' }
+  ], tiles: {
+    side: 'assets/rug_side.png',
+    corner: 'assets/rug_corner.png',
+    inner: 'assets/rug_inner.png',
+    thin: 'assets/rug_thin.png',
+    thinCorner: 'assets/rug_thin_corner.png',
+    thinEnd: 'assets/rug_thin_end.png',
+    sideInner: 'assets/rug_side_inner.png',
+    sideInner2: 'assets/rug_side_inner2.png',
+    thinInner: 'assets/rug_thin_inner.png',
+    fourInner: 'assets/rug_four_inner.png',
+    single: 'assets/rug_single.png'
+  } },
   { id: 'chair', label: 'Chair', icon: '🪑', walkable: true, variants: [
     { id: 'brown', label: 'Brown', img: 'assets/chair_brown.png' },
     { id: 'grey', label: 'Grey', img: 'assets/chair_grey.png' },

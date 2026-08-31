@@ -63,7 +63,9 @@ function renderPopover() {
   el.innerHTML = o.variants.map((v) => {
     const swatch = v.img
       ? `<img src="${v.img}" alt="${v.label}">`
-      : `<span class="variant-swatch" style="background:${v.color}"></span>`;
+      : v.color
+        ? `<span class="variant-swatch" style="background:${v.color}"></span>`
+        : `<span class="variant-swatch" style="background:${o.color};filter:${v.filter || 'none'}"></span>`;
     return `<button class="variant-btn${store.objectVariant === v.id ? ' active' : ''}" data-action="variant" data-variant="${v.id}">${swatch}<small>${v.label}</small></button>`;
   }).join('');
   document.body.appendChild(el);

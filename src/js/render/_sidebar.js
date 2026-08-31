@@ -155,6 +155,7 @@ function objectsTabHTML() {
             const v0 = o.variants[0];
             const dots = `<span class="variant-dots">${o.variants.map(() => '●').join('')}</span>`;
             if (v0.img) glyph = `<img class="obj-thumb" src="${v0.img}" alt="${o.label}">${dots}`;
+            else if (o.tiles && o.tiles.single) glyph = `<img class="obj-thumb" src="${o.tiles.single}" alt="${o.label}" style="filter:${v0.filter || 'none'}">${dots}`;
             else glyph = `<span class="obj-swatch" style="background:${v0.color || o.color}"></span>${dots}`;
           } else if (o.img) {
             glyph = `<img class="obj-thumb" src="${o.img}" alt="${o.label}">`;
