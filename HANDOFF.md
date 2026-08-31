@@ -6,17 +6,17 @@ Data: 28 ago 2026 — punto di ripartenza per la prossima sessione.
 
 ```bash
 cd "/Users/satu/Desktop/Coding Projects/murdoku"
-npx serve              # oppure: python3 -m http.server 8000
+pnpm dev               # server statico zero-dip (scripts/serve.mjs, porta 8000)
 ```
 
 Non aprire `index.html` direttamente (servono HTTP per i moduli ES e il service worker).
-Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `murdoku-v16`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
+Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `murdoku-v17`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
 
 ## Stato attuale (funzionante)
 
 - PWA vanilla JS, nessun backend/DB, export/import JSON (nome file = nome livello).
 - Griglia custom + bordi irregolari (void), stanze separate dalla griglia, tool Room/Wand (flood-fill), finestre e porte sui muri.
-- **37 oggetti** (lista in `js/defaults.js`): calpestabili/non, multi-cella.
+- **37 oggetti** (lista in `src/js/defaults/_defaults.js`): calpestabili/non, multi-cella.
 - Personaggi (nome/sesso/indizio/colore/lettera automatica), indizi generali (edit) e note (play).
 - Play mode: tap = lettera piccola, long-press = definitiva + X su riga/colonna, tool X, erase, undo, verify.
 - Livello: nome + difficoltà (very easy…expert).
@@ -25,7 +25,7 @@ Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `murdo
 - Tema scuro (solo UI; la griglia resta identica). Zoom in edit mode. Stile pixel art (Press Start 2P / VT323).
 - Oggetti multi-cella a footprint fisso: letto (2, R+M), telo (2, R+M), auto (2, fisso), bus (3, fisso) — con piazzamento "stamp" e anteprima fantasma.
 - **Varianti colore** (popover) attive: sedia con 4 colori (Brown/Grey/Purple/Turquoise).
-- **Opacità oggetti calpestabili RIMOSSA** (messa a 1 in `css/style.css`, vedi `.obj-dim` e `.bed img`).
+- **Opacità oggetti calpestabili RIMOSSA** (messa a 1 in `src/css/_objects.css`, vedi `.obj-dim` e `.bed img`).
 
 ## Da riprendere domani (in ordine)
 
@@ -38,12 +38,12 @@ Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `murdo
 
 ## Dove cercare
 
-- `js/defaults.js` — oggetti, pattern flooring, palette, difficoltà.
-- `js/state.js` — modello dati, undo, azioni (paint/stamp/flooring/verify).
-- `js/render.js` — griglia, sidebar, tab, popover, ghost, autotile-shape, flooring CSS.
-- `js/edit.js` / `js/play.js` — interazioni pointer.
-- `js/io.js` — export/import JSON (normalizzazione campi).
-- `js/app.js` — eventi, tema, zoom, popover, tasti R/M.
+- `src/js/defaults/_defaults.js` — oggetti, pattern flooring, palette, difficoltà.
+- `src/js/state/` — modello dati, undo, azioni (paint/stamp/flooring/verify), diviso per dominio.
+- `src/js/render/` — griglia, sidebar, tab, popover, ghost, autotile-shape, flooring CSS.
+- `src/js/edit/` / `src/js/play/` — interazioni pointer.
+- `src/js/io/` — export/import JSON (normalizzazione campi).
+- `src/js/app/` — eventi, tema, zoom, popover, tasti R/M.
 - `README.md` — documentazione completa + "Manifesto asset da disegnare" (dimensioni PNG e convenzioni nomi).
 
 ## Modello dati (campi chiave)
@@ -63,4 +63,4 @@ Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `murdo
 - `store.rotation` è 0–3 (angolo = rotation×90). R = `rotateCW()` (toggle orientamento), M = `mirror()` (toggle specchio).
 - Le classi `.floor-*` devono stare DOPO `.cell` nel CSS (specificità) o il pavimento non si vede.
 - Il popover varianti è un elemento `#popover` appeso a `body`; si chiude su click fuori (listener `pointerdown` in `app.js`).
-- Verifica: bundle di controllo con `npx --yes esbuild js/app.js --bundle --outfile=/tmp/x.js` (solo per validare la sintassi, non serve in produzione).
+- Verifica: bundle di controllo con `npx --yes esbuild src/js/index.js --bundle --outfile=/tmp/x.js` (solo per validare la sintassi, non serve in produzione).

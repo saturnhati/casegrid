@@ -1,0 +1,55 @@
+import { store, roomById } from '../state/index.js';
+import { objectById } from '../defaults/index.js';
+
+function toolBtn(type, label, active) {
+  return `<button class="tool-btn${active ? ' active' : ''}" data-action="tool" data-tool="${type}">${label}</button>`;
+}
+
+export function renderToolbar() {
+  const bar = document.getElementById('toolbar');
+  const doc = store.doc;
+  if (store.mode === 'edit') {
+    const t = store.tool;
+    const roomLabel = roomById(doc, store.selectedRoomId) ? `Room: ${roomById(doc, store.selectedRoomId).name}` : 'Room';
+    const rotateArrows = ['↑', '→', '↓', '←'];
+    const activeObj = t.type === 'object' ? objectById(t.objectType) : null;
+    const rotControls = (activeObj && activeObj.rotatable)
+      ? `<button class="tool-btn" data-action="rotate" title="Rotate 90° (R)">⟳</button>
+         <button class="tool-btn" data-action="mirror" title="Mirror (M)">⇋ ${rotateArrows[store.rotation]}</button>`
+      : '';
+    bar.innerHTML = `
+      <div class="tool-group">
+        ${toolBtn('select', '⟲ Select', t.type === 'select')}
+        ${toolBtn('grid', '▢ Grid', t.type === 'grid')}
+        ${toolBtn('void', '⛶ Void', t.type === 'void')}
+        ${toolBtn('room', `▦ ${roomLabel}`, t.type === 'room')}
+        ${toolBtn('wand', `🪄 Wand`, t.type === 'wand')}
+        ${toolBtn('floor', `▥ Floor`, t.type === 'floor')}
+        ${toolBtn('window', '▭ Window', t.type === 'window')}
+        ${toolBtn('door', '⊞ Door', t.type === 'door')}
+      </div>
+      ${rotControls ? `<div class="tool-group">${rotControls}</div>` : ''}
+      <div class="tool-group zoom">
+        <button class="tool-btn" data-action="zoom-out" title="Zoom out">−</button>
+        <span class="zoom-label">${Math.round((store.zoom || 1) * 100)}%</span>
+        <button class="tool-btn" data-action="zoom-in" title="Zoom in">+</button>
+        <button class="tool-btn" data-action="zoom-reset" title="Reset zoom">1:1</button>
+      </div>
+    `;
+  } else {
+    const t = store.tool;
+    const ch = store.activeCharacterId ? store.doc.characters.find((c) => c.id === store.activeCharacterId) : null;
+    const chLabel = ch ? `✎ ${ch.letter} · ${ch.name}` : '✎ Character';
+    bar.innerHTML = `
+      <div class="tool-group">
+        ${toolBtn('character', chLabel, t.type === 'character')}
+        ${toolBtn('mark', '✕ Mark', t.type === 'mark')}
+        ${toolBtn('erase', '⌫ Erase', t.type === 'erase')}
+      </div>
+      <div class="tool-hint">
+        <span>Tap = small letter</span>
+        <span>Long-press = lock + cross row/column</span>
+      </div>
+    `;
+  }
+}

@@ -1,6 +1,6 @@
-import { store, togglePencil, placeDefinitive, toggleMark, eraseCell } from './state.js';
-import { cellFromPoint } from './edit.js';
-import { renderGrid, updateTopbar } from './render.js';
+import { store, togglePencil, placeDefinitive, toggleMark, eraseCell } from '../state/index.js';
+import { cellFromPoint } from '../edit/index.js';
+import { renderGrid, updateTopbar } from '../render/index.js';
 
 let timer = null;
 let longPressed = false;

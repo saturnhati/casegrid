@@ -1,4 +1,4 @@
-import { store, createDocument, buildRoomIndex } from './state.js';
+import { store, createDocument, buildRoomIndex } from '../state/index.js';
 
 function sanitizeFilename(name) {
   return (name || 'murdoku-level').replace(/[^a-zA-Z0-9 _-]/g, '').trim() || 'murdoku-level';

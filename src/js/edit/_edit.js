@@ -1,5 +1,5 @@
-import { store, paintRoom, paintGrid, paintVoid, paintObject, paintFloor, toggleWindow, toggleDoor, wandAssign, ensureSelectedRoom, stampObject } from './state.js';
-import { objectById } from './defaults.js';
+import { store, paintRoom, paintGrid, paintVoid, paintObject, paintFloor, toggleWindow, toggleDoor, wandAssign, ensureSelectedRoom, stampObject } from '../state/index.js';
+import { objectById } from '../defaults/index.js';
 
 export function cellFromPoint(x, y) {
   const el = document.elementFromPoint(x, y);

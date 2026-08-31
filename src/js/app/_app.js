@@ -1,9 +1,9 @@
-import { store, setMode, setTool, newLevel, undo, addRoom, renameRoom, deleteRoom, selectCharacter, addCharacter, updateCharacter, deleteCharacter, setClues, setNotes, resizeGrid, verify, ensureSelectedRoom, rotateCW, mirror, renameLevel } from './state.js';
-import { renderAll, renderGrid, renderSidebar, renderToolbar, setConflicts, updateTopbar } from './render.js';
-import * as edit from './edit.js';
-import * as play from './play.js';
-import { saveToFile, loadFromFile } from './io.js';
-import { objectById } from './defaults.js';
+import { store, setMode, setTool, newLevel, undo, addRoom, renameRoom, deleteRoom, selectCharacter, addCharacter, updateCharacter, deleteCharacter, setClues, setNotes, resizeGrid, verify, ensureSelectedRoom, rotateCW, mirror, renameLevel } from '../state/index.js';
+import { renderAll, renderGrid, renderSidebar, renderToolbar, setConflicts, updateTopbar } from '../render/index.js';
+import * as edit from '../edit/index.js';
+import * as play from '../play/index.js';
+import { saveToFile, loadFromFile } from '../io/index.js';
+import { objectById } from '../defaults/index.js';
 
 let editingCharacterId = null;
 
@@ -366,7 +366,7 @@ function bindUI() {
   window.addEventListener('resize', () => renderGrid());
 }
 
-function init() {
+export function init() {
   bindUI();
   store.selectedRoomId = store.doc.rooms[0] ? store.doc.rooms[0].id : null;
   let theme = 'light';
@@ -377,5 +377,3 @@ function init() {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 }
-
-init();

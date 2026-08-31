@@ -1,0 +1,287 @@
+import { store, buildRoomIndex, isVoidCell, key, isWallEdge, stampAnchorFor } from '../state/index.js';
+import { objectById } from '../defaults/index.js';
+import { shade } from './_util.js';
+
+let conflictKeys = new Set();
+
+export function setConflicts(keys) {
+  conflictKeys = keys ? new Set(keys) : new Set();
+}
+
+function letterColorMap(doc) {
+  const m = {};
+  for (const ch of doc.characters) m[ch.letter] = ch.color;
+  return m;
+}
+
+function collect(doc) {
+  const idx = buildRoomIndex(doc);
+  const voidSet = new Set(doc.void.map(([r, c]) => key(r, c)));
+  const roomMap = {};
+  for (const room of doc.rooms) roomMap[room.id] = room;
+  return {
+    idx,
+    voidSet,
+    roomMap,
+    objects: doc.objects,
+    objectVariant: doc.objectVariant || {},
+    flooring: doc.flooring || {},
+    pencils: doc.play.pencils,
+    definitive: doc.play.definitive,
+    marks: doc.play.marks,
+    letterColor: letterColorMap(doc),
+    rows: doc.grid.rows,
+    cols: doc.grid.cols
+  };
+}
+
+function borders(s, r, c) {
+  const roomId = s.idx[key(r, c)];
+  const kind = (rr, cc) => {
+    if (rr < 0 || cc < 0 || rr >= s.rows || cc >= s.cols) return 'outside';
+    const k = key(rr, cc);
+    if (s.voidSet.has(k)) return 'void';
+    return s.idx[k];
+  };
+  const wall = '3px solid var(--wall-color)';
+  const thin = '1px solid var(--gridline)';
+  const none = '0 solid transparent';
+
+  const topKind = kind(r - 1, c);
+  const leftKind = kind(r, c - 1);
+  const rightKind = kind(r, c + 1);
+  const bottomKind = kind(r + 1, c);
+
+  const top = (topKind === 'outside' || topKind === 'void' || topKind !== roomId) ? wall : thin;
+  const left = (leftKind === 'outside' || leftKind === 'void' || leftKind !== roomId) ? wall : thin;
+  let right, bottom;
+  if (rightKind === 'outside' || rightKind === 'void') right = wall;
+  else if (rightKind === roomId) right = thin;
+  else right = none;
+  if (bottomKind === 'outside' || bottomKind === 'void') bottom = wall;
+  else if (bottomKind === roomId) bottom = thin;
+  else bottom = none;
+
+  return { top, left, right, bottom };
+}
+
+function cellHTML(r, c, s) {
+  const k = key(r, c);
+  if (s.voidSet.has(k)) {
+    return `<div class="cell void" data-r="${r}" data-c="${c}"></div>`;
+  }
+  const roomId = s.idx[k];
+  const room = s.roomMap[roomId];
+  const b = borders(s, r, c);
+  const conflict = conflictKeys.has(k) ? ' conflict' : '';
+  const floor = s.flooring[k];
+  let bgStyle = '';
+  let floorCls = '';
+  if (floor) {
+    if (floor.type === 'water') {
+      floorCls = ' floor-water';
+    } else {
+      floorCls = ` floor-${floor.type}`;
+      bgStyle = `--floor-color:${floor.color};--floor-color2:${shade(floor.color, -18)};`;
+    }
+  } else {
+    bgStyle = `background:${room ? room.color : 'var(--cell-bg)'};`;
+  }
+  let content = '';
+  const objType = s.objects[k];
+  if (objType && objType !== 'bed') {
+    const o = objectById(objType);
+    if (o) {
+      const dim = o.walkable ? ' obj-dim' : '';
+      if (o.variants) {
+        const v = o.variants.find((x) => x.id === s.objectVariant[k]) || o.variants[0];
+        content += `<img class="obj-img${dim}" src="${v.img}" alt="${o.label}" draggable="false">`;
+      } else if (o.img) {
+        content += `<img class="obj-img${dim}" src="${o.img}" alt="${o.label}" draggable="false">`;
+      } else if (o.color) {
+        content += shapeHTML(r, c, s, objType, dim);
+      } else {
+        content += `<div class="obj-icon${dim}">${o.icon}</div>`;
+      }
+    }
+  }
+  const def = s.definitive[k];
+  if (def) {
+    const color = s.letterColor[def] || '#111';
+    content += `<div class="def-letter" style="color:${color};border-color:${color}">${def}</div>`;
+  } else if (s.marks[k]) {
+    content += `<div class="xmark">✕</div>`;
+  } else {
+    const pencils = s.pencils[k] || [];
+    if (pencils.length) {
+      content += `<div class="pencils">${pencils.map((l) => `<span style="color:${s.letterColor[l] || '#111'}">${l}</span>`).join('')}</div>`;
+    }
+  }
+  return `<div class="cell${floorCls}${conflict}" data-r="${r}" data-c="${c}" style="${bgStyle}border-top:${b.top};border-left:${b.left};border-right:${b.right};border-bottom:${b.bottom}">${content}</div>`;
+}
+
+function shapeHTML(r, c, s, type, dim = '') {
+  const o = objectById(type);
+  const same = (rr, cc) => rr >= 0 && cc >= 0 && rr < s.rows && cc < s.cols && s.objects[key(rr, cc)] === type;
+  const hasTop = same(r - 1, c);
+  const hasBottom = same(r + 1, c);
+  const hasLeft = same(r, c - 1);
+  const hasRight = same(r, c + 1);
+
+  const inset = 'calc(var(--cell) * 0.06)';
+  const rad = 'calc(var(--cell) * 0.14)';
+  const mt = hasTop ? '0' : inset;
+  const mb = hasBottom ? '0' : inset;
+  const ml = hasLeft ? '0' : inset;
+  const mr = hasRight ? '0' : inset;
+  const rtl = (!hasTop && !hasLeft) ? rad : '0';
+  const rtr = (!hasTop && !hasRight) ? rad : '0';
+  const rbr = (!hasBottom && !hasRight) ? rad : '0';
+  const rbl = (!hasBottom && !hasLeft) ? rad : '0';
+
+  return `<div class="shape${dim}" style="background:${o.color};margin:${mt} ${mr} ${mb} ${ml};border-radius:${rtl} ${rtr} ${rbr} ${rbl};"></div>`;
+}
+
+export function renderGrid() {
+  const grid = document.getElementById('grid');
+  const doc = store.doc;
+  const { rows, cols } = doc.grid;
+
+  const drawing = store.mode === 'play' || (store.tool.type !== 'select');
+  grid.classList.toggle('drawing', drawing);
+
+  const wrap = document.getElementById('canvas-wrap');
+  const scrollEl = grid.closest('.grid-scroll');
+  const availW = Math.max(0, wrap.clientWidth - 24);
+  const availH = Math.max(0, scrollEl ? scrollEl.clientHeight - 32 : 0);
+
+  let cell;
+  if (store.mode === 'play') {
+    cell = Math.floor(Math.min(availW / cols, availH / rows));
+    cell = Math.max(22, Math.min(120, cell));
+  } else {
+    const base = Math.max(22, Math.min(60, Math.floor(availW / cols)));
+    cell = Math.max(14, Math.min(200, Math.round(base * (store.zoom || 1))));
+  }
+
+  grid.style.setProperty('--cell', `${cell}px`);
+  grid.style.gridTemplateColumns = `repeat(${cols}, ${cell}px)`;
+
+  const s = collect(doc);
+  let html = '';
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) html += cellHTML(r, c, s);
+  grid.innerHTML = html;
+
+  renderWindows(grid, doc, cell);
+  renderDoors(grid, doc, cell);
+  renderRoomNames(grid, doc, s, cell);
+  renderBeds(grid, doc, s, cell);
+  renderGhostStamp(grid, cell);
+}
+
+function bedHolderHTML(w, h, rot, cell, ghost) {
+  const inset = Math.max(1, Math.round(cell * 0.05));
+  const holderW = w * cell - inset * 2;
+  const holderH = h * cell - inset * 2;
+  const long = Math.max(w, h) * cell - inset * 2;
+  const short = Math.min(w, h) * cell - inset * 2;
+  const imgStyle = `width:${short}px;height:${long}px;transform:translate(-50%,-50%) rotate(${rot * 90}deg);`;
+  const cls = ghost ? 'bed ghost' : 'bed';
+  return `<div class="${cls}" style="left:${inset}px;top:${inset}px;width:${holderW}px;height:${holderH}px;"><img src="assets/bed.png" alt="Bed" draggable="false" style="${imgStyle}"></div>`;
+}
+
+function renderGhostStamp(grid, cell) {
+  if (store.tool.type !== 'object') return;
+  const o = objectById(store.tool.objectType);
+  if (!o || !(o.cells > 1)) return;
+  if (!store.preview) return;
+  const a = stampAnchorFor(o.id, store.preview.r, store.preview.c);
+  const anchor = grid.querySelector(`.cell[data-r="${a.r0}"][data-c="${a.c0}"]`);
+  if (!anchor) return;
+  if (o.id === 'bed') {
+    const w = a.vertical ? 1 : a.n;
+    const h = a.vertical ? a.n : 1;
+    anchor.insertAdjacentHTML('beforeend', bedHolderHTML(w, h, store.rotation, cell, true));
+  } else {
+    const holderW = (a.vertical ? 1 : a.n) * cell - 4;
+    const holderH = (a.vertical ? a.n : 1) * cell - 4;
+    anchor.insertAdjacentHTML('beforeend', `<div class="stamp-ghost" style="left:2px;top:2px;width:${holderW}px;height:${holderH}px;"></div>`);
+  }
+}
+
+function renderBeds(grid, doc, s, cell) {
+  const { rows, cols } = doc.grid;
+  const visited = new Set();
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const k = key(r, c);
+    if (s.objects[k] !== 'bed' || visited.has(k)) continue;
+    const region = [];
+    const q = [[r, c]];
+    visited.add(k);
+    while (q.length) {
+      const [cr, cc] = q.shift();
+      region.push([cr, cc]);
+      for (const [nr, nc] of [[cr - 1, cc], [cr + 1, cc], [cr, cc - 1], [cr, cc + 1]]) {
+        if (nr < 0 || nc < 0 || nr >= rows || nc >= cols) continue;
+        const nk = key(nr, nc);
+        if (visited.has(nk) || s.objects[nk] !== 'bed') continue;
+        visited.add(nk);
+        q.push([nr, nc]);
+      }
+    }
+    const minR = Math.min(...region.map((x) => x[0]));
+    const maxR = Math.max(...region.map((x) => x[0]));
+    const minC = Math.min(...region.map((x) => x[1]));
+    const maxC = Math.max(...region.map((x) => x[1]));
+    const w = maxC - minC + 1;
+    const h = maxR - minR + 1;
+    const horizontal = w >= h;
+    let rot = doc.objectRotation && doc.objectRotation[key(minR, minC)];
+    if (rot === undefined) rot = horizontal ? 1 : 0;
+    if (horizontal) rot = (rot % 2 === 0) ? 1 : rot;
+    else rot = (rot % 2 === 1) ? 0 : rot;
+    const anchor = grid.querySelector(`.cell[data-r="${minR}"][data-c="${minC}"]`);
+    if (!anchor) continue;
+    anchor.insertAdjacentHTML('beforeend', bedHolderHTML(w, h, rot, cell, false));
+  }
+}
+
+function renderWindows(grid, doc, cell) {
+  for (const w of doc.windows) {
+    if (!isWallEdge(doc, w.r, w.c, w.side)) continue;
+    const cellEl = grid.querySelector(`.cell[data-r="${w.r}"][data-c="${w.c}"]`);
+    if (!cellEl) continue;
+    const mark = document.createElement('div');
+    mark.className = `window w-${w.side}`;
+    cellEl.appendChild(mark);
+  }
+}
+
+function renderDoors(grid, doc, cell) {
+  for (const d of doc.doors) {
+    if (!isWallEdge(doc, d.r, d.c, d.side)) continue;
+    const cellEl = grid.querySelector(`.cell[data-r="${d.r}"][data-c="${d.c}"]`);
+    if (!cellEl) continue;
+    const mark = document.createElement('div');
+    mark.className = `door w-${d.side}`;
+    cellEl.appendChild(mark);
+  }
+}
+
+function renderRoomNames(grid, doc, s, cell) {
+  const seen = new Set();
+  for (let r = 0; r < s.rows; r++) for (let c = 0; c < s.cols; c++) {
+    const k = key(r, c);
+    const roomId = s.idx[k];
+    if (!roomId || seen.has(roomId)) continue;
+    const room = s.roomMap[roomId];
+    if (!room || !room.name) continue;
+    seen.add(roomId);
+    const cellEl = grid.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`);
+    if (!cellEl) continue;
+    const label = document.createElement('div');
+    label.className = 'room-name';
+    label.textContent = room.name;
+    cellEl.appendChild(label);
+  }
+}

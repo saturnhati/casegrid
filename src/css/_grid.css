@@ -1,0 +1,71 @@
+.cell {
+  width: var(--cell);
+  height: var(--cell);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cell-bg);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-x pan-y;
+}
+.grid.drawing .cell { touch-action: none; }
+.cell > * { pointer-events: none; }
+.cell.void { background: repeating-linear-gradient(45deg, var(--void-a), var(--void-a) 4px, var(--void-b) 4px, var(--void-b) 8px); }
+.cell.conflict::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border: 3px solid var(--danger);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.floor-plain { background: var(--floor-color); }
+.floor-checker {
+  background-color: var(--floor-color);
+  background-image: linear-gradient(45deg, var(--floor-color2) 25%, transparent 25%), linear-gradient(-45deg, var(--floor-color2) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, var(--floor-color2) 75%), linear-gradient(-45deg, transparent 75%, var(--floor-color2) 75%);
+  background-size: calc(var(--cell, 28px) / 2) calc(var(--cell, 28px) / 2);
+  background-position: 0 0, 0 calc(var(--cell, 28px) / 4), calc(var(--cell, 28px) / 4) calc(var(--cell, 28px) / -4), calc(var(--cell, 28px) / -4) 0;
+}
+.floor-planks {
+  background: repeating-linear-gradient(to bottom, var(--floor-color) 0, var(--floor-color) calc(var(--cell, 28px) * 0.25 - 1px), var(--floor-color2) calc(var(--cell, 28px) * 0.25 - 1px), var(--floor-color2) calc(var(--cell, 28px) * 0.25));
+}
+.floor-tiles {
+  background-color: var(--floor-color);
+  background-image: linear-gradient(var(--floor-color2) 1px, transparent 1px), linear-gradient(90deg, var(--floor-color2) 1px, transparent 1px);
+  background-size: calc(var(--cell, 28px) / 2) calc(var(--cell, 28px) / 2);
+}
+.floor-dots {
+  background-color: var(--floor-color);
+  background-image: radial-gradient(circle, var(--floor-color2) 18%, transparent 18%);
+  background-size: calc(var(--cell, 28px) / 2) calc(var(--cell, 28px) / 2);
+}
+.floor-stripes {
+  background: repeating-linear-gradient(45deg, var(--floor-color) 0, var(--floor-color) 7px, var(--floor-color2) 7px, var(--floor-color2) 10px);
+}
+.floor-water {
+  background-color: #6fb7de;
+  background-image: repeating-linear-gradient(to bottom, rgba(255,255,255,0.28) 0 3px, rgba(255,255,255,0) 3px 10px);
+}
+.floor-grass {
+  background-color: var(--floor-color);
+  background-image: repeating-linear-gradient(90deg, var(--floor-color2) 0 1px, transparent 1px 3px);
+}
+.floor-asphalt {
+  background-color: var(--floor-color);
+  background-image: radial-gradient(circle, var(--floor-color2) 25%, transparent 25%);
+  background-size: 3px 3px;
+}
+.floor-sand {
+  background-color: var(--floor-color);
+  background-image: radial-gradient(circle, var(--floor-color2) 20%, transparent 20%);
+  background-size: 2px 2px;
+}
+.floor-stone {
+  background-color: var(--floor-color2);
+  background-image: radial-gradient(circle, var(--floor-color) 55%, transparent 55%);
+  background-size: calc(var(--cell, 28px) / 2) calc(var(--cell, 28px) / 2);
+}

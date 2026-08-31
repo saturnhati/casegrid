@@ -6,15 +6,22 @@ Editor + risolutore per Murdoku (Sudoku + murder mystery). Web app PWA, nessun b
 
 ```bash
 cd "Coding Projects/murdoku"
-npx serve            # oppure: python3 -m http.server 8000
+pnpm dev              # server statico zero-dip (scripts/serve.mjs, porta 8000)
 ```
 
-È una PWA: si può installare su iPad/iPhone ("Aggiungi a schermata Home"). Non aprire `index.html` direttamente (serve un server HTTP per i moduli ES e il service worker).
+È una PWA: si può installare su iPad/iPhone ("Aggiungi a schermata Home"). Non aprire `index.html` direttamente (serve un server HTTP per i moduli ES e il service worker). Niente `pnpm install` necessario: non ci sono dipendenze.
 
 ## Architettura
 
 - **Vanilla JS + ES modules**, nessuna dipendenza, nessun build step.
-- File: `js/state.js` (modello dati + undo), `js/render.js` (griglia + sidebar), `js/edit.js` (interazioni edit), `js/play.js` (interazioni gioco), `js/io.js` (export/import JSON), `js/app.js` (bootstrap/eventi), `js/defaults.js` (definizione oggetti/palette).
+- Tutto il codice vive in `src/`, separato in `src/css` e `src/js`.
+- Ogni modulo è una cartella con un `index.js` che ri-esporta gli altri file, nominati con `_` davanti (così `index` resta sempre l'ultimo file, visibile in fondo alla tree view).
+- Struttura:
+  - `src/js/index.js` — entry point (avvia `app`).
+  - `src/js/app/` — bootstrap, eventi DOM, tema, zoom, popover, modal.
+  - `src/js/state/` — modello dati + undo, diviso per dominio (`_store`, `_rooms`, `_objects`, `_flooring`, `_characters`, `_play`).
+  - `src/js/render/` — rendering (`_grid`, `_toolbar`, `_sidebar`, `_topbar`, `_all`, `_util`).
+  - `src/js/edit/`, `src/js/play/`, `src/js/io/`, `src/js/defaults/`.
 - **Undo** a snapshot (stack di copie del documento).
 - **Tema** chiaro/scuro (toggle in alto, salvato in `localStorage`).
 

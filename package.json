@@ -1,0 +1,13 @@
+{
+  "name": "murdoku",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Murdoku Studio — editor/solver PWA for Murdoku puzzles (vanilla HTML/CSS/JS, zero dependencies)",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
+    "icons": "node scripts/generate-icons.mjs"
+  }
+}
