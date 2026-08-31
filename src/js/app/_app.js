@@ -1,4 +1,4 @@
-import { store, setMode, setTool, newLevel, undo, addRoom, renameRoom, deleteRoom, selectCharacter, addCharacter, updateCharacter, deleteCharacter, setClues, setNotes, resizeGrid, verify, ensureSelectedRoom, rotateCW, mirror, renameLevel } from '../state/index.js';
+import { store, setMode, setTool, newLevel, undo, addRoom, renameRoom, deleteRoom, selectCharacter, addCharacter, updateCharacter, deleteCharacter, setClues, setNotes, resizeGrid, verify, ensureSelectedRoom, rotateCW, mirror, toggleMirrored, renameLevel } from '../state/index.js';
 import { renderAll, renderGrid, renderSidebar, renderToolbar, setConflicts, updateTopbar } from '../render/index.js';
 import * as edit from '../edit/index.js';
 import * as play from '../play/index.js';
@@ -181,7 +181,13 @@ function onClick(e) {
     case 'floor-water': store.floorType = 'water'; setTool({ type: 'floor', objectType: null }); refresh(); break;
     case 'floor-eraser': store.floorType = null; setTool({ type: 'floor', objectType: null }); refresh(); break;
     case 'rotate': rotateCW(); refresh(); break;
-    case 'mirror': mirror(); refresh(); break;
+    case 'mirror': {
+      const mo = objectById(store.tool.objectType);
+      if (mo && mo.mirrorable && !mo.rotatable) toggleMirrored();
+      else mirror();
+      refresh();
+      break;
+    }
     case 'zoom-in': zoomBy(1.2); break;
     case 'zoom-out': zoomBy(1 / 1.2); break;
     case 'zoom-reset': store.zoom = 1; refresh(); break;
@@ -359,11 +365,17 @@ function bindUI() {
   window.addEventListener('keydown', (e) => {
     if (store.mode !== 'edit' || store.tool.type !== 'object') return;
     const o = objectById(store.tool.objectType);
-    if (!o || !o.rotatable) return;
+    if (!o) return;
     const k = e.key.toLowerCase();
-    if (k === 'r') { e.preventDefault(); rotateCW(); }
-    else if (k === 'm') { e.preventDefault(); mirror(); }
-    else return;
+    if (k === 'r') {
+      if (!o.rotatable) return;
+      e.preventDefault(); rotateCW();
+    } else if (k === 'm') {
+      if (!o.rotatable && !o.mirrorable) return;
+      e.preventDefault();
+      if (o.mirrorable && !o.rotatable) toggleMirrored();
+      else mirror();
+    } else return;
     renderToolbar();
     renderGrid();
   });

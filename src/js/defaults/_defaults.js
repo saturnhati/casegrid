@@ -68,7 +68,15 @@ export const OBJECT_TYPES = [
     { id: 'turquoise', label: 'Turquoise', img: 'assets/tarp_turquoise.png' },
     { id: 'yellow', label: 'Yellow', img: 'assets/tarp_yellow.png' }
   ] },
-  { id: 'car', label: 'Car', icon: '🚗', walkable: true, cells: 2 },
+  { id: 'car', label: 'Car', icon: '🚗', walkable: true, cells: 2, mirrorable: true, variants: [
+    { id: 'green', label: 'Green', img: 'assets/car_green.png' },
+    { id: 'grey', label: 'Grey', img: 'assets/car_grey.png' },
+    { id: 'pink', label: 'Pink', img: 'assets/car_pink.png' },
+    { id: 'purple', label: 'Purple', img: 'assets/car_purple.png' },
+    { id: 'red', label: 'Red', img: 'assets/car_red.png' },
+    { id: 'turquoise', label: 'Turquoise', img: 'assets/car_turquoise.png' },
+    { id: 'yellow', label: 'Yellow', img: 'assets/car_yellow.png' }
+  ] },
   { id: 'bus', label: 'Bus', icon: '🚌', walkable: true, cells: 3 },
   { id: 'mud', label: 'Mud', icon: '🟫', walkable: true, img: 'assets/mud.png' },
   { id: 'plant', label: 'Plant', icon: '🪴', walkable: false, img: 'assets/plant.png' },

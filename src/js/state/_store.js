@@ -50,6 +50,7 @@ export const store = {
   dragging: false,
   dragStart: null,
   rotation: 0,
+  mirrored: false,
   preview: null,
   zoom: 1,
   sidebarTab: 'objects',
@@ -87,9 +88,14 @@ export function mirror() {
   store.rotation = (store.rotation + 2) % 4;
 }
 
+export function toggleMirrored() {
+  store.mirrored = !store.mirrored;
+}
+
 export function setMode(mode) { store.mode = mode; store.preview = null; }
 export function setTool(tool) {
   store.tool = tool;
+  store.mirrored = false;
   if (!(tool.type === 'object' && tool.objectType === 'bed')) store.preview = null;
 }
 

@@ -327,13 +327,19 @@ function bedImage(o, variantId) {
   return o.img;
 }
 
-function bedHolderHTML(w, h, rot, cell, ghost, img, label = 'Object') {
+function bedHolderHTML(w, h, rot, cell, ghost, img, label = 'Object', horizontal = false) {
   const inset = Math.max(1, Math.round(cell * 0.05));
   const holderW = w * cell - inset * 2;
   const holderH = h * cell - inset * 2;
   const long = Math.max(w, h) * cell - inset * 2;
   const short = Math.min(w, h) * cell - inset * 2;
-  const imgStyle = `width:${short}px;height:${long}px;transform:translate(-50%,-50%) rotate(${rot * 90}deg);`;
+  let imgStyle;
+  if (horizontal) {
+    const flip = (rot === 1) ? ' scaleX(-1)' : '';
+    imgStyle = `width:${long}px;height:${short}px;transform:translate(-50%,-50%)${flip};`;
+  } else {
+    imgStyle = `width:${short}px;height:${long}px;transform:translate(-50%,-50%) rotate(${rot * 90}deg);`;
+  }
   const cls = ghost ? 'bed ghost' : 'bed';
   return `<div class="${cls}" style="left:${inset}px;top:${inset}px;width:${holderW}px;height:${holderH}px;"><img src="${img}" alt="${label}" draggable="false" style="${imgStyle}"></div>`;
 }
@@ -347,9 +353,11 @@ function renderGhostStamp(grid, cell) {
   const anchor = grid.querySelector(`.cell[data-r="${a.r0}"][data-c="${a.c0}"]`);
   if (!anchor) return;
   if (isStampObject(o)) {
-    const w = a.vertical ? 1 : a.n;
-    const h = a.vertical ? a.n : 1;
-    anchor.insertAdjacentHTML('beforeend', bedHolderHTML(w, h, store.rotation, cell, true, bedImage(o, store.objectVariant), o.label));
+    const horizontal = !o.rotatable;
+    const w = horizontal ? a.n : (a.vertical ? 1 : a.n);
+    const h = horizontal ? 1 : (a.vertical ? a.n : 1);
+    const rot = horizontal ? (store.mirrored ? 1 : 0) : store.rotation;
+    anchor.insertAdjacentHTML('beforeend', bedHolderHTML(w, h, rot, cell, true, bedImage(o, store.objectVariant), o.label, horizontal));
   } else {
     const holderW = (a.vertical ? 1 : a.n) * cell - 4;
     const holderH = (a.vertical ? a.n : 1) * cell - 4;
@@ -365,12 +373,13 @@ function renderStamps(grid, doc, s, cell) {
     const [r, c] = parseKey(anchorKey);
     const rot = rotation[anchorKey];
     const n = o.cells || 2;
+    const horizontal = !o.rotatable;
     const vertical = (rot % 2 === 0);
-    const w = vertical ? 1 : n;
-    const h = vertical ? n : 1;
+    const w = horizontal ? n : (vertical ? 1 : n);
+    const h = horizontal ? 1 : (vertical ? n : 1);
     const anchor = grid.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`);
     if (!anchor) continue;
-    anchor.insertAdjacentHTML('beforeend', bedHolderHTML(w, h, rot, cell, false, bedImage(o, s.objectVariant[anchorKey]), o.label));
+    anchor.insertAdjacentHTML('beforeend', bedHolderHTML(w, h, rot, cell, false, bedImage(o, s.objectVariant[anchorKey]), o.label, horizontal));
   }
 }
 

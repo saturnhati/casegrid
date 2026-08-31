@@ -30,9 +30,11 @@ export function stampObject(type, r, c) {
   }
   const anchorKey = key(a.r0, a.c0);
   const variant = (o.variants && store.objectVariant) ? store.objectVariant : null;
+  const mirrorVal = o.mirrorable ? (store.mirrored ? 1 : 0) : null;
   const changed = cells.some(([rr, cc]) =>
     rr >= 0 && cc >= 0 && rr < doc.grid.rows && cc < doc.grid.cols && !isVoidCell(doc, rr, cc) && (doc.objects[key(rr, cc)] || null) !== type
   ) || (o.rotatable && doc.objectRotation[anchorKey] !== store.rotation)
+    || (o.mirrorable && doc.objectRotation[anchorKey] !== mirrorVal)
     || (variant && (doc.objectVariant[anchorKey] || null) !== variant);
   if (!changed) return false;
   pushHistory();
@@ -42,6 +44,7 @@ export function stampObject(type, r, c) {
     doc.objects[key(rr, cc)] = type;
   }
   if (o.rotatable) doc.objectRotation[anchorKey] = store.rotation;
+  else if (o.mirrorable) doc.objectRotation[anchorKey] = mirrorVal;
   if (variant) doc.objectVariant[anchorKey] = variant;
   else delete doc.objectVariant[anchorKey];
   return true;

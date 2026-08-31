@@ -13,10 +13,13 @@ export function renderToolbar() {
     const roomLabel = roomById(doc, store.selectedRoomId) ? `Room: ${roomById(doc, store.selectedRoomId).name}` : 'Room';
     const rotateArrows = ['↑', '→', '↓', '←'];
     const activeObj = t.type === 'object' ? objectById(t.objectType) : null;
-    const rotControls = (activeObj && activeObj.rotatable)
-      ? `<button class="tool-btn" data-action="rotate" title="Rotate 90° (R)">⟳</button>
-         <button class="tool-btn" data-action="mirror" title="Mirror (M)">⇋ ${rotateArrows[store.rotation]}</button>`
-      : '';
+    let rotControls = '';
+    if (activeObj && activeObj.rotatable) {
+      rotControls = `<button class="tool-btn" data-action="rotate" title="Rotate 90° (R)">⟳</button>
+         <button class="tool-btn" data-action="mirror" title="Mirror (M)">⇋ ${rotateArrows[store.rotation]}</button>`;
+    } else if (activeObj && activeObj.mirrorable) {
+      rotControls = `<button class="tool-btn${store.mirrored ? ' active' : ''}" data-action="mirror" title="Mirror (M)">⇋ Mirror</button>`;
+    }
     bar.innerHTML = `
       <div class="tool-group">
         ${toolBtn('select', '⟲ Select', t.type === 'select')}
