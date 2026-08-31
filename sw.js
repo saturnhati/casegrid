@@ -1,4 +1,4 @@
-const CACHE = 'murdoku-v23';
+const CACHE = 'murdoku-v24';
 const ASSETS = [
   './',
   './index.html',
@@ -66,10 +66,20 @@ const ASSETS = [
   './assets/floor_grass_3.png',
   './assets/floor_grass_4.png',
   './assets/floor_water.png',
+  './assets/horse.png',
+  './assets/mud.png',
+  './assets/oil_stain.png',
   './assets/plant.png',
   './assets/shelf.png',
   './assets/statue.png',
   './assets/table.png',
+  './assets/tarp_blue.png',
+  './assets/tarp_green.png',
+  './assets/tarp_pink.png',
+  './assets/tarp_purple.png',
+  './assets/tarp_red.png',
+  './assets/tarp_turquoise.png',
+  './assets/tarp_yellow.png',
   './assets/tree.png',
   './assets/tv.png'
 ];

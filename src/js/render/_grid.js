@@ -95,9 +95,9 @@ function cellHTML(r, c, s) {
   }
   let content = '';
   const objType = s.objects[k];
-  if (objType && objType !== 'bed') {
+  if (objType) {
     const o = objectById(objType);
-    if (o) {
+    if (o && !isStampObject(o)) {
       const dim = o.walkable ? ' obj-dim' : '';
       if (o.variants) {
         const v = variantOf(o, s.objectVariant[k]);
@@ -130,6 +130,10 @@ function cellHTML(r, c, s) {
 function variantOf(o, id) {
   if (!o.variants || !o.variants.length) return null;
   return o.variants.find((x) => x.id === id) || o.variants[0];
+}
+
+function isStampObject(o) {
+  return !!(o && o.cells > 1 && (o.img || (o.variants && o.variants.length)));
 }
 
 function cellHash(r, c) {
@@ -210,7 +214,7 @@ export function renderGrid() {
   renderWindows(grid, doc, cell);
   renderDoors(grid, doc, cell);
   renderRoomNames(grid, doc, s, cell);
-  renderBeds(grid, doc, s, cell);
+  renderStamps(grid, doc, s, cell);
   renderGhostStamp(grid, cell);
 }
 
@@ -222,7 +226,7 @@ function bedImage(o, variantId) {
   return o.img;
 }
 
-function bedHolderHTML(w, h, rot, cell, ghost, img) {
+function bedHolderHTML(w, h, rot, cell, ghost, img, label = 'Object') {
   const inset = Math.max(1, Math.round(cell * 0.05));
   const holderW = w * cell - inset * 2;
   const holderH = h * cell - inset * 2;
@@ -230,7 +234,7 @@ function bedHolderHTML(w, h, rot, cell, ghost, img) {
   const short = Math.min(w, h) * cell - inset * 2;
   const imgStyle = `width:${short}px;height:${long}px;transform:translate(-50%,-50%) rotate(${rot * 90}deg);`;
   const cls = ghost ? 'bed ghost' : 'bed';
-  return `<div class="${cls}" style="left:${inset}px;top:${inset}px;width:${holderW}px;height:${holderH}px;"><img src="${img}" alt="Bed" draggable="false" style="${imgStyle}"></div>`;
+  return `<div class="${cls}" style="left:${inset}px;top:${inset}px;width:${holderW}px;height:${holderH}px;"><img src="${img}" alt="${label}" draggable="false" style="${imgStyle}"></div>`;
 }
 
 function renderGhostStamp(grid, cell) {
@@ -241,10 +245,10 @@ function renderGhostStamp(grid, cell) {
   const a = stampAnchorFor(o.id, store.preview.r, store.preview.c);
   const anchor = grid.querySelector(`.cell[data-r="${a.r0}"][data-c="${a.c0}"]`);
   if (!anchor) return;
-  if (o.id === 'bed') {
+  if (isStampObject(o)) {
     const w = a.vertical ? 1 : a.n;
     const h = a.vertical ? a.n : 1;
-    anchor.insertAdjacentHTML('beforeend', bedHolderHTML(w, h, store.rotation, cell, true, bedImage(o, store.objectVariant)));
+    anchor.insertAdjacentHTML('beforeend', bedHolderHTML(w, h, store.rotation, cell, true, bedImage(o, store.objectVariant), o.label));
   } else {
     const holderW = (a.vertical ? 1 : a.n) * cell - 4;
     const holderH = (a.vertical ? a.n : 1) * cell - 4;
@@ -252,20 +256,20 @@ function renderGhostStamp(grid, cell) {
   }
 }
 
-function renderBeds(grid, doc, s, cell) {
-  const bed = objectById('bed');
-  const n = bed.cells || 2;
+function renderStamps(grid, doc, s, cell) {
   const rotation = doc.objectRotation || {};
   for (const anchorKey of Object.keys(rotation)) {
-    if (s.objects[anchorKey] !== 'bed') continue;
+    const o = objectById(s.objects[anchorKey]);
+    if (!isStampObject(o)) continue;
     const [r, c] = parseKey(anchorKey);
     const rot = rotation[anchorKey];
+    const n = o.cells || 2;
     const vertical = (rot % 2 === 0);
     const w = vertical ? 1 : n;
     const h = vertical ? n : 1;
     const anchor = grid.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`);
     if (!anchor) continue;
-    anchor.insertAdjacentHTML('beforeend', bedHolderHTML(w, h, rot, cell, false, bedImage(bed, s.objectVariant[anchorKey])));
+    anchor.insertAdjacentHTML('beforeend', bedHolderHTML(w, h, rot, cell, false, bedImage(o, s.objectVariant[anchorKey]), o.label));
   }
 }
 
