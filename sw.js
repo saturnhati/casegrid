@@ -1,4 +1,4 @@
-const CACHE = 'murdoku-v22';
+const CACHE = 'murdoku-v23';
 const ASSETS = [
   './',
   './index.html',

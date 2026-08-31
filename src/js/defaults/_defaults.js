@@ -1,19 +1,19 @@
 export const DIFFICULTIES = ['very easy', 'easy', 'medium', 'hard', 'expert'];
 
 export const FLOOR_PATTERNS = [
-  { id: 'plain', label: 'Plain' },
-  { id: 'checker', label: 'Checker' },
-  { id: 'planks', label: 'Planks' },
-  { id: 'tiles', label: 'Tiles' },
-  { id: 'dots', label: 'Dots' },
-  { id: 'stripes', label: 'Stripes' },
-  { id: 'grass', label: 'Grass', color: '#9dbb7c',
+  { id: 'plain', label: 'Solid', group: 'pattern' },
+  { id: 'checker', label: 'Chess tiles', group: 'pattern' },
+  { id: 'planks', label: 'Wooden boards', group: 'pattern' },
+  { id: 'tiles', label: 'Ceramic tiles', group: 'pattern' },
+  { id: 'dots', label: 'Polka dots', group: 'pattern' },
+  { id: 'stripes', label: 'Stripes', group: 'pattern' },
+  { id: 'grass', label: 'Grass', color: '#9dbb7c', group: 'ground',
     img: 'assets/floor_grass.png',
     tiles: ['assets/floor_grass.png', 'assets/floor_grass_2.png', 'assets/floor_grass_3.png', 'assets/floor_grass_4.png'],
     mirror: true },
-  { id: 'asphalt', label: 'Asphalt', color: '#8b9097' },
-  { id: 'stone', label: 'Stone path', color: '#b3b6b9' },
-  { id: 'sand', label: 'Sand', color: '#d8c9a6' }
+  { id: 'asphalt', label: 'Asphalt', color: '#8b9097', group: 'ground' },
+  { id: 'stone', label: 'Cobblestone', color: '#b3b6b9', group: 'ground' },
+  { id: 'sand', label: 'Sand', color: '#d8c9a6', group: 'ground' }
 ];
 
 export const FLOOR_COLORS = [

@@ -102,21 +102,49 @@
 .obj-btn.active { border-color: var(--accent); background: var(--item-active); }
 
 .floor-grid { display: flex; flex-wrap: wrap; gap: 6px; }
-.floor-swatch {
-  width: 36px;
-  height: 36px;
+.floor-group-label {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 12px 0 6px;
+}
+.floor-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 4px;
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: 6px;
+  background: var(--item-bg);
   cursor: pointer;
-  padding: 0;
-  font-size: 16px;
+  width: 62px;
+}
+.floor-tile:hover { border-color: var(--accent); }
+.floor-tile.active { border-color: var(--accent); background: var(--item-active); }
+.floor-tile small {
+  font-size: 9px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.15;
+}
+.floor-tile-preview {
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  border: 1px solid rgba(0,0,0,0.2);
+  display: block;
+}
+.floor-tile-preview.floor-eraser {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text);
-  background: var(--item-bg);
+  font-size: 20px;
+  color: var(--muted);
+  background: repeating-linear-gradient(45deg, var(--void-a), var(--void-a) 4px, var(--void-b) 4px, var(--void-b) 8px);
 }
-.floor-swatch.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
 .floor-colors { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .color-swatch {
   width: 24px;

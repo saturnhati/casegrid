@@ -82,6 +82,20 @@ function charactersTabHTML(doc) {
     </section>`;
 }
 
+function floorTileHTML(p) {
+  const active = store.tool.type === 'floor' && store.floorType === p.id ? ' active' : '';
+  const previewColor = p.color || store.floorColor;
+  return `<button class="floor-tile${active}" data-action="floor-pattern" data-type="${p.id}" data-color="${p.color || ''}" title="${p.label}">
+    <span class="floor-tile-preview floor-${p.id}" style="--cell:40px;--floor-color:${previewColor};--floor-color2:${shade(previewColor, -18)}"></span>
+    <small>${p.label}</small>
+  </button>`;
+}
+
+function floorGroupHTML(group, label) {
+  return `<div class="floor-group-label">${label}</div>
+    <div class="floor-grid">${FLOOR_PATTERNS.filter((p) => p.group === group).map(floorTileHTML).join('')}</div>`;
+}
+
 function roomsTabHTML(doc) {
   return `
     <section class="side-section">
@@ -102,22 +116,30 @@ function roomsTabHTML(doc) {
 
     <section class="side-section">
       <h2>Flooring</h2>
-      <label class="field-label">Pattern</label>
-      <div class="floor-grid">
-        ${FLOOR_PATTERNS.map((p) => {
-          const active = store.tool.type === 'floor' && store.floorType === p.id ? ' active' : '';
-          return `<button class="floor-swatch floor-${p.id}${active}" data-action="floor-pattern" data-type="${p.id}" data-color="${p.color || ''}" title="${p.label}" style="--floor-color:${store.floorColor};--floor-color2:${shade(store.floorColor, -18)}"></button>`;
-        }).join('')}
-        <button class="floor-swatch floor-water${store.tool.type === 'floor' && store.floorType === 'water' ? ' active' : ''}" data-action="floor-water" title="Water"></button>
-        <button class="floor-swatch floor-eraser" data-action="floor-eraser" title="Remove floor">⌫</button>
-      </div>
+
+      ${floorGroupHTML('pattern', 'Wood &amp; tiles')}
+
       <label class="field-label">Color</label>
       <div class="floor-colors">
         ${FLOOR_COLORS.map((c) => `<button class="color-swatch${store.floorColor === c ? ' active' : ''}" data-action="floor-color" data-color="${c}" style="background:${c}"></button>`).join('')}
         <label class="color-picker" title="Custom color"><input type="color" id="floor-color-picker" value="${store.floorColor}"><span>Custom</span></label>
       </div>
+
+      ${floorGroupHTML('ground', 'Ground')}
+
+      <div class="floor-group-label">Water</div>
+      <div class="floor-grid">
+        <button class="floor-tile${store.tool.type === 'floor' && store.floorType === 'water' ? ' active' : ''}" data-action="floor-water" title="Water">
+          <span class="floor-tile-preview floor-water" style="--cell:40px"></span>
+          <small>Water</small>
+        </button>
+        <button class="floor-tile" data-action="floor-eraser" title="Remove floor">
+          <span class="floor-tile-preview floor-eraser">⌫</span>
+          <small>Remove</small>
+        </button>
+      </div>
       <label class="walk-toggle"><input type="checkbox" id="water-walkable" ${store.waterWalkable ? 'checked' : ''}> Water is walkable</label>
-      <p class="hint">Pick a pattern/color, then paint cells with the Floor tool in the toolbar.</p>
+      <p class="hint">Pick a floor tile, then paint cells with the Floor tool in the toolbar.</p>
     </section>`;
 }
 
