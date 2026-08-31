@@ -7,7 +7,10 @@ export const FLOOR_PATTERNS = [
   { id: 'tiles', label: 'Tiles' },
   { id: 'dots', label: 'Dots' },
   { id: 'stripes', label: 'Stripes' },
-  { id: 'grass', label: 'Grass', color: '#9dbb7c' },
+  { id: 'grass', label: 'Grass', color: '#9dbb7c',
+    img: 'assets/floor_grass.png',
+    tiles: ['assets/floor_grass.png', 'assets/floor_grass_2.png', 'assets/floor_grass_3.png', 'assets/floor_grass_4.png'],
+    mirror: true },
   { id: 'asphalt', label: 'Asphalt', color: '#8b9097' },
   { id: 'stone', label: 'Stone path', color: '#b3b6b9' },
   { id: 'sand', label: 'Sand', color: '#d8c9a6' }

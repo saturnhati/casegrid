@@ -1,5 +1,5 @@
 import { store, buildRoomIndex, isVoidCell, key, parseKey, isWallEdge, stampAnchorFor } from '../state/index.js';
-import { objectById } from '../defaults/index.js';
+import { objectById, FLOOR_PATTERNS } from '../defaults/index.js';
 import { shade } from './_util.js';
 
 let conflictKeys = new Set();
@@ -77,12 +77,18 @@ function cellHTML(r, c, s) {
   const floor = s.flooring[k];
   let bgStyle = '';
   let floorCls = '';
+  let floorLayer = '';
   if (floor) {
     if (floor.type === 'water') {
-      floorCls = ' floor-water';
+      floorLayer = `<div class="floor-img" style="background-image:url(assets/floor_water.png)"></div>`;
     } else {
-      floorCls = ` floor-${floor.type}`;
-      bgStyle = `--floor-color:${floor.color};--floor-color2:${shade(floor.color, -18)};`;
+      const fp = FLOOR_PATTERNS.find((x) => x.id === floor.type);
+      if (fp && fp.tiles && fp.tiles.length) {
+        floorLayer = tileFloorHTML(r, c, fp);
+      } else {
+        floorCls = ` floor-${floor.type}`;
+        bgStyle = `--floor-color:${floor.color};--floor-color2:${shade(floor.color, -18)};`;
+      }
     }
   } else {
     bgStyle = `background:${room ? room.color : 'var(--cell-bg)'};`;
@@ -118,12 +124,29 @@ function cellHTML(r, c, s) {
       content += `<div class="pencils">${pencils.map((l) => `<span style="color:${s.letterColor[l] || '#111'}">${l}</span>`).join('')}</div>`;
     }
   }
-  return `<div class="cell${floorCls}${conflict}" data-r="${r}" data-c="${c}" style="${bgStyle}border-top:${b.top};border-left:${b.left};border-right:${b.right};border-bottom:${b.bottom}">${content}</div>`;
+  return `<div class="cell${floorCls}${conflict}" data-r="${r}" data-c="${c}" style="${bgStyle}border-top:${b.top};border-left:${b.left};border-right:${b.right};border-bottom:${b.bottom}">${floorLayer}${content}</div>`;
 }
 
 function variantOf(o, id) {
   if (!o.variants || !o.variants.length) return null;
   return o.variants.find((x) => x.id === id) || o.variants[0];
+}
+
+function cellHash(r, c) {
+  let h = (r * 374761393 + c * 668265263) | 0;
+  h = (h ^ (h >> 13)) | 0;
+  h = Math.imul(h, 1274126177);
+  h = (h ^ (h >> 16)) | 0;
+  return h >>> 0;
+}
+
+function tileFloorHTML(r, c, p) {
+  const n = p.tiles.length;
+  const total = p.mirror ? n * 2 : n;
+  const v = cellHash(r, c) % total;
+  const idx = v % n;
+  const mirrored = v >= n;
+  return `<div class="floor-img${mirrored ? ' mirrored' : ''}" style="background-image:url(${p.tiles[idx]})"></div>`;
 }
 
 function shapeHTML(r, c, s, type, dim = '', color) {

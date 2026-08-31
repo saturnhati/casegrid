@@ -48,11 +48,29 @@
 }
 .floor-water {
   background-color: #6fb7de;
-  background-image: repeating-linear-gradient(to bottom, rgba(255,255,255,0.28) 0 3px, rgba(255,255,255,0) 3px 10px);
+  background-image: url('../../assets/floor_water.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
 }
 .floor-grass {
   background-color: var(--floor-color);
-  background-image: repeating-linear-gradient(90deg, var(--floor-color2) 0 1px, transparent 1px 3px);
+  background-image: url('../../assets/floor_grass.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+.floor-img {
+  position: absolute;
+  inset: 0;
+  background-size: var(--cell, 36px) var(--cell, 36px);
+  background-repeat: repeat;
+  image-rendering: pixelated;
+  z-index: 0;
+  pointer-events: none;
+}
+.floor-img.mirrored {
+  transform: scaleX(-1);
 }
 .floor-asphalt {
   background-color: var(--floor-color);
