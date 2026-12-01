@@ -1,6 +1,6 @@
 # Handoff — Murdoku Editor
 
-Data: 28 ago 2026 — punto di ripartenza per la prossima sessione.
+Data: **1 dic 2026** — punto di ripartenza per la prossima sessione.
 
 ## Come avviare
 
@@ -10,30 +10,32 @@ pnpm dev               # server statico zero-dip (scripts/serve.mjs, porta 8000)
 ```
 
 Non aprire `index.html` direttamente (servono HTTP per i moduli ES e il service worker).
-Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `murdoku-v17`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
+Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `murdoku-v48`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
 
 ## Stato attuale (funzionante)
 
 - PWA vanilla JS, nessun backend/DB, export/import JSON (nome file = nome livello).
 - Griglia custom + bordi irregolari (void), stanze separate dalla griglia, tool Room/Wand (flood-fill), finestre e porte sui muri.
-- **37 oggetti** (lista in `src/js/defaults/_defaults.js`): calpestabili/non, multi-cella.
-- Personaggi (nome/sesso/indizio/colore/lettera automatica), indizi generali (edit) e note (play).
-- Play mode: tap = lettera piccola, long-press = definitiva + X su riga/colonna, tool X, erase, undo, verify.
-- Livello: nome + difficoltà (very easy…expert).
-- Sidebar **4 tab**: Level · Characters · Rooms · Objects.
+- **38 oggetti** (lista in `src/js/defaults/_defaults.js`): calpestabili/non, multi-cella; **21 con asset reale** (SVG/PNG), 17 ancora emoji placeholder.
+- **Setting** classic / **medieval**: stanze nobili (flag per stanza), classi personaggio Noble/Villager/Knight con vincoli applicati in Play e in Verify.
+- Personaggi (nome/sesso/classe/indizio/colore/lettera automatica), indizi generali (edit) e note (play).
+- Play mode: tap = lettera piccola, long-press = definitiva + X su riga/colonna (e rimozione della lettera dai candidati), tool X, erase, undo, verify.
+- Livello: nome + setting + difficoltà (very easy…expert).
+- Sidebar **4 tab**: Level · Characters · Rooms · Objects. Hover su un personaggio evidenzia la sua lettera nella griglia.
 - **Flooring**: 6 pattern geometrici + 4 texture naturali (grass/asphalt/stone/sand) + acqua (flag calpestabile); color picker + palette.
-- Tema scuro (solo UI; la griglia resta identica). Zoom in edit mode. Stile pixel art (Press Start 2P / VT323).
+- Tema scuro (solo UI; la griglia resta identica). Zoom in edit mode. Stile pixel art (Press Start 2P / VT323 **self-hosted**, OFL).
 - Oggetti multi-cella a footprint fisso: letto (2, R+M), telo (2, R+M), auto (2, fisso), bus (3, fisso) — con piazzamento "stamp" e anteprima fantasma.
-- **Varianti colore** (popover) attive: sedia con 4 colori (Brown/Grey/Purple/Turquoise).
+- **Varianti colore** (popover) attive: poltrona 4 colori via SVG, letto 6 colori, auto/piantina/cespuglio/albero/chiazza d'olio a layer tinti con `tintFilter()`.
 - **Opacità oggetti calpestabili RIMOSSA** (messa a 1 in `src/css/_objects.css`, vedi `.obj-dim` e `.bed img`).
+- Service worker con precache di tutti gli asset (incluso `_tint.js` e i font); `scripts/serve.mjs` con path check corretto (`root + sep`).
 
-## Da riprendere domani (in ordine)
+## Da riprendere (in ordine)
 
-1. **Autotile rug/table** — convenzione già definita (13 tile 32×32 per oggetto: `_fill`, lati `_n/_s/_e/_w`, angoli esterni `_ne/_nw/_se/_sw`, angoli interni `_in_ne/...`). Manca solo il rendering: calcolare la bitmask dai vicini e scegliere il tile giusto (fallback all'attuale shape/colore finché i PNG non ci sono).
-2. **Varianti colore** per altri oggetti (meccanismo già pronto: campo `variants` in `defaults.js` + popover). Aggiungere `variants` man mano che arrivano i PNG.
-3. **Decisione in sospeso**: rinominare "Chair" → "Armchair"? (l'utente ha disegnato una poltrona; la UI oggi dice "Chair").
-4. **Opacità calpestabili**: se il problema torna, proporre un valore intermedio (es. 0.8) invece di 0.55/1.
-5. **Asset mancanti** (ancora emoji): horse, box, lion + tutti i nuovi oggetti (car/bus/tarp ecc.) + tile autotile (rug/table) + flooring PNG (opzionali, oggi via CSS).
+1. **Deploy statico** — decisione rimandata: GitHub Pages / Netlify / sottodominio. Nessuna configurazione presente.
+2. **Media portfolio** dopo il commit: `CAPTURE_ONLY=murdoku node capture/capture.mjs` + `optimize.mjs murdoku`; aggiungere URL demo in `myprojects/projects.js` quando esiste il deploy.
+3. **Autotile rug/table** — **congelato**: convenzione pronta (13 tile), rendering non attivo.
+4. **Asset mancanti**: house, box, lion, weapon_rack, cash_register, trash_can, debris, gift_box, locker, punching_bag, gas_pump, catapult, vase, pumpkin, cow, bear, pig.
+5. **Opacità calpestabili**: se il problema torna, proporre un valore intermedio (es. 0.8) invece di 0.55/1.
 6. **Script sync asset** (facoltativo): `sync-assets.sh` che copia da `~/Desktop/Murdoku tileset` a `assets/`.
 
 ## Dove cercare
@@ -49,7 +51,7 @@ Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `murdo
 ## Modello dati (campi chiave)
 
 ```json
-{ "version": 1, "name": "", "difficulty": "easy",
+{ "version": 1, "name": "", "setting": "classic", "difficulty": "easy",
   "grid": {"rows":9,"cols":9}, "rooms": [], "void": [],
   "windows": [], "doors": [],
   "flooring": {"0,0": {"type":"planks","color":"#cbb8a6"} | {"type":"water","walkable":true}},
@@ -58,9 +60,13 @@ Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `murdo
   "play": {"pencils": {}, "definitive": {}, "marks": {}} }
 ```
 
+`rooms[].noble` (bool) e `characters[].class` (`noble|villager|knight`) sono normalizzati in import (`src/js/io/_io.js`).
+
 ## Note tecniche / insidie
 
 - `store.rotation` è 0–3 (angolo = rotation×90). R = `rotateCW()` (toggle orientamento), M = `mirror()` (toggle specchio).
+- Le varianti a layer usano `<img style="filter:url(#tint-r-g-b)">`; il filtro SVG viene creato una volta da `src/js/render/_tint.js` ed è **obbligatorio nel precache**.
+- `objectById` risolve id, alias e label (case-insensitive): "Chair" e "Armchair" puntano entrambi a `chair`.
 - Le classi `.floor-*` devono stare DOPO `.cell` nel CSS (specificità) o il pavimento non si vede.
 - Il popover varianti è un elemento `#popover` appeso a `body`; si chiude su click fuori (listener `pointerdown` in `app.js`).
 - Verifica: bundle di controllo con `npx --yes esbuild src/js/index.js --bundle --outfile=/tmp/x.js` (solo per validare la sintassi, non serve in produzione).

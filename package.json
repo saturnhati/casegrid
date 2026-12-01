@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Murdoku Studio — editor/solver PWA for Murdoku puzzles (vanilla HTML/CSS/JS, zero dependencies)",
+  "license": "MIT",
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",

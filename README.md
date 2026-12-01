@@ -11,6 +11,12 @@ pnpm dev              # server statico zero-dip (scripts/serve.mjs, porta 8000)
 
 È una PWA: si può installare su iPad/iPhone ("Aggiungi a schermata Home"). Non aprire `index.html` direttamente (serve un server HTTP per i moduli ES e il service worker). Niente `pnpm install` necessario: non ci sono dipendenze.
 
+## Offline e font
+
+- `sw.js` fa **cache-first** e precarica tutti gli asset elencati in `ASSETS` (incluso `src/js/render/_tint.js` e i font).
+- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `murdoku-v48`) e ricaricare con Cmd+Shift+R.
+- I font *Press Start 2P* e *VT323* sono **self-hosted** in `assets/fonts/` (subset latin, woff2, licenza OFL in `assets/fonts/OFL-*.txt`): nessuna richiesta a Google Fonts, l'app è identica offline.
+
 ## Architettura
 
 - **Vanilla JS + ES modules**, nessuna dipendenza, nessun build step.
@@ -30,6 +36,10 @@ pnpm dev              # server statico zero-dip (scripts/serve.mjs, porta 8000)
 - **Edit** — costruzione: griglia, stanze, muri/finestre/porte, oggetti, personaggi, indizi, flooring.
 - **Play** — gioco: posizionamento personaggi (lettera piccola / definitiva), X, note, verifica.
 
+### Setting (Level)
+- **Classic** — regole base.
+- **Medieval** — stanze **nobili** (badge 👑 in tab Rooms) e classi personaggio: **Noble** (👑, solo celle nobili), **Villager** (🧑‍🌾, solo celle non nobili), **Knight** (🛡️, nessun vincolo). I vincoli sono applicati sia nel piazzamento in Play sia in **Verify**.
+
 ### Play mode (regole)
 - Seleziona un personaggio → **tap** = lettera piccola (candidato).
 - **Long-press** (500 ms) = lettera grande cerchiata (definitivo) + X automatiche su riga e colonna.
@@ -38,9 +48,9 @@ pnpm dev              # server statico zero-dip (scripts/serve.mjs, porta 8000)
 
 ## Sidebar (edit mode) — 4 tab
 
-1. **Level** — nome, difficoltà, griglia (righe×colonne).
-2. **Characters** — personaggi (nome, sesso, indizio, colore, lettera automatica) + indizi generali.
-3. **Rooms & Flooring** — stanze (nome, colore) e pavimenti/acqua.
+1. **Level** — nome, setting (classic/medieval), difficoltà, griglia (righe×colonne).
+2. **Characters** — personaggi (nome, sesso, classe in medieval, indizio, colore, lettera automatica) + indizi generali.
+3. **Rooms & Flooring** — stanze (nome, colore, flag nobile in medieval) e pavimenti/acqua.
 4. **Objects** — palette oggetti (con varianti colore e rotazione).
 
 ## Modello dati (JSON)
@@ -49,24 +59,25 @@ pnpm dev              # server statico zero-dip (scripts/serve.mjs, porta 8000)
 {
   "version": 1,
   "name": "Nome livello",
+  "setting": "classic",
   "difficulty": "easy",
   "grid": { "rows": 9, "cols": 9 },
-  "rooms": [ { "id": "r1", "name": "Cucina", "color": "#fdecea", "cells": [[0,0]] } ],
+  "rooms": [ { "id": "r1", "name": "Cucina", "color": "#fdecea", "noble": false, "cells": [[0,0]] } ],
   "void": [[4,4]],
   "windows": [{ "r": 0, "c": 0, "side": "top" }],
   "doors": [{ "r": 0, "c": 1, "side": "top" }],
   "flooring": { "0,0": { "type": "planks", "color": "#cbb8a6" }, "3,3": { "type": "water", "walkable": true } },
   "objects": { "1,1": "chair", "2,2": "bed" },
   "objectRotation": { "2,2": 0 },
-  "objectColor": { "1,1": "red" },
-  "characters": [ { "id": "c1", "name": "Alice", "gender": "female", "clue": "...", "letter": "A", "color": "#e74c3c" } ],
+  "objectVariant": { "1,1": "purple" },
+  "characters": [ { "id": "c1", "name": "Alice", "gender": "female", "class": "knight", "clue": "...", "letter": "A", "color": "#e74c3c" } ],
   "clues": "...",
   "notes": "...",
   "play": { "pencils": {}, "definitive": {}, "marks": {} }
 }
 ```
 
-Campi **in arrivo**: `objectColor`.
+L'import normalizza i campi mancanti: `setting` → `classic`, `room.noble` → `false`, `character.class` → `knight`, `objectVariant` → `{}`.
 
 ## Flooring
 
@@ -86,35 +97,35 @@ Valori: `very easy`, `easy`, `medium`, `hard`, `expert`.
 
 ## Oggetti
 
-Convenzioni PNG: sfondo trasparente, oggetto centrato con ~10% di margine, pixel art pulita (`image-rendering: pixelated`).
+Convenzioni asset: sfondo trasparente, oggetto centrato con ~10% di margine, pixel art pulita (`image-rendering: pixelated`). PNG o SVG.
 
-### Calpestabili (walkable — lettere visibili sopra, opacità ~55%)
+### Calpestabili (walkable — lettere visibili sopra)
 
-| Oggetto | Celle | PNG | Note |
+| Oggetto | Celle | Asset | Note |
 |---|---|---|---|
 | Rug (tappeto) | 1+ (componibile) | 13 tile 32×32 | autotile |
-| Chair (sedia) | 1 | 32×32 | varianti colore |
-| Bed (letto) | 2 | 32×64 (verticale, cuscino in alto) | R+M |
-| Horse (cavallo) | 1 | 32×32 | *(manca)* |
-| Oil stain (chiazza d'olio) | 1 | 32×32 | nuovo |
+| Armchair (poltrona) | 1 | SVG | 4 varianti colore, alias legacy "Chair" |
+| Bed (letto) | 2 | SVG verticale/orizzontale | R+M, 6 varianti colore |
+| Horse (cavallo) | 1 | `horse.svg` | |
+| Oil stain (chiazza d'olio) | 1 | 2 SVG a layer | varianti tinta |
 | Tarp (telo) | 2 | 64×32 | rotabile (speculare) |
-| Mud (fango) | 1 | 32×32 | nuovo |
-| Automobile (auto) | 2 | 64×32 | fisso orizzontale |
-| Autobus (bus) | 3 | 96×32 | fisso orizzontale |
+| Mud (fango) | 1 | `mud.svg` | |
+| Automobile (auto) | 2 | 2 SVG a layer | fisso orizzontale, varianti tinta |
+| Autobus (bus) | 3 | `bus.svg` | fisso orizzontale |
 
 ### Non calpestabili (blocking)
 
-| Oggetto | Celle | PNG |
+| Oggetto | Celle | Asset |
 |---|---|---|
 | Table (tavolo) | 1+ (componibile) | 13 tile 32×32 (autotile) |
 | Plant (piantina) | 1 | 32×48 |
 | TV | 1 | 32×32 |
 | Shelf (scaffale) | 1 | 32×48 |
 | Crate (cassa) | 1 | 32×32 |
-| Box (scatolone) | 1 | 32×32 *(manca)* |
+| Box (scatolone) | 1 | 32×32 *(ancora emoji)* |
 | Boulder (masso) | 1 | 32×32 |
 | Barrel (barile) | 1 | 32×32 |
-| Lion (leone) | 1 | 32×32 *(manca)* |
+| Lion (leone) | 1 | 32×32 *(ancora emoji)* |
 | Bush (cespuglio) | 1 | 32×32 |
 | Flowers (fiori) | 1 | 32×32 |
 | Tree (albero) | 1 | 32×48 |
@@ -137,7 +148,7 @@ Convenzioni PNG: sfondo trasparente, oggetto centrato con ~10% di margine, pixel
 
 ## Autotile (tappeto e tavolo)
 
-Editor **automatico**: disegni la forma e l'editor sceglie bordo/angolo/interno in base ai vicini.
+**Stato: congelato.** Le convenzioni qui sotto restano valide, ma il rendering autotile non è attivo: oggi `rug` e `table` usano i tile disponibili + fallback a forma/colore. Riprendere in una sessione dedicata.
 
 Convenzione nomi (13 tile per oggetto), es. per la rug in `assets/`:
 
@@ -157,7 +168,14 @@ Stessa cosa per `table_*`.
 
 ## Varianti colore
 
-Alcuni oggetti possono avere più colori (es. la **sedia** con Brown/Grey/Purple/Turquoise). Nella palette, selezionandoli, si apre un **popover** con le varianti; la variante scelta si salva per ogni cella (campo `objectVariant`). Convenzione nomi: `oggetto_colore.png` (es. `chair_brown.png`, `chair_purple.png`).
+Alcuni oggetti hanno più colori o più layer. Nella palette, selezionandoli, si apre un **popover** con le varianti; la scelta si salva per ogni cella nel campo `objectVariant` (id variante).
+
+Due meccanismi, definiti in `src/js/defaults/_defaults.js`:
+
+- **`variants` con `img`** — file separati per colore (`chair_brown.svg`, `bed_blue.svg` / `bed_blue_h.svg` per l'orientamento orizzontale).
+- **`layers` + tinta** — uno o più SVG monocromatici tinti a runtime con `tintFilter()` (`src/js/render/_tint.js`, `feColorMatrix` SVG). Usato da auto, piantina, cespuglio, albero, chiazza d'olio: un solo asset per forma, colore libero e nessun PNG duplicato.
+
+Il fallback emoji resta per gli oggetti senza asset.
 
 ## Rotazione / Mirror (letto e telo)
 
@@ -168,7 +186,9 @@ Car e bus sono fissi orizzontali (no rotazione).
 
 ## Manifesto asset da disegnare
 
-Convenzioni PNG: **sfondo trasparente**, oggetto centrato con ~10% margine, pixel art pulita (`image-rendering: pixelated`). Salva in `assets/` con i nomi esatti.
+Convenzioni: **sfondo trasparente**, oggetto centrato con ~10% margine, pixel art pulita (`image-rendering: pixelated`). Salva in `assets/` con i nomi esatti. Sono accettati sia PNG sia SVG; gli SVG a tinta unica possono essere colorati a runtime (`layers`).
+
+**21 oggetti su 38 hanno già un asset reale** (SVG o PNG); i restanti 17 usano il placeholder emoji finché non arriva il file.
 
 ### Oggetti a 1 cella (32×32)
 
@@ -239,12 +259,24 @@ Per `rug` e `table`, stessa convenzione (`_fill`, lati `_n/_s/_e/_w`, angoli est
 - Oggetti multi-cella: tappeto e tavolo = autotile; letto/telo = rotabili (R+M); auto/bus = fissi orizzontali.
 - Acqua = tile unica con flag calpestabile/sì-no.
 - Sidebar edit: 4 tab (Level · Characters · Rooms+Flooring · Objects).
+- "Chair" → **"Armchair"** (label UI); l'id resta `chair` e `objectById` accetta alias legacy `chair`/`Chair`.
+- Setting **classic / medieval** con stanze nobili e classi personaggio (noble/villager/knight).
+- Varianti colore: SVG singolo tinto a runtime (`layers` + `tintFilter`) invece di un PNG per colore.
+- Font self-hosted (OFL) nel precache; `LICENSE` MIT.
+- Autotile rug/table: **congelato** (convenzioni pronte, rendering non attivo).
 
 ## Roadmap implementazione
 
 1. ~~Sidebar a 4 tab + campo difficoltà~~ ✅
 2. ~~Aggiunta nuovi oggetti a `defaults.js` (placeholder emoji)~~ ✅
 3. ~~Flooring layer (pavimenti con picker colore + acqua con flag)~~ ✅
-4. Autotile per rug/table (rendering quando arrivano i PNG; convenzioni già definite).
-5. ~~Varianti colore (popover)~~ ✅ (sedia con 4 colori come esempio)
+4. Autotile per rug/table — **congelato** (rendering quando si riprende la feature).
+5. ~~Varianti colore (popover)~~ ✅ (sedia, letto, auto, piante/alberi/cespugli, chiazza d'olio)
 6. ~~Rotazione R+M per letto/telo (e refactor da 4 angoli a rotate+mirror)~~ ✅
+7. ~~Setting medieval: stanze nobili + classi personaggio con vincoli in play/verify~~ ✅
+8. ~~Asset: bus, horse, statue, chiazze d'olio, letti/poltrona a colori, auto a layer~~ ✅
+9. Prossimo: deploy statico (GitHub Pages / Netlify / sottodominio) — decisione rimandata.
+
+## Licenza
+
+Codice e asset: **MIT** (vedi `LICENSE`). I font *Press Start 2P* e *VT323* sono distribuiti con SIL Open Font License 1.1 (`assets/fonts/OFL-*.txt`).

@@ -56,7 +56,7 @@ export const OBJECT_TYPES = [
     fourInner: 'assets/rug_four_inner.png',
     single: 'assets/rug_single.png'
   } },
-  { id: 'chair', label: 'Chair', icon: '🪑', walkable: true, variants: [
+  { id: 'chair', label: 'Armchair', aliases: ['chair'], icon: '🪑', walkable: true, variants: [
     { id: 'brown', label: 'Brown', img: 'assets/chair_brown.svg' },
     { id: 'grey', label: 'Grey', img: 'assets/chair_grey.svg' },
     { id: 'purple', label: 'Purple', img: 'assets/chair_purple.svg' },
@@ -170,4 +170,9 @@ export const ROOM_COLORS = [
   '#fef9e7', '#fdedec', '#eef2f7', '#f9ebea'
 ];
 
-export const objectById = (id) => OBJECT_TYPES.find((o) => o.id === id);
+export const objectById = (id) => {
+  if (!id) return undefined;
+  const key = String(id).toLowerCase();
+  return OBJECT_TYPES.find((o) => o.id === id) ||
+    OBJECT_TYPES.find((o) => (o.aliases || []).some((a) => a.toLowerCase() === key) || o.label.toLowerCase() === key);
+};

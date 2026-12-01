@@ -1,6 +1,6 @@
 import { createServer } from 'http';
 import { readFile, stat } from 'fs/promises';
-import { extname, join, normalize, resolve, dirname } from 'path';
+import { extname, join, normalize, resolve, dirname, sep } from 'path';
 import { fileURLToPath } from 'url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -27,7 +27,7 @@ createServer(async (req, res) => {
     const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
     let filePath = normalize(join(root, decodeURIComponent(url.pathname)));
 
-    if (!filePath.startsWith(root)) {
+    if (filePath !== root && !filePath.startsWith(root + sep)) {
       res.writeHead(403, { 'Content-Type': 'text/plain' });
       res.end('Forbidden');
       return;

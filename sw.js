@@ -1,4 +1,4 @@
-const CACHE = 'murdoku-v47';
+const CACHE = 'murdoku-v48';
 const ASSETS = [
   './',
   './index.html',
@@ -27,6 +27,7 @@ const ASSETS = [
   './src/js/render/index.js',
   './src/js/render/_util.js',
   './src/js/render/_grid.js',
+  './src/js/render/_tint.js',
   './src/js/render/_toolbar.js',
   './src/js/render/_sidebar.js',
   './src/js/render/_topbar.js',
@@ -130,7 +131,9 @@ const ASSETS = [
   './assets/shrub_outline.svg',
   './assets/shrub_outline_solid.svg',
   './assets/tree_background.svg',
-  './assets/tree_outline.svg'
+  './assets/tree_outline.svg',
+  './assets/fonts/press-start-2p-latin.woff2',
+  './assets/fonts/vt323-latin.woff2'
 ];
 
 self.addEventListener('install', (e) => {
