@@ -1,11 +1,13 @@
-# Murdoku Editor
+# Casegrid
 
-Editor + risolutore per Murdoku (Sudoku + murder mystery). Web app PWA, nessun backend, dati solo locali via export/import JSON.
+Editor + risolutore per puzzle logici investigativi (Sudoku + murder mystery), nello stile di [Murdoku](https://murdoku.com/). Web app PWA, nessun backend, dati solo locali via export/import JSON.
+
+Progetto **indipendente, gratuito e open source**: non affiliato a Manuel Garand / Studios Digivoid Inc. "Murdoku" è un marchio registrato dei rispettivi titolari; qui è usato solo come riferimento descrittivo al genere e al gioco ufficiale. Nessun asset o testo ufficiale è incluso.
 
 ## Avvio
 
 ```bash
-cd "Coding Projects/murdoku"
+cd "Coding Projects/murdoku"   # la cartella locale mantiene il vecchio nome; il repo è saturnhati/casegrid
 pnpm dev              # server statico zero-dip (scripts/serve.mjs, porta 8000)
 ```
 
@@ -14,7 +16,7 @@ pnpm dev              # server statico zero-dip (scripts/serve.mjs, porta 8000)
 ## Offline e font
 
 - `sw.js` fa **cache-first** e precarica tutti gli asset elencati in `ASSETS` (incluso `src/js/render/_tint.js` e i font).
-- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `murdoku-v48`) e ricaricare con Cmd+Shift+R.
+- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v49`) e ricaricare con Cmd+Shift+R.
 - I font *Press Start 2P* e *VT323* sono **self-hosted** in `assets/fonts/` (subset latin, woff2, licenza OFL in `assets/fonts/OFL-*.txt`): nessuna richiesta a Google Fonts, l'app è identica offline.
 
 ## Architettura
@@ -97,58 +99,58 @@ Valori: `very easy`, `easy`, `medium`, `hard`, `expert`.
 
 ## Oggetti
 
-Convenzioni asset: sfondo trasparente, oggetto centrato con ~10% di margine, pixel art pulita (`image-rendering: pixelated`). PNG o SVG.
+Convenzioni asset: sfondo trasparente, oggetto centrato con ~10% di margine, pixel art pulita (`image-rendering: pixelated`). Tutti gli asset sono PNG generati da `scripts/generate-assets.mjs` (vedi `assets/ART-DIRECTION.md`).
 
 ### Calpestabili (walkable — lettere visibili sopra)
 
 | Oggetto | Celle | Asset | Note |
 |---|---|---|---|
-| Rug (tappeto) | 1+ (componibile) | 13 tile 32×32 | autotile |
-| Armchair (poltrona) | 1 | SVG | 4 varianti colore, alias legacy "Chair" |
-| Bed (letto) | 2 | SVG verticale/orizzontale | R+M, 6 varianti colore |
-| Horse (cavallo) | 1 | `horse.svg` | |
-| Oil stain (chiazza d'olio) | 1 | 2 SVG a layer | varianti tinta |
-| Tarp (telo) | 2 | 64×32 | rotabile (speculare) |
-| Mud (fango) | 1 | `mud.svg` | |
-| Automobile (auto) | 2 | 2 SVG a layer | fisso orizzontale, varianti tinta |
-| Autobus (bus) | 3 | `bus.svg` | fisso orizzontale |
+| Rug (tappeto) | 1+ (componibile) | 11 tile 32×32 | autotile attivo |
+| Armchair (poltrona) | 1 | `chair_<colore>.png` (4) | alias legacy "Chair" |
+| Bed (letto) | 2 | `bed_<colore>.png` + `_h` (12) | R+M |
+| Horse (cavallo) | 1 | `horse.png` | |
+| Oil stain (chiazza d'olio) | 1 | 2 layer PNG | tinta a runtime |
+| Tarp (telo) | 2 | `tarp_<colore>.png` (7) | rotabile (speculare) |
+| Mud (fango) | 1 | riusa i layer oil stain | tinta a runtime |
+| Automobile (auto) | 2 | 2 layer PNG | fisso orizzontale, tinta a runtime |
+| Autobus (bus) | 3 | `bus.png` (96×32) | fisso orizzontale |
 
 ### Non calpestabili (blocking)
 
 | Oggetto | Celle | Asset |
 |---|---|---|
-| Table (tavolo) | 1+ (componibile) | 13 tile 32×32 (autotile) |
-| Plant (piantina) | 1 | 32×48 |
-| TV | 1 | 32×32 |
-| Shelf (scaffale) | 1 | 32×48 |
-| Crate (cassa) | 1 | 32×32 |
-| Box (scatolone) | 1 | 32×32 *(ancora emoji)* |
-| Boulder (masso) | 1 | 32×32 |
-| Barrel (barile) | 1 | 32×32 |
-| Lion (leone) | 1 | 32×32 *(ancora emoji)* |
-| Bush (cespuglio) | 1 | 32×32 |
-| Flowers (fiori) | 1 | 32×32 |
-| Tree (albero) | 1 | 32×48 |
-| Cactus | 1 | 32×48 |
-| Statue (statua) | 1 | 32×48 |
-| Weapon rack (porta armi) | 1 | 32×48 |
-| Cash register (registratore di cassa) | 1 | 32×32 |
-| Trash can (cestino) | 1 | 32×48 |
-| Debris (detriti) | 1 | 32×32 |
-| Gift box (pacco regalo) | 1 | 32×32 |
-| Metal locker (armadietto metallico) | 1 | 32×48 |
-| Punching bag (sacco da boxe) | 1 | 32×48 |
-| Gas pump (distributore di benzina) | 1 | 32×48 |
-| Catapult (catapulta) | 1 | 32×48 |
-| Vase (vaso) | 1 | 32×48 |
-| Pumpkin (zucca) | 1 | 32×32 |
-| Cow (mucca) | 1 | 32×32 |
-| Bear (orso) | 1 | 32×32 |
-| Pig (maiale) | 1 | 32×32 |
+| Table (tavolo) | 1 | `table.png` 32×32 (autotile non implementato) |
+| Plant (piantina) | 1 | 2 layer PNG 32×48 |
+| TV | 1 | `tv.png` 32×32 |
+| Shelf (scaffale) | 1 | `shelf.png` 32×32 |
+| Crate (cassa) | 1 | `crate.png` 32×32 |
+| Box (scatolone) | 1 | *(ancora emoji)* |
+| Boulder (masso) | 1 | `boulder.png` 32×32 |
+| Barrel (barile) | 1 | `barrel.png` 32×32 |
+| Lion (leone) | 1 | *(ancora emoji)* |
+| Bush (cespuglio) | 1 | 2 layer PNG 32×32 |
+| Flowers (fiori) | 1 | `flowers_<colore>.png` (5) |
+| Tree (albero) | 1 | 2 layer PNG 32×56 |
+| Cactus | 1 | `cactus.png` 32×32 |
+| Statue (statua) | 1 | `statue.png` 32×48 |
+| Weapon rack (porta armi) | 1 | *(ancora emoji)* |
+| Cash register (registratore di cassa) | 1 | *(ancora emoji)* |
+| Trash can (cestino) | 1 | *(ancora emoji)* |
+| Debris (detriti) | 1 | *(ancora emoji)* |
+| Gift box (pacco regalo) | 1 | *(ancora emoji)* |
+| Metal locker (armadietto metallico) | 1 | *(ancora emoji)* |
+| Punching bag (sacco da boxe) | 1 | *(ancora emoji)* |
+| Gas pump (distributore di benzina) | 1 | *(ancora emoji)* |
+| Catapult (catapulta) | 1 | *(ancora emoji)* |
+| Vase (vaso) | 1 | *(ancora emoji)* |
+| Pumpkin (zucca) | 1 | *(ancora emoji)* |
+| Cow (mucca) | 1 | *(ancora emoji)* |
+| Bear (orso) | 1 | *(ancora emoji)* |
+| Pig (maiale) | 1 | *(ancora emoji)* |
 
 ## Autotile (tappeto e tavolo)
 
-**Stato: congelato.** Le convenzioni qui sotto restano valide, ma il rendering autotile non è attivo: oggi `rug` e `table` usano i tile disponibili + fallback a forma/colore. Riprendere in una sessione dedicata.
+**Rug**: autotile attivo (11 tile, bitmask dai vicini). **Table**: singolo PNG, autotile non implementato — **congelato**.
 
 Convenzione nomi (13 tile per oggetto), es. per la rug in `assets/`:
 
@@ -173,7 +175,7 @@ Alcuni oggetti hanno più colori o più layer. Nella palette, selezionandoli, si
 Due meccanismi, definiti in `src/js/defaults/_defaults.js`:
 
 - **`variants` con `img`** — file separati per colore (`chair_brown.svg`, `bed_blue.svg` / `bed_blue_h.svg` per l'orientamento orizzontale).
-- **`layers` + tinta** — uno o più SVG monocromatici tinti a runtime con `tintFilter()` (`src/js/render/_tint.js`, `feColorMatrix` SVG). Usato da auto, piantina, cespuglio, albero, chiazza d'olio: un solo asset per forma, colore libero e nessun PNG duplicato.
+- **`layers` + tinta** — uno o più PNG monocromatici (bianchi) tinti a runtime con `tintFilter()` (`src/js/render/_tint.js`, `feColorMatrix` SVG). Usato da auto, piantina, cespuglio, albero, chiazza d'olio: un solo asset per forma, colore libero e nessun file duplicato.
 
 Il fallback emoji resta per gli oggetti senza asset.
 
@@ -184,70 +186,21 @@ Il fallback emoji resta per gli oggetti senza asset.
 
 Car e bus sono fissi orizzontali (no rotazione).
 
-## Manifesto asset da disegnare
+## Asset e generazione
 
-Convenzioni: **sfondo trasparente**, oggetto centrato con ~10% margine, pixel art pulita (`image-rendering: pixelated`). Salva in `assets/` con i nomi esatti. Sono accettati sia PNG sia SVG; gli SVG a tinta unica possono essere colorati a runtime (`layers`).
+Tutti gli asset sono **PNG procedurali** prodotti da `scripts/generate-assets.mjs` (nessuna dipendenza). Il brief, la palette e le regole di QA sono in `assets/ART-DIRECTION.md`; l'elenco file/dimensioni/licenza è in `assets/asset-manifest.json`.
 
-**21 oggetti su 38 hanno già un asset reale** (SVG o PNG); i restanti 17 usano il placeholder emoji finché non arriva il file.
+```bash
+node scripts/generate-assets.mjs          # riscrive assets/*.png + manifest
+node scripts/generate-assets.mjs --sheet  # aggiunge un contact sheet di anteprima
+```
 
-### Oggetti a 1 cella (32×32)
-
-| File | Oggetto |
-|---|---|
-| `chair.png` | sedia *(con varianti colore: `chair_<colore>.png`)* |
-| `horse.png` | cavallo |
-| `plant.png` | piantina |
-| `tv.png` | TV |
-| `shelf.png` | scaffale |
-| `crate.png` | cassa |
-| `box.png` | scatolone |
-| `boulder.png` | masso |
-| `barrel.png` | barile |
-| `lion.png` | leone |
-| `bush.png` | cespuglio |
-| `flowers.png` | fiori |
-| `tree.png` | albero |
-| `cactus.png` | cactus |
-| `statue.png` | statua |
-| `weapon_rack.png` | porta armi |
-| `cash_register.png` | registratore di cassa |
-| `trash_can.png` | cestino |
-| `debris.png` | detriti |
-| `gift_box.png` | pacco regalo |
-| `locker.png` | armadietto metallico |
-| `punching_bag.png` | sacco da boxe |
-| `gas_pump.png` | distributore benzina |
-| `catapult.png` | catapulta |
-| `vase.png` | vaso |
-| `pumpkin.png` | zucca |
-| `cow.png` | mucca |
-| `bear.png` | orso |
-| `pig.png` | maiale |
-| `oil_stain.png` | chiazza d'olio |
-| `mud.png` | fango |
-
-Gli oggetti **alti** (piantina, scaffale, albero, cactus, statua, porta armi, cestino, armadietto, sacco da boxe, distributore, catapulta, vaso) si possono disegnare **32×48** per più dettaglio.
-
-### Oggetti multi-cella a footprint fisso
-
-| File | Oggetto | Celle | PNG |
-|---|---|---|---|
-| `bed.png` | letto | 2 | **32×64** (1:2, verticale, cuscino in alto) |
-| `tarp.png` | telo | 2 | 64×32 (2:1, orizzontale) |
-| `car.png` | automobile | 2 | 64×32 (2:1, orizzontale) |
-| `bus.png` | autobus | 3 | 96×32 (3:1, orizzontale) |
-
-### Autotile — tappeto e tavolo (13 tile 32×32 ciascuno)
-
-Per `rug` e `table`, stessa convenzione (`_fill`, lati `_n/_s/_e/_w`, angoli esterni `_ne/_nw/_se/_sw`, angoli interni `_in_ne/_in_nw/_in_se/_in_sw`).
-
-### Flooring (tile 32×32, seamless)
-
-- **Pattern colorabili** (contorno in scala di grigi, tinta applicata dall'editor): `floor_planks.png`, `floor_tiles.png`, `floor_checker.png`, `floor_dots.png`, `floor_stripes.png`.
-- **Texture naturali a colori**: `floor_grass.png`, `floor_asphalt.png`, `floor_stone.png`, `floor_sand.png`.
-- **Acqua**: `floor_water.png` (blu, con flag calpestabile).
-
-> Nota: flooring attualmente è generato via CSS (nessun PNG richiesto). I PNG sopra sono per una resa pixel art migliore; quando li fornisci li attivo.
+- Dimensioni: 32×32 (1 cella), 32×64 / 64×32 (2 celle), 96×32 (3 celle), 32×48 (prop alti), 32×56 (albero).
+- Filtro nearest (`image-rendering: pixelated`), alpha netto, palette fissa, contorno `#2b2430`.
+- Gli oggetti a colore variabile usano layer **bianchi** tinti a runtime; tappeto e bed/chair/tarp usano file per colore.
+- **38 oggetti**: 21 con asset, 17 ancora emoji (house, box, lion, weapon rack, cash register, trash can, debris, gift box, locker, punching bag, gas pump, catapult, vase, pumpkin, cow, bear, pig). Per aggiungerne uno basta estendere lo script.
+- Flooring: i pattern geometrici sono CSS; `floor_grass*` e `floor_water` sono tile PNG seamless generati.
+- Rug: 11 tile (`single`, `side`, `corner`, `inner`, `thin`, `thinCorner`, `thinEnd`, `thinInner`, `fourInner`, `sideInner`, `sideInner2`), ruotati via CSS.
 
 ## Decisioni (log)
 
@@ -261,22 +214,29 @@ Per `rug` e `table`, stessa convenzione (`_fill`, lati `_n/_s/_e/_w`, angoli est
 - Sidebar edit: 4 tab (Level · Characters · Rooms+Flooring · Objects).
 - "Chair" → **"Armchair"** (label UI); l'id resta `chair` e `objectById` accetta alias legacy `chair`/`Chair`.
 - Setting **classic / medieval** con stanze nobili e classi personaggio (noble/villager/knight).
-- Varianti colore: SVG singolo tinto a runtime (`layers` + `tintFilter`) invece di un PNG per colore.
+- Varianti colore: layer bianchi tinti a runtime (`layers` + `tintFilter`) invece di un file per colore; tappeto/bed/chair/tarp usano file per colore.
 - Font self-hosted (OFL) nel precache; `LICENSE` MIT.
-- Autotile rug/table: **congelato** (convenzioni pronte, rendering non attivo).
+- Autotile rug: attivo; table: congelato.
+- Nome pubblico: **Casegrid** (repo/app/PWA), con riferimento descrittivo a Murdoku e disclaimer di non affiliazione.
+- Asset: PNG procedurali generati da `scripts/generate-assets.mjs`, provenienza in `assets/asset-manifest.json`.
 
 ## Roadmap implementazione
 
 1. ~~Sidebar a 4 tab + campo difficoltà~~ ✅
 2. ~~Aggiunta nuovi oggetti a `defaults.js` (placeholder emoji)~~ ✅
 3. ~~Flooring layer (pavimenti con picker colore + acqua con flag)~~ ✅
-4. Autotile per rug/table — **congelato** (rendering quando si riprende la feature).
-5. ~~Varianti colore (popover)~~ ✅ (sedia, letto, auto, piante/alberi/cespugli, chiazza d'olio)
+4. ~~Autotile rug~~ ✅ (11 tile); autotile `table` congelato.
+5. ~~Varianti colore (popover)~~ ✅ (poltrona, letto, auto, piante/alberi/cespugli, chiazza d'olio)
 6. ~~Rotazione R+M per letto/telo (e refactor da 4 angoli a rotate+mirror)~~ ✅
 7. ~~Setting medieval: stanze nobili + classi personaggio con vincoli in play/verify~~ ✅
-8. ~~Asset: bus, horse, statue, chiazze d'olio, letti/poltrona a colori, auto a layer~~ ✅
-9. Prossimo: deploy statico (GitHub Pages / Netlify / sottodominio) — decisione rimandata.
+8. ~~Asset: set completo PNG procedurale (oggetti, varianti, tile, flooring)~~ ✅
+9. ~~Rinomina pubblica in Casegrid + disclaimer marchio~~ ✅
+10. Prossimo: deploy statico (GitHub Pages / Netlify / sottodominio) — decisione rimandata.
 
-## Licenza
+## Licenza e marchi
 
-Codice e asset: **MIT** (vedi `LICENSE`). I font *Press Start 2P* e *VT323* sono distribuiti con SIL Open Font License 1.1 (`assets/fonts/OFL-*.txt`).
+- **Codice e asset**: MIT (vedi `LICENSE`). Gli asset sono generati proceduralmente da `scripts/generate-assets.mjs` e non derivano da pacchetti di terzi.
+- **Font**: *Press Start 2P* e *VT323*, SIL Open Font License 1.1 (`assets/fonts/OFL-*.txt`).
+- **Indipendenza**: Casegrid è un progetto gratuito e open source, **non affiliato** a Manuel Garand o Studios Digivoid Inc.
+- **Marchio**: "Murdoku" è un marchio registrato di Studios Digivoid Inc. (EU 019308162, UK UK00004336152, Canada TMA1459099). In questo progetto compare solo come riferimento descrittivo al genere e al [gioco ufficiale](https://murdoku.com/); non è usato come nome del prodotto, dominio o icona. Nessun artwork, testo o libro ufficiale è incluso.
+- Dettagli in `NOTICE`. Questo avviso è informativo e non costituisce consulenza legale.

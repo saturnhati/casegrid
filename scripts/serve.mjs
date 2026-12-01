@@ -54,5 +54,5 @@ createServer(async (req, res) => {
     res.end('Not found');
   }
 }).listen(port, () => {
-  console.log(`Murdoku dev server → http://localhost:${port}`);
+  console.log(`Casegrid dev server → http://localhost:${port}`);
 });

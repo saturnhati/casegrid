@@ -1,0 +1,508 @@
+{
+  "style": "Casegrid basic pixel art",
+  "generatedBy": "scripts/generate-assets.mjs",
+  "assets": [
+    {
+      "file": "barrel.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "boulder.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "cactus.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "crate.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "shelf.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "table.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "tv.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "horse.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "statue.png",
+      "w": 32,
+      "h": 48,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "bus.png",
+      "w": 96,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "chair_brown.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "chair variant brown"
+    },
+    {
+      "file": "chair_grey.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "chair variant grey"
+    },
+    {
+      "file": "chair_purple.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "chair variant purple"
+    },
+    {
+      "file": "chair_turquoise.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "chair variant turquoise"
+    },
+    {
+      "file": "bed_blue.png",
+      "w": 32,
+      "h": 64,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "bed variant blue vertical"
+    },
+    {
+      "file": "bed_blue_h.png",
+      "w": 64,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "bed variant blue horizontal"
+    },
+    {
+      "file": "bed_green.png",
+      "w": 32,
+      "h": 64,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "bed variant green vertical"
+    },
+    {
+      "file": "bed_green_h.png",
+      "w": 64,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "bed variant green horizontal"
+    },
+    {
+      "file": "bed_grey.png",
+      "w": 32,
+      "h": 64,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "bed variant grey vertical"
+    },
+    {
+      "file": "bed_grey_h.png",
+      "w": 64,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "bed variant grey horizontal"
+    },
+    {
+      "file": "bed_purple.png",
+      "w": 32,
+      "h": 64,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "bed variant purple vertical"
+    },
+    {
+      "file": "bed_purple_h.png",
+      "w": 64,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "bed variant purple horizontal"
+    },
+    {
+      "file": "bed_red.png",
+      "w": 32,
+      "h": 64,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "bed variant red vertical"
+    },
+    {
+      "file": "bed_red_h.png",
+      "w": 64,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "bed variant red horizontal"
+    },
+    {
+      "file": "bed_turquoise.png",
+      "w": 32,
+      "h": 64,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "bed variant turquoise vertical"
+    },
+    {
+      "file": "bed_turquoise_h.png",
+      "w": 64,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "bed variant turquoise horizontal"
+    },
+    {
+      "file": "tarp_blue.png",
+      "w": 64,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "tarp variant blue"
+    },
+    {
+      "file": "tarp_green.png",
+      "w": 64,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "tarp variant green"
+    },
+    {
+      "file": "tarp_pink.png",
+      "w": 64,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "tarp variant pink"
+    },
+    {
+      "file": "tarp_purple.png",
+      "w": 64,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "tarp variant purple"
+    },
+    {
+      "file": "tarp_red.png",
+      "w": 64,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "tarp variant red"
+    },
+    {
+      "file": "tarp_turquoise.png",
+      "w": 64,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "tarp variant turquoise"
+    },
+    {
+      "file": "tarp_yellow.png",
+      "w": 64,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "tarp variant yellow"
+    },
+    {
+      "file": "car_background.png",
+      "w": 64,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "car body layer (tinted)"
+    },
+    {
+      "file": "car_outline.png",
+      "w": 64,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "car detail layer (tinted)"
+    },
+    {
+      "file": "plant_background.png",
+      "w": 32,
+      "h": 48,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "plant leaves layer (tinted)"
+    },
+    {
+      "file": "plant_outline.png",
+      "w": 32,
+      "h": 48,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "plant pot layer (tinted)"
+    },
+    {
+      "file": "tree_background.png",
+      "w": 32,
+      "h": 56,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "tree canopy layer (tinted)"
+    },
+    {
+      "file": "tree_outline.png",
+      "w": 32,
+      "h": 56,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "tree trunk layer (tinted)"
+    },
+    {
+      "file": "shrub_background_solid.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "shrub silhouette (tinted)"
+    },
+    {
+      "file": "shrub_outline_solid.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "shrub texture (tinted)"
+    },
+    {
+      "file": "oil_stain_1.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "oil stain layer 1 (tinted)"
+    },
+    {
+      "file": "oil_stain_2.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "oil stain layer 2 (tinted)"
+    },
+    {
+      "file": "flowers_blue.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "flowers variant blue"
+    },
+    {
+      "file": "flowers_orange.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "flowers variant orange"
+    },
+    {
+      "file": "flowers_pink.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "flowers variant pink"
+    },
+    {
+      "file": "flowers_purple.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "flowers variant purple"
+    },
+    {
+      "file": "flowers_red.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "flowers variant red"
+    },
+    {
+      "file": "rug_single.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "rug tile single"
+    },
+    {
+      "file": "rug_side.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "rug tile side"
+    },
+    {
+      "file": "rug_corner.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "rug tile corner"
+    },
+    {
+      "file": "rug_inner.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "rug tile inner"
+    },
+    {
+      "file": "rug_thin.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "rug tile thin"
+    },
+    {
+      "file": "rug_thin_corner.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "rug tile thinCorner"
+    },
+    {
+      "file": "rug_thin_end.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "rug tile thinEnd"
+    },
+    {
+      "file": "rug_thin_inner.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "rug tile thinInner"
+    },
+    {
+      "file": "rug_four_inner.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "rug tile fourInner"
+    },
+    {
+      "file": "rug_side_inner.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "rug tile sideInner"
+    },
+    {
+      "file": "rug_side_inner2.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "rug tile sideInner2"
+    },
+    {
+      "file": "floor_grass.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "grass tile 1"
+    },
+    {
+      "file": "floor_grass_2.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "grass tile 2"
+    },
+    {
+      "file": "floor_grass_3.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "grass tile 3"
+    },
+    {
+      "file": "floor_grass_4.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "grass tile 4"
+    },
+    {
+      "file": "floor_water.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "water tile"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+Casegrid
+Copyright (c) 2026 saturnhati
+
+Casegrid is an independent, free and open-source editor for murder-mystery
+logic puzzles. It is not affiliated with, endorsed by, sponsored by, or
+connected to Manuel Garand or Studios Digivoid Inc.
+
+"Murdoku" is a registered trademark of Studios Digivoid Inc. (EU trademark
+019308162, UK trademark UK00004336152, Canadian trademark TMA1459099). The
+name is used in this project only as a descriptive reference to the puzzle
+genre and to the official game, which you can find at:
+
+    https://murdoku.com/
+
+No official Murdoku artwork, puzzle text, logos, book content, or other
+copyrighted material is included in this project.
+
+Assets
+------
+All files under assets/ are generated procedurally by
+scripts/generate-assets.mjs and are released under the MIT license together
+with the source code. The generated manifest is assets/asset-manifest.json.
+
+Fonts
+-----
+Press Start 2P and VT323 are distributed under the SIL Open Font License 1.1.
+The license texts are in assets/fonts/OFL-PressStart2P.txt and
+assets/fonts/OFL-VT323.txt.
+
+This notice is informational and is not legal advice.

@@ -1,4 +1,4 @@
-# Handoff — Murdoku Editor
+# Handoff — Casegrid
 
 Data: **1 dic 2026** — punto di ripartenza per la prossima sessione.
 
@@ -10,13 +10,13 @@ pnpm dev               # server statico zero-dip (scripts/serve.mjs, porta 8000)
 ```
 
 Non aprire `index.html` direttamente (servono HTTP per i moduli ES e il service worker).
-Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `murdoku-v48`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
+Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `casegrid-v49`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
 
 ## Stato attuale (funzionante)
 
 - PWA vanilla JS, nessun backend/DB, export/import JSON (nome file = nome livello).
 - Griglia custom + bordi irregolari (void), stanze separate dalla griglia, tool Room/Wand (flood-fill), finestre e porte sui muri.
-- **38 oggetti** (lista in `src/js/defaults/_defaults.js`): calpestabili/non, multi-cella; **21 con asset reale** (SVG/PNG), 17 ancora emoji placeholder.
+- **38 oggetti** (lista in `src/js/defaults/_defaults.js`): calpestabili/non, multi-cella; **21 con asset PNG generato**, 17 ancora emoji placeholder.
 - **Setting** classic / **medieval**: stanze nobili (flag per stanza), classi personaggio Noble/Villager/Knight con vincoli applicati in Play e in Verify.
 - Personaggi (nome/sesso/classe/indizio/colore/lettera automatica), indizi generali (edit) e note (play).
 - Play mode: tap = lettera piccola, long-press = definitiva + X su riga/colonna (e rimozione della lettera dai candidati), tool X, erase, undo, verify.
@@ -25,24 +25,27 @@ Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `murdo
 - **Flooring**: 6 pattern geometrici + 4 texture naturali (grass/asphalt/stone/sand) + acqua (flag calpestabile); color picker + palette.
 - Tema scuro (solo UI; la griglia resta identica). Zoom in edit mode. Stile pixel art (Press Start 2P / VT323 **self-hosted**, OFL).
 - Oggetti multi-cella a footprint fisso: letto (2, R+M), telo (2, R+M), auto (2, fisso), bus (3, fisso) — con piazzamento "stamp" e anteprima fantasma.
-- **Varianti colore** (popover) attive: poltrona 4 colori via SVG, letto 6 colori, auto/piantina/cespuglio/albero/chiazza d'olio a layer tinti con `tintFilter()`.
+- **Varianti colore** (popover) attive: poltrona 4 colori, letto 6 colori, tarp 7 colori, auto/piantina/cespuglio/albero/chiazza d'olio a layer bianchi tinti con `tintFilter()`.
 - **Opacità oggetti calpestabili RIMOSSA** (messa a 1 in `src/css/_objects.css`, vedi `.obj-dim` e `.bed img`).
 - Service worker con precache di tutti gli asset (incluso `_tint.js` e i font); `scripts/serve.mjs` con path check corretto (`root + sep`).
+- **Asset**: 64 PNG procedurali da `scripts/generate-assets.mjs`, brief in `assets/ART-DIRECTION.md`, manifest in `assets/asset-manifest.json`. Nessun asset di terzi.
+- **Nome pubblico**: Casegrid; "Murdoku" solo come riferimento descrittivo con disclaimer (`NOTICE`).
 
 ## Da riprendere (in ordine)
 
 1. **Deploy statico** — decisione rimandata: GitHub Pages / Netlify / sottodominio. Nessuna configurazione presente.
 2. **Media portfolio** dopo il commit: `CAPTURE_ONLY=murdoku node capture/capture.mjs` + `optimize.mjs murdoku`; aggiungere URL demo in `myprojects/projects.js` quando esiste il deploy.
-3. **Autotile rug/table** — **congelato**: convenzione pronta (13 tile), rendering non attivo.
+3. **Autotile table** — **congelato**: la rug è completa (11 tile), il tavolo usa un PNG singolo.
 4. **Asset mancanti**: house, box, lion, weapon_rack, cash_register, trash_can, debris, gift_box, locker, punching_bag, gas_pump, catapult, vase, pumpkin, cow, bear, pig.
 5. **Opacità calpestabili**: se il problema torna, proporre un valore intermedio (es. 0.8) invece di 0.55/1.
-6. **Script sync asset** (facoltativo): `sync-assets.sh` che copia da `~/Desktop/Murdoku tileset` a `assets/`.
+6. ~~**Rinomina repo GitHub** `murdoku-studio` → `casegrid`~~ ✅ (repo: `saturnhati/casegrid`; remote locale aggiornato; cartella locale resta `murdoku`). Resta da aggiornare la voce in `myprojects/projects.js`.
 
 ## Dove cercare
 
 - `src/js/defaults/_defaults.js` — oggetti, pattern flooring, palette, difficoltà.
 - `src/js/state/` — modello dati, undo, azioni (paint/stamp/flooring/verify), diviso per dominio.
 - `src/js/render/` — griglia, sidebar, tab, popover, ghost, autotile-shape, flooring CSS.
+- `scripts/generate-assets.mjs` — generatore PNG procedurale (zero dipendenze).
 - `src/js/edit/` / `src/js/play/` — interazioni pointer.
 - `src/js/io/` — export/import JSON (normalizzazione campi).
 - `src/js/app/` — eventi, tema, zoom, popover, tasti R/M.

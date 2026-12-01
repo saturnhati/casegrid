@@ -1,7 +1,7 @@
 {
-  "name": "Murdoku Editor",
-  "short_name": "Murdoku",
-  "description": "Editor and solver for Murdoku (Sudoku + murder mystery) puzzles. Your data stays on your device.",
+  "name": "Casegrid",
+  "short_name": "Casegrid",
+  "description": "Editor and solver for murder-mystery logic puzzles in the style of Murdoku. Free, open source, data stays on your device.",
   "lang": "en",
   "start_url": ".",
   "scope": ".",

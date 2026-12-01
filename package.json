@@ -1,14 +1,16 @@
 {
-  "name": "murdoku",
+  "name": "casegrid",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Murdoku Studio — editor/solver PWA for Murdoku puzzles (vanilla HTML/CSS/JS, zero dependencies)",
+  "description": "Casegrid — editor/solver PWA for murder-mystery logic puzzles in the style of Murdoku (vanilla HTML/CSS/JS, zero dependencies)",
   "license": "MIT",
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",
     "serve": "node scripts/serve.mjs",
-    "icons": "node scripts/generate-icons.mjs"
+    "icons": "node scripts/generate-icons.mjs",
+    "assets": "node scripts/generate-assets.mjs",
+    "assets:sheet": "node scripts/generate-assets.mjs --sheet"
   }
 }

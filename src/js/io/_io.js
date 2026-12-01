@@ -1,7 +1,7 @@
 import { store, createDocument, buildRoomIndex } from '../state/index.js';
 
 function sanitizeFilename(name) {
-  return (name || 'murdoku-level').replace(/[^a-zA-Z0-9 _-]/g, '').trim() || 'murdoku-level';
+  return (name || 'casegrid-level').replace(/[^a-zA-Z0-9 _-]/g, '').trim() || 'casegrid-level';
 }
 
 export function saveToFile() {

@@ -31,7 +31,7 @@ function zoomBy(factor) {
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   $('btn-theme').textContent = theme === 'dark' ? '☀' : '🌙';
-  try { localStorage.setItem('murdoku-theme', theme); } catch {}
+  try { localStorage.setItem('casegrid-theme', theme); } catch {}
 }
 
 function toggleTheme() {
@@ -415,7 +415,7 @@ export function init() {
   bindUI();
   store.selectedRoomId = store.doc.rooms[0] ? store.doc.rooms[0].id : null;
   let theme = 'light';
-  try { theme = localStorage.getItem('murdoku-theme') || 'light'; } catch {}
+  try { theme = localStorage.getItem('casegrid-theme') || localStorage.getItem('murdoku-theme') || 'light'; } catch {}
   applyTheme(theme);
   renderAll();
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
