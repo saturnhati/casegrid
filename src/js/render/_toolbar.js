@@ -55,4 +55,28 @@ export function renderToolbar() {
       </div>
     `;
   }
+
+  bindToolbarFade();
+  requestAnimationFrame(updateToolbarFade);
+}
+
+let fadeBound = false;
+
+function bindToolbarFade() {
+  if (fadeBound) return;
+  const bar = document.getElementById('toolbar');
+  if (!bar) return;
+  fadeBound = true;
+  bar.addEventListener('scroll', updateToolbarFade, { passive: true });
+  window.addEventListener('resize', updateToolbarFade);
+}
+
+function updateToolbarFade() {
+  const bar = document.getElementById('toolbar');
+  if (!bar) return;
+  const wrap = bar.closest('.toolbar-wrap');
+  if (!wrap) return;
+  const max = bar.scrollWidth - bar.clientWidth;
+  wrap.classList.toggle('fade-left', bar.scrollLeft > 2);
+  wrap.classList.toggle('fade-right', max - bar.scrollLeft > 2);
 }

@@ -72,3 +72,30 @@
 
 .sidebar { scrollbar-gutter: stable; }
 .grid-scroll { scrollbar-gutter: stable; }
+
+.toolbar-wrap {
+  position: relative;
+  flex: 0 0 auto;
+}
+.toolbar-wrap::before,
+.toolbar-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 30px;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+.toolbar-wrap::before {
+  left: 0;
+  background: linear-gradient(to left, transparent, var(--toolbar-bg));
+}
+.toolbar-wrap::after {
+  right: 0;
+  background: linear-gradient(to right, transparent, var(--toolbar-bg));
+}
+.toolbar-wrap.fade-left::before { opacity: 1; }
+.toolbar-wrap.fade-right::after { opacity: 1; }
