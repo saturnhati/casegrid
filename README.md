@@ -201,7 +201,7 @@ node scripts/generate-assets.mjs --sheet  # aggiunge un contact sheet di antepri
 - Gli oggetti a colore variabile usano layer **bianchi** tinti a runtime; tappeto e bed/chair/tarp usano file per colore.
 - **38 oggetti: tutti con asset PNG generato** (nessuna emoji). Il tappeto è un layer separato: può stare sotto qualsiasi oggetto. Per modificare uno sprite basta estendere lo script.
 - Flooring: i pattern geometrici sono CSS; `floor_grass*` e `floor_water` sono tile PNG seamless generati.
-- Rug: 7 tile (`fill`, `side`, `corner`, `thin`, `thinCorner`, `thinEnd`, `single`), ruotati via CSS. I buchi diagonali non hanno tile interno: il bordo del buco lo disegnano le celle ortogonali, quindi niente frammenti extra. Salvato in `rugs`/`rugVariant`, renderizzato sotto gli oggetti; i livelli vecchi con il rug in `objects` vengono migrati all'import.
+- Rug: 7 tile (`fill`, `side`, `corner`, `thin`, `thinCorner`, `thinEnd`, `single`), ruotati via CSS. I buchi diagonali non hanno tile interno: il bordo lo disegnano le celle ortogonali e l'angolo concavo riceve un piccolo blocco 3px arrotondato. Le linee della griglia restano visibili anche sopra il tappeto. Salvato in `rugs`/`rugVariant`, renderizzato sotto gli oggetti; i livelli vecchi con il rug in `objects` vengono migrati all'import.
 
 ## Decisioni (log)
 

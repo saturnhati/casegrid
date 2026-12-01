@@ -77,6 +77,21 @@
   filter: var(--rug-filter, none);
 }
 
+.rug-corner {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #7a5fa0;
+  filter: var(--rug-filter, none);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.rug-corner-ne { top: 0; right: 0; border-bottom-left-radius: 3px; }
+.rug-corner-se { bottom: 0; right: 0; border-top-left-radius: 3px; }
+.rug-corner-sw { bottom: 0; left: 0; border-top-right-radius: 3px; }
+.rug-corner-nw { top: 0; left: 0; border-bottom-right-radius: 3px; }
+
 .def-letter {
   position: absolute;
   top: 50%;

@@ -74,18 +74,9 @@ function borders(s, r, c) {
   else if (bottomKind === roomId) bottom = thin;
   else bottom = none;
 
-  // Adjacent rug cells share one continuous surface: drop the thin grid line
-  // (room walls are kept, they are not "thin").
-  const rugAt = (rr, cc) => rr >= 0 && cc >= 0 && rr < s.rows && cc < s.cols && s.rugs[key(rr, cc)] === 'rug';
-  const result = { top, left, right, bottom };
-  if (rugAt(r, c)) {
-    if (result.top === thin && rugAt(r - 1, c)) result.top = none;
-    if (result.left === thin && rugAt(r, c - 1)) result.left = none;
-    if (result.right === thin && rugAt(r, c + 1)) result.right = none;
-    if (result.bottom === thin && rugAt(r + 1, c)) result.bottom = none;
-  }
-
-  return result;
+  // Adjacent rug cells keep the normal grid line: the rug is a surface, not
+  // a replacement for the grid.
+  return { top, left, right, bottom };
 }
 
 function cellHTML(r, c, s) {
@@ -234,6 +225,18 @@ function shapeHTML(r, c, s, type, dim = '', color) {
 }
 
 function rugTileHTML(r, c, s, o, dim) {
+  const same = (rr, cc) => rr >= 0 && cc >= 0 && rr < s.rows && cc < s.cols && s.rugs[key(rr, cc)] === 'rug';
+  const corners = [];
+  // only concave corners: both orthogonal neighbours are rug, the diagonal is not
+  if (same(r - 1, c) && same(r, c + 1) && !same(r - 1, c + 1)) corners.push('ne');
+  if (same(r + 1, c) && same(r, c + 1) && !same(r + 1, c + 1)) corners.push('se');
+  if (same(r + 1, c) && same(r, c - 1) && !same(r + 1, c - 1)) corners.push('sw');
+  if (same(r - 1, c) && same(r, c - 1) && !same(r - 1, c - 1)) corners.push('nw');
+  return rugMainTile(r, c, s, o, dim) +
+    corners.map((k) => `<span class="rug-corner rug-corner-${k}"></span>`).join('');
+}
+
+function rugMainTile(r, c, s, o, dim) {
   const same = (rr, cc) => rr >= 0 && cc >= 0 && rr < s.rows && cc < s.cols && s.rugs[key(rr, cc)] === 'rug';
   const N = same(r - 1, c), E = same(r, c + 1), S = same(r + 1, c), W = same(r, c - 1);
   const NE = same(r - 1, c + 1), SE = same(r + 1, c + 1), SW = same(r + 1, c - 1), NW = same(r - 1, c - 1);
