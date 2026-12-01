@@ -1,4 +1,4 @@
-const CACHE = 'casegrid-v49';
+const CACHE = 'casegrid-v50';
 const ASSETS = [
   './',
   './index.html',
@@ -75,7 +75,6 @@ const ASSETS = [
   './assets/flowers_pink.png',
   './assets/flowers_purple.png',
   './assets/flowers_red.png',
-  './assets/fonts',
   './assets/horse.png',
   './assets/oil_stain_1.png',
   './assets/oil_stain_2.png',
