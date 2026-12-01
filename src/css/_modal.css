@@ -19,14 +19,25 @@
 }
 .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .modal-head h2 { margin: 0; font-size: 13px; font-family: var(--font-pixel); }
-.modal-close { border: none; background: none; cursor: pointer; font-size: 18px; color: var(--muted); }
+.modal-close {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--muted);
+  border-radius: 6px;
+  padding: 2px 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.modal-close:hover { color: var(--text); background: var(--accent-soft); }
 .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
 .field span { font-size: 12px; color: var(--muted); }
 .field-row { display: flex; gap: 10px; }
 .field-row .field { flex: 1; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
-.modal .btn { color: var(--text); background: var(--raised); border-color: var(--border); }
+.modal .btn { color: var(--btn-text); background: var(--btn-bg); border-color: var(--btn-border); }
 .modal .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.modal .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 
 .toast {
   position: fixed;

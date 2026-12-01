@@ -196,6 +196,11 @@ function objectsTabHTML() {
     </section>`;
 }
 
+const MOBILE_HEAD = `<div class="sidebar-mobile-head">
+  <span class="sidebar-mobile-brand">CASEGRID</span>
+  <button class="sidebar-close" data-action="close-sidebar" aria-label="Close sidebar">✕</button>
+</div>`;
+
 export function renderSidebar() {
   const sb = document.getElementById('sidebar');
   const doc = store.doc;
@@ -206,9 +211,9 @@ export function renderSidebar() {
     else if (store.sidebarTab === 'characters') content = charactersTabHTML(doc);
     else if (store.sidebarTab === 'rooms') content = roomsTabHTML(doc);
     else content = objectsTabHTML();
-    sb.innerHTML = `${tabBar()}<div class="tab-content">${content}</div>`;
+    sb.innerHTML = `${MOBILE_HEAD}${tabBar()}<div class="tab-content">${content}</div>`;
   } else {
-    sb.innerHTML = `
+    sb.innerHTML = `${MOBILE_HEAD}
       <section class="side-section">
         <h2>Characters</h2>
         <ul class="char-list">${doc.characters.map((c) => charItem(c, false, doc.setting === 'medieval')).join('')}</ul>

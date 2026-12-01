@@ -89,6 +89,12 @@ function closeModal() {
   $('overlay').classList.add('hidden');
 }
 
+function closeSidebar() {
+  document.body.classList.remove('sidebar-open');
+  const btn = $('btn-sidebar-toggle');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
 function submitCharacter() {
   const name = $('char-name').value.trim();
   const gender = $('char-gender').value;
@@ -215,6 +221,7 @@ function onClick(e) {
     case 'delete-character': deleteCharacter(id); resetCharForm(); refresh(); break;
     case 'select-character': selectCharacter(id); refresh(); break;
     case 'tab': store.sidebarTab = el.dataset.tab; renderSidebar(); break;
+    case 'close-sidebar': closeSidebar(); break;
     default: break;
   }
 }
@@ -341,7 +348,14 @@ function bindUI() {
   $('overlay').addEventListener('click', (e) => { if (e.target.id === 'overlay') closeModal(); });
 
   $('btn-sidebar-toggle').addEventListener('click', () => {
-    document.body.classList.toggle('sidebar-open');
+    const open = document.body.classList.toggle('sidebar-open');
+    $('btn-sidebar-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+    $('btn-sidebar-toggle').setAttribute('aria-label', open ? 'Close sidebar' : 'Open sidebar');
+  });
+  const backdrop = $('sidebar-backdrop');
+  if (backdrop) backdrop.addEventListener('click', closeSidebar);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeSidebar();
   });
 
   $('btn-theme').addEventListener('click', toggleTheme);

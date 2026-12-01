@@ -19,7 +19,7 @@
   <div class="app">
 
     <header class="topbar">
-      <button class="icon-btn" id="btn-sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+      <button class="icon-btn" id="btn-sidebar-toggle" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false">☰</button>
       <h1 class="brand">CASEGRID</h1>
       <div class="mode-toggle" id="mode-toggle">
         <button id="btn-mode-edit" class="mode-btn active">Edit</button>
@@ -47,6 +47,8 @@
     </div>
 
   </div>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
   <div class="overlay hidden" id="overlay">
     <div class="modal">
