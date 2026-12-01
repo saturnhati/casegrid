@@ -290,21 +290,23 @@ function tv() {
 
 function horse() {
   const c = new Cv(32, 32);
-  const body = C.brown, dark = '#7a4a26';
-  c.ellipse(14, 19, 8, 4, body);
-  c.ellipse(20, 18, 4, 4, body);
-  c.poly([[21, 18], [22, 9], [25, 9], [24, 18]], body); // neck
-  c.rect(23, 7, 5, 4, body);                              // head
-  c.rect(27, 9, 2, 3, dark);                              // muzzle
-  c.set(23, 5, body); c.set(25, 5, body);                 // ears
-  c.set(26, 8, C.out);                                    // eye
-  c.rect(21, 7, 2, 9, dark);                              // mane
-  c.rect(8, 22, 2, 6, dark);                              // legs
-  c.rect(12, 23, 2, 5, dark);
-  c.rect(19, 22, 2, 6, dark);
-  c.rect(23, 23, 2, 5, dark);
-  c.vline(5, 13, 18, dark);                               // tail
-  c.set(4, 19, dark);
+  const coat = '#a9713f', light = '#c08a55', mane = '#5b3a22', hoof = '#4a3020';
+  c.ellipse(14, 19, 9, 4, coat);
+  c.hline(9, 20, 16, light);
+  c.ellipse(8, 18, 3, 3, coat);
+  c.ellipse(21, 18, 3, 3, coat);
+  c.poly([[18, 18], [22, 10], [26, 10], [23, 18]], coat);
+  c.poly([[22, 8], [27, 8], [29, 11], [27, 13], [22, 12]], coat);
+  c.set(28, 12, mane);
+  c.set(26, 10, C.out);
+  c.set(22, 6, coat); c.set(25, 6, coat);
+  c.vline(20, 9, 17, mane);
+  c.set(21, 8, mane);
+  c.rect(8, 22, 2, 7, coat); c.rect(8, 29, 2, 1, hoof);
+  c.rect(12, 23, 2, 6, coat); c.rect(12, 29, 2, 1, hoof);
+  c.rect(19, 23, 2, 6, coat); c.rect(19, 29, 2, 1, hoof);
+  c.rect(22, 22, 2, 7, coat); c.rect(22, 29, 2, 1, hoof);
+  for (let i = 0; i < 7; i++) c.set(4 + (i % 2), 12 + i, mane);
   c.outline();
   return c;
 }
@@ -498,12 +500,15 @@ function house() {
 
 function cardboardBox() {
   const c = new Cv(32, 32);
-  const card = '#c9a26b', flap = '#e0bd84', tape = '#e8d5ae';
-  c.rect(8, 15, 16, 12, card);
-  c.poly([[8, 15], [11, 8], [16, 15]], flap);
-  c.poly([[16, 15], [21, 8], [24, 15]], flap);
-  c.rect(15, 15, 2, 12, tape);
-  c.hline(8, 23, 21, shade(card, 0.8));
+  const card = '#c9a26b', light = '#e0bd84', dark = '#a57f4c', tape = '#efe0bd';
+  c.poly([[7, 11], [25, 11], [21, 7], [11, 7]], light);
+  c.rect(7, 11, 18, 17, card);
+  c.rect(15, 7, 2, 21, tape);
+  c.hline(7, 24, 11, dark);
+  c.vline(24, 13, 27, dark);
+  c.hline(7, 24, 27, dark);
+  c.rect(10, 18, 5, 3, '#f6efe4');
+  c.hline(10, 14, 19, dark);
   c.outline();
   return c;
 }
@@ -555,10 +560,20 @@ function cashRegister() {
 
 function trashCan() {
   const c = new Cv(32, 48);
-  c.poly([[9, 12], [23, 12], [21, 40], [11, 40]], C.metal1);
-  c.rect(7, 9, 18, 3, C.metal2);
-  c.rect(14, 6, 4, 3, C.metal1);
-  for (let y = 16; y < 38; y += 5) c.hline(11, 21, y, C.metal3);
+  const metal = '#9aa1a8', dark = '#6f7378', light = '#c9ced3';
+  c.poly([[8, 12], [24, 12], [21, 40], [11, 40]], metal);
+  c.vline(10, 14, 39, light);
+  c.vline(13, 14, 39, dark);
+  c.vline(19, 14, 39, dark);
+  c.vline(22, 14, 39, light);
+  c.ellipse(16, 12, 9, 3, metal);
+  c.ellipse(16, 11, 9, 3, light);
+  c.rect(7, 12, 18, 2, dark);
+  c.rect(14, 5, 4, 1, metal);
+  c.vline(15, 6, 8, metal);
+  c.vline(17, 6, 8, metal);
+  c.rect(13, 41, 6, 2, dark);
+  c.rect(19, 39, 2, 2, dark);
   c.outline();
   return c;
 }
@@ -658,30 +673,42 @@ function vase() {
 
 function pumpkin() {
   const c = new Cv(32, 32);
-  c.ellipse(16, 20, 11, 8, C.orange || '#e08a3c');
-  for (const x of [11, 16, 21]) c.vline(x, 13, 27, shade('#e08a3c', 0.75));
-  c.rect(14, 8, 4, 4, C.green);
-  c.set(18, 7, C.leaf1);
-  c.set(19, 6, C.leaf1);
+  const orange = '#e8892f', dark = '#c56a1c', light = '#f4a94e';
+  c.ellipse(16, 21, 11, 8, dark);
+  c.ellipse(13, 20, 7, 9, orange);
+  c.ellipse(19, 20, 7, 9, orange);
+  c.ellipse(16, 20, 6, 9, light);
+  c.vline(10, 14, 27, dark);
+  c.vline(16, 12, 29, dark);
+  c.vline(22, 14, 27, dark);
+  c.poly([[15, 8], [18, 8], [19, 12], [14, 12]], '#5d7a3a');
+  c.set(19, 9, '#5d7a3a'); c.set(20, 8, '#5d7a3a'); c.set(21, 9, '#5d7a3a');
+  c.ellipse(23, 10, 3, 2, C.leaf1);
   c.outline();
   return c;
 }
 
 function cow() {
   const c = new Cv(32, 32);
-  const white = '#f2f0ea', black = '#3a3440', pink = '#e08fb0';
-  c.ellipse(14, 19, 9, 5, white);
-  c.ellipse(10, 17, 3, 2, black);
+  const white = '#f4f1ea', black = '#3a3440', pink = '#e08fb0', horn = '#e6d3a3';
+  c.ellipse(15, 19, 9, 5, white);
+  c.ellipse(10, 17, 3, 3, black);
   c.ellipse(18, 21, 3, 2, black);
-  c.rect(21, 12, 6, 6, white);
-  c.rect(20, 14, 2, 2, white);
-  c.rect(25, 15, 2, 3, pink);
+  c.ellipse(22, 17, 2, 2, black);
+  c.rect(22, 12, 6, 6, white);
+  c.rect(21, 14, 2, 2, white);
+  c.rect(27, 15, 3, 3, pink);
+  c.set(28, 16, C.out); c.set(29, 16, C.out);
   c.set(24, 13, C.out);
+  c.set(21, 11, white); c.set(26, 10, white);
+  c.set(22, 10, horn); c.set(25, 9, horn);
+  c.ellipse(16, 23, 3, 2, pink);
   c.rect(8, 23, 2, 6, black);
   c.rect(12, 24, 2, 5, black);
   c.rect(18, 24, 2, 5, black);
   c.rect(22, 23, 2, 6, black);
-  c.vline(5, 14, 20, black);
+  c.vline(5, 14, 20, white);
+  c.set(4, 21, black); c.set(5, 21, black);
   c.outline();
   return c;
 }
@@ -706,19 +733,20 @@ function bear() {
 
 function pig() {
   const c = new Cv(32, 32);
-  const pink = '#e08fb0', dark = '#c76f91';
-  c.ellipse(14, 20, 9, 5, pink);
-  c.ellipse(22, 17, 5, 5, pink);
-  c.ellipse(23, 11, 2, 2, pink);
-  c.ellipse(26, 11, 2, 2, pink);
-  c.rect(25, 18, 3, 3, dark);
-  c.set(26, 19, C.out);
-  c.set(28, 18, C.out);
-  c.rect(8, 24, 2, 5, dark);
-  c.rect(12, 25, 2, 4, dark);
-  c.rect(18, 25, 2, 4, dark);
-  c.rect(22, 24, 2, 5, dark);
-  c.set(4, 16, dark); c.set(3, 15, dark); c.set(4, 14, dark);
+  const pink = '#e79ab5', light = '#f2b8cd', dark = '#c76f91';
+  c.ellipse(14, 19, 9, 5, pink);
+  c.ellipse(14, 17, 8, 3, light);
+  c.ellipse(23, 17, 5, 5, pink);
+  c.rect(26, 17, 4, 4, dark);
+  c.set(27, 18, C.out); c.set(29, 18, C.out);
+  c.set(24, 15, C.out);
+  c.poly([[20, 13], [22, 10], [24, 13]], dark);
+  c.poly([[24, 12], [26, 9], [28, 12]], dark);
+  c.rect(8, 23, 3, 6, dark);
+  c.rect(13, 24, 3, 5, dark);
+  c.rect(18, 24, 3, 5, dark);
+  c.rect(22, 23, 3, 6, dark);
+  c.set(5, 17, dark); c.set(4, 18, dark); c.set(5, 19, dark); c.set(6, 19, dark);
   c.outline();
   return c;
 }

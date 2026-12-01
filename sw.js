@@ -1,4 +1,4 @@
-const CACHE = 'casegrid-v51';
+const CACHE = 'casegrid-v52';
 const ASSETS = [
   '././',
   './index.html',
