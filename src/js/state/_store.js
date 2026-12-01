@@ -18,6 +18,8 @@ export function createDocument(rows = 9, cols = 9, name = 'Untitled level') {
     objects: {},
     objectRotation: {},
     objectVariant: {},
+    rugs: {},
+    rugVariant: {},
     flooring: {},
     characters: [],
     clues: '',

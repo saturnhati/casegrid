@@ -10,13 +10,13 @@ pnpm dev               # server statico zero-dip (scripts/serve.mjs, porta 8000)
 ```
 
 Non aprire `index.html` direttamente (servono HTTP per i moduli ES e il service worker).
-Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `casegrid-v49`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
+Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `casegrid-v51`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
 
 ## Stato attuale (funzionante)
 
 - PWA vanilla JS, nessun backend/DB, export/import JSON (nome file = nome livello).
 - Griglia custom + bordi irregolari (void), stanze separate dalla griglia, tool Room/Wand (flood-fill), finestre e porte sui muri.
-- **38 oggetti** (lista in `src/js/defaults/_defaults.js`): calpestabili/non, multi-cella; **21 con asset PNG generato**, 17 ancora emoji placeholder.
+- **38 oggetti** (lista in `src/js/defaults/_defaults.js`): calpestabili/non, multi-cella; **tutti e 38 con asset PNG generato**; nessuna emoji.
 - **Setting** classic / **medieval**: stanze nobili (flag per stanza), classi personaggio Noble/Villager/Knight con vincoli applicati in Play e in Verify.
 - Personaggi (nome/sesso/classe/indizio/colore/lettera automatica), indizi generali (edit) e note (play).
 - Play mode: tap = lettera piccola, long-press = definitiva + X su riga/colonna (e rimozione della lettera dai candidati), tool X, erase, undo, verify.
@@ -28,7 +28,8 @@ Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `caseg
 - **Varianti colore** (popover) attive: poltrona 4 colori, letto 6 colori, tarp 7 colori, auto/piantina/cespuglio/albero/chiazza d'olio a layer bianchi tinti con `tintFilter()`.
 - **Opacità oggetti calpestabili RIMOSSA** (messa a 1 in `src/css/_objects.css`, vedi `.obj-dim` e `.bed img`).
 - Service worker con precache di tutti gli asset (incluso `_tint.js` e i font); `scripts/serve.mjs` con path check corretto (`root + sep`).
-- **Asset**: 64 PNG procedurali da `scripts/generate-assets.mjs`, brief in `assets/ART-DIRECTION.md`, manifest in `assets/asset-manifest.json`. Nessun asset di terzi.
+- **Asset**: 82 PNG procedurali da `scripts/generate-assets.mjs`, brief in `assets/ART-DIRECTION.md`, manifest in `assets/asset-manifest.json`. Nessun asset di terzi.
+- **Tappeto**: layer separato `rugs`/`rugVariant`, sotto gli oggetti; migrazione automatica dei livelli vecchi.
 - **Nome pubblico**: Casegrid; "Murdoku" solo come riferimento descrittivo con disclaimer (`NOTICE`).
 
 ## Da riprendere (in ordine)

@@ -143,6 +143,21 @@ class Cv {
       }
     }
   }
+  poly(points, col) {
+    const ys = points.map((p) => p[1]);
+    for (let y = Math.floor(Math.min(...ys)); y <= Math.ceil(Math.max(...ys)); y++) {
+      const xs = [];
+      for (let i = 0; i < points.length; i++) {
+        const [x1, y1] = points[i];
+        const [x2, y2] = points[(i + 1) % points.length];
+        if ((y1 <= y && y2 > y) || (y2 <= y && y1 > y)) xs.push(x1 + ((y - y1) * (x2 - x1)) / (y2 - y1));
+      }
+      xs.sort((a, b) => a - b);
+      for (let i = 0; i + 1 < xs.length; i += 2) {
+        for (let x = Math.round(xs[i]); x <= Math.round(xs[i + 1]); x++) this.set(x, y, col);
+      }
+    }
+  }
   // 4-neighbour outline around every opaque pixel
   outline(col = C.out) {
     const src = Buffer.from(this.d);
@@ -197,11 +212,11 @@ function barrel() {
 
 function boulder() {
   const c = new Cv(32, 32);
-  c.ellipse(16, 20, 12, 9, C.stone1);
-  c.ellipse(12, 16, 5, 3, C.stone3);
-  c.ellipse(21, 22, 4, 3, C.stone2);
-  c.hline(7, 12, 24, C.stone2);
-  c.vline(19, 12, 17, C.stone2);
+  c.poly([[4, 21], [7, 13], [12, 8], [21, 6], [27, 12], [29, 20], [25, 26], [10, 27]], C.stone2);
+  c.poly([[7, 15], [12, 9], [20, 7], [25, 12], [21, 16], [13, 18]], C.stone1);
+  c.poly([[10, 22], [16, 18], [24, 17], [26, 22], [21, 26], [13, 25]], C.stone3);
+  c.hline(8, 13, 23, C.stone2);
+  c.vline(21, 18, 24, C.stone2);
   c.outline();
   return c;
 }
@@ -275,20 +290,21 @@ function tv() {
 
 function horse() {
   const c = new Cv(32, 32);
-  const body = C.brown, dark = '#8a5a34';
-  c.ellipse(16, 18, 9, 5, body);
-  c.rect(21, 10, 4, 9, body);          // neck
-  c.rect(24, 8, 5, 5, body);           // head
-  c.rect(28, 10, 2, 3, dark);          // muzzle
-  c.set(26, 9, C.out);                 // eye
-  c.set(23, 7, body); c.set(25, 7, body); // ears
-  c.rect(23, 10, 2, 7, dark);          // mane
-  c.rect(9, 21, 2, 8, dark);           // legs
-  c.rect(13, 22, 2, 7, dark);
-  c.rect(19, 22, 2, 7, dark);
-  c.rect(23, 21, 2, 8, dark);
-  c.vline(7, 13, 18, dark);            // tail
-  c.set(6, 19, dark);
+  const body = C.brown, dark = '#7a4a26';
+  c.ellipse(14, 19, 8, 4, body);
+  c.ellipse(20, 18, 4, 4, body);
+  c.poly([[21, 18], [22, 9], [25, 9], [24, 18]], body); // neck
+  c.rect(23, 7, 5, 4, body);                              // head
+  c.rect(27, 9, 2, 3, dark);                              // muzzle
+  c.set(23, 5, body); c.set(25, 5, body);                 // ears
+  c.set(26, 8, C.out);                                    // eye
+  c.rect(21, 7, 2, 9, dark);                              // mane
+  c.rect(8, 22, 2, 6, dark);                              // legs
+  c.rect(12, 23, 2, 5, dark);
+  c.rect(19, 22, 2, 6, dark);
+  c.rect(23, 23, 2, 5, dark);
+  c.vline(5, 13, 18, dark);                               // tail
+  c.set(4, 19, dark);
   c.outline();
   return c;
 }
@@ -353,19 +369,19 @@ function bed(color, horizontal) {
 }
 
 function tarp(color, seed) {
-  const c = new Cv(64, 32);
+  const c = new Cv(32, 64);
   const rand = rng(seed);
   const dark = shade(color, 0.7), light = shade(color, 1.3);
-  for (let x = 4; x < 60; x++) {
-    const top = 8 + Math.round(Math.sin(x / 6) * 2 + rand());
-    const bot = 24 + Math.round(Math.cos(x / 7) * 2);
-    for (let y = top; y <= bot; y++) c.set(x, y, color);
-    c.set(x, top, light);
-    c.set(x, bot, dark);
+  for (let y = 5; y < 59; y++) {
+    const left = 5 + Math.round(Math.sin(y / 7) * 2 + rand());
+    const right = 26 + Math.round(Math.cos(y / 8) * 2);
+    for (let x = left; x <= right; x++) c.set(x, y, color);
+    c.set(left, y, light);
+    c.set(right, y, dark);
   }
-  for (let i = 0; i < 5; i++) {
-    const x = 10 + i * 11;
-    for (let y = 10; y < 24; y++) c.set(x + Math.round(Math.sin(y / 3)), y, dark);
+  for (let i = 0; i < 6; i++) {
+    const y = 9 + i * 8;
+    for (let x = 10; x < 24; x++) c.set(x + Math.round(Math.sin(x / 4)), y, dark);
   }
   c.outline();
   return c;
@@ -373,23 +389,25 @@ function tarp(color, seed) {
 
 function carLayer(kind) {
   const c = new Cv(64, 32);
-  const W = C.white, G = '#c9c9c9';
+  const W = C.white;
   if (kind === 'body') {
-    c.rect(5, 14, 55, 10, W);
-    c.rect(17, 7, 29, 8, W);
-    c.rect(19, 9, 25, 5, W);
-    c.set(5, 14, W); c.set(59, 14, W);
-    c.rect(9, 22, 8, 4, G);
-    c.rect(47, 22, 8, 4, G);
-    c.clear(21, 9, 9, 5);
-    c.clear(33, 9, 9, 5);
+    c.rect(6, 17, 52, 7, W);      // lower body
+    c.rect(14, 13, 36, 5, W);     // mid
+    c.rect(20, 9, 22, 5, W);      // roof
+    c.rect(4, 18, 2, 5, W);       // bumpers
+    c.rect(58, 18, 2, 5, W);
+    c.clear(23, 10, 8, 3);        // windows
+    c.clear(33, 10, 7, 3);
+  } else if (kind === 'detail') {
+    c.hline(6, 57, 20, W);        // belt line
+    c.vline(32, 21, 23, W);       // doors
+    c.rect(6, 15, 2, 2, W);       // mirrors
+    c.rect(56, 15, 2, 2, W);
   } else {
-    c.hline(5, 59, 18, W);
-    c.rect(8, 15, 2, 3, W);
-    c.rect(55, 15, 2, 3, W);
-    c.rect(9, 22, 3, 3, W);
-    c.rect(53, 22, 3, 3, W);
-    c.hline(10, 54, 25, W);
+    for (const cx of [16, 48]) {
+      c.ellipse(cx, 24, 5, 5, '#2b2430');
+      c.ellipse(cx, 24, 2, 2, C.metal1);
+    }
   }
   c.outline();
   return c;
@@ -458,6 +476,249 @@ function oil(seed) {
     const a = rand() * Math.PI * 2, r = 8 + rand() * 5;
     c.set(16 + Math.cos(a) * r, 17 + Math.sin(a) * r * 0.7, C.white);
   }
+  c.outline();
+  return c;
+}
+
+function house() {
+  const c = new Cv(32, 32);
+  c.rect(7, 15, 18, 12, C.cream);
+  c.rect(7, 15, 18, 1, C.stone3);
+  c.poly([[2, 16], [16, 4], [30, 16]], C.red);
+  c.poly([[6, 16], [16, 7], [26, 16]], shade(C.red, 1.15));
+  c.rect(13, 20, 6, 7, C.wood2);
+  c.set(17, 24, C.yellow);
+  c.rect(9, 18, 4, 4, C.screen);
+  c.box(9, 18, 4, 4, C.stone2);
+  c.rect(22, 18, 3, 4, C.screen);
+  c.rect(22, 6, 3, 7, C.stone2);
+  c.outline();
+  return c;
+}
+
+function cardboardBox() {
+  const c = new Cv(32, 32);
+  const card = '#c9a26b', flap = '#e0bd84', tape = '#e8d5ae';
+  c.rect(8, 15, 16, 12, card);
+  c.poly([[8, 15], [11, 8], [16, 15]], flap);
+  c.poly([[16, 15], [21, 8], [24, 15]], flap);
+  c.rect(15, 15, 2, 12, tape);
+  c.hline(8, 23, 21, shade(card, 0.8));
+  c.outline();
+  return c;
+}
+
+function lion() {
+  const c = new Cv(32, 32);
+  const gold = '#d9a441', mane = '#a5692f', light = '#e8c46a';
+  c.ellipse(14, 21, 8, 4, gold);
+  c.ellipse(22, 15, 7, 7, mane);
+  c.ellipse(23, 15, 4, 4, light);
+  c.set(20, 10, mane); c.set(26, 10, mane);
+  c.set(25, 14, C.out); c.set(27, 16, C.wood4);
+  c.rect(8, 23, 2, 5, mane);
+  c.rect(12, 24, 2, 4, mane);
+  c.rect(18, 23, 2, 5, mane);
+  c.vline(5, 16, 22, mane);
+  c.set(4, 23, mane);
+  c.outline();
+  return c;
+}
+
+function weaponRack() {
+  const c = new Cv(32, 48);
+  c.rect(7, 6, 2, 37, C.wood2);
+  c.rect(23, 6, 2, 37, C.wood2);
+  c.rect(7, 12, 18, 2, C.wood1);
+  c.rect(7, 30, 18, 2, C.wood1);
+  c.rect(11, 14, 2, 18, C.metal3);
+  c.rect(10, 32, 4, 2, C.wood1);
+  c.rect(13, 16, 2, 14, C.metal3);
+  c.rect(12, 30, 4, 2, C.wood1);
+  c.vline(14, 10, 16, C.metal2);
+  c.outline();
+  return c;
+}
+
+function cashRegister() {
+  const c = new Cv(32, 32);
+  c.rect(5, 11, 22, 12, C.metal2);
+  c.rect(7, 13, 18, 5, C.screen);
+  c.rect(9, 14, 4, 2, C.water3);
+  for (let x = 8; x < 24; x += 4) c.rect(x, 20, 2, 2, C.metal3);
+  c.rect(5, 23, 22, 4, C.metal1);
+  c.rect(12, 27, 8, 2, C.dark);
+  c.rect(14, 9, 4, 2, C.metal2);
+  c.outline();
+  return c;
+}
+
+function trashCan() {
+  const c = new Cv(32, 48);
+  c.poly([[9, 12], [23, 12], [21, 40], [11, 40]], C.metal1);
+  c.rect(7, 9, 18, 3, C.metal2);
+  c.rect(14, 6, 4, 3, C.metal1);
+  for (let y = 16; y < 38; y += 5) c.hline(11, 21, y, C.metal3);
+  c.outline();
+  return c;
+}
+
+function debris() {
+  const c = new Cv(32, 32);
+  const rand = rng(55);
+  c.poly([[5, 27], [10, 21], [16, 23], [22, 19], [27, 24], [26, 28], [8, 28]], C.stone2);
+  for (let i = 0; i < 7; i++) {
+    const x = 7 + Math.floor(rand() * 18);
+    const y = 18 + Math.floor(rand() * 8);
+    c.rect(x, y, 3, 2, i % 2 ? C.stone1 : C.wood1);
+  }
+  c.vline(18, 10, 20, C.wood2);
+  c.vline(19, 12, 18, C.wood2);
+  c.outline();
+  return c;
+}
+
+function giftBox() {
+  const c = new Cv(32, 32);
+  c.rect(7, 13, 18, 14, C.red);
+  c.rect(15, 13, 2, 14, C.yellow);
+  c.rect(7, 19, 18, 2, C.yellow);
+  c.ellipse(12, 10, 4, 3, C.yellow);
+  c.ellipse(20, 10, 4, 3, C.yellow);
+  c.set(16, 10, C.yellow);
+  c.outline();
+  return c;
+}
+
+function locker() {
+  const c = new Cv(32, 48);
+  c.rect(9, 6, 14, 36, C.metal2);
+  c.vline(16, 6, 42, C.metal1);
+  c.hline(9, 15, 10, C.metal3);
+  c.hline(17, 23, 10, C.metal3);
+  c.hline(9, 15, 13, C.metal3);
+  c.hline(17, 23, 13, C.metal3);
+  c.rect(13, 24, 2, 5, C.metal3);
+  c.rect(17, 24, 2, 5, C.metal3);
+  c.outline();
+  return c;
+}
+
+function punchingBag() {
+  const c = new Cv(32, 48);
+  c.vline(16, 2, 9, C.metal1);
+  c.rect(13, 8, 6, 3, C.metal2);
+  c.rect(10, 11, 12, 26, C.brown);
+  c.ellipse(16, 11, 6, 2, C.brown);
+  c.ellipse(16, 37, 6, 2, shade(C.brown, 0.8));
+  c.hline(11, 21, 16, C.wood4);
+  c.hline(11, 21, 28, C.wood4);
+  c.outline();
+  return c;
+}
+
+function gasPump() {
+  const c = new Cv(32, 48);
+  c.rect(7, 9, 15, 31, C.red);
+  c.rect(9, 12, 11, 8, C.screen);
+  c.rect(10, 13, 5, 2, C.water3);
+  c.rect(9, 23, 5, 6, C.metal1);
+  c.rect(7, 40, 17, 3, C.dark);
+  c.vline(23, 18, 34, C.dark);
+  c.rect(25, 34, 3, 6, C.metal2);
+  c.rect(24, 33, 5, 2, C.metal3);
+  c.outline();
+  return c;
+}
+
+function catapult() {
+  const c = new Cv(32, 48);
+  c.rect(5, 38, 22, 4, C.wood1);
+  c.ellipse(9, 40, 4, 4, C.wood2);
+  c.ellipse(23, 40, 4, 4, C.wood2);
+  c.rect(12, 20, 2, 18, C.wood2);
+  c.rect(20, 20, 2, 18, C.wood2);
+  c.rect(10, 20, 14, 2, C.wood1);
+  for (let i = 0; i < 16; i++) c.set(10 + i, 28 - i, C.wood3);
+  c.rect(24, 8, 5, 5, C.metal2);
+  c.ellipse(8, 30, 3, 2, C.wood2);
+  c.outline();
+  return c;
+}
+
+function vase() {
+  const c = new Cv(32, 48);
+  c.poly([[12, 6], [20, 6], [18, 14], [23, 22], [22, 38], [10, 38], [9, 22], [14, 14]], C.turquoise);
+  c.poly([[13, 20], [19, 20], [20, 34], [12, 34]], shade(C.turquoise, 1.2));
+  c.rect(11, 5, 10, 2, C.turquoise);
+  c.hline(10, 21, 29, shade(C.turquoise, 0.7));
+  c.outline();
+  return c;
+}
+
+function pumpkin() {
+  const c = new Cv(32, 32);
+  c.ellipse(16, 20, 11, 8, C.orange || '#e08a3c');
+  for (const x of [11, 16, 21]) c.vline(x, 13, 27, shade('#e08a3c', 0.75));
+  c.rect(14, 8, 4, 4, C.green);
+  c.set(18, 7, C.leaf1);
+  c.set(19, 6, C.leaf1);
+  c.outline();
+  return c;
+}
+
+function cow() {
+  const c = new Cv(32, 32);
+  const white = '#f2f0ea', black = '#3a3440', pink = '#e08fb0';
+  c.ellipse(14, 19, 9, 5, white);
+  c.ellipse(10, 17, 3, 2, black);
+  c.ellipse(18, 21, 3, 2, black);
+  c.rect(21, 12, 6, 6, white);
+  c.rect(20, 14, 2, 2, white);
+  c.rect(25, 15, 2, 3, pink);
+  c.set(24, 13, C.out);
+  c.rect(8, 23, 2, 6, black);
+  c.rect(12, 24, 2, 5, black);
+  c.rect(18, 24, 2, 5, black);
+  c.rect(22, 23, 2, 6, black);
+  c.vline(5, 14, 20, black);
+  c.outline();
+  return c;
+}
+
+function bear() {
+  const c = new Cv(32, 32);
+  const fur = '#8a5a34', dark = '#6b4026';
+  c.ellipse(14, 20, 9, 5, fur);
+  c.ellipse(22, 14, 5, 5, fur);
+  c.ellipse(20, 9, 2, 2, fur);
+  c.ellipse(25, 9, 2, 2, fur);
+  c.set(24, 14, C.out);
+  c.ellipse(26, 16, 2, 2, dark);
+  c.rect(8, 24, 3, 5, dark);
+  c.rect(13, 25, 3, 4, dark);
+  c.rect(18, 25, 3, 4, dark);
+  c.rect(22, 24, 3, 5, dark);
+  c.ellipse(5, 17, 2, 2, dark);
+  c.outline();
+  return c;
+}
+
+function pig() {
+  const c = new Cv(32, 32);
+  const pink = '#e08fb0', dark = '#c76f91';
+  c.ellipse(14, 20, 9, 5, pink);
+  c.ellipse(22, 17, 5, 5, pink);
+  c.ellipse(23, 11, 2, 2, pink);
+  c.ellipse(26, 11, 2, 2, pink);
+  c.rect(25, 18, 3, 3, dark);
+  c.set(26, 19, C.out);
+  c.set(28, 18, C.out);
+  c.rect(8, 24, 2, 5, dark);
+  c.rect(12, 25, 2, 4, dark);
+  c.rect(18, 25, 2, 4, dark);
+  c.rect(22, 24, 2, 5, dark);
+  c.set(4, 16, dark); c.set(3, 15, dark); c.set(4, 14, dark);
   c.outline();
   return c;
 }
@@ -573,12 +834,29 @@ emit('barrel.png', barrel());
 emit('boulder.png', boulder());
 emit('cactus.png', cactus());
 emit('crate.png', crate());
+emit('box.png', cardboardBox());
+emit('house.png', house());
 emit('shelf.png', shelf());
 emit('table.png', table());
 emit('tv.png', tv());
 emit('horse.png', horse());
+emit('lion.png', lion());
 emit('statue.png', statue());
 emit('bus.png', bus());
+emit('weapon_rack.png', weaponRack());
+emit('cash_register.png', cashRegister());
+emit('trash_can.png', trashCan());
+emit('debris.png', debris());
+emit('gift_box.png', giftBox());
+emit('locker.png', locker());
+emit('punching_bag.png', punchingBag());
+emit('gas_pump.png', gasPump());
+emit('catapult.png', catapult());
+emit('vase.png', vase());
+emit('pumpkin.png', pumpkin());
+emit('cow.png', cow());
+emit('bear.png', bear());
+emit('pig.png', pig());
 
 const chairs = { brown: C.brown, grey: C.grey, purple: C.purple, turquoise: C.turquoise };
 for (const [id, col] of Object.entries(chairs)) emit(`chair_${id}.png`, chair(col), `chair variant ${id}`);
@@ -595,6 +873,7 @@ for (const [id, col] of Object.entries(tarps)) emit(`tarp_${id}.png`, tarp(col, 
 
 emit('car_background.png', carLayer('body'), 'car body layer (tinted)');
 emit('car_outline.png', carLayer('detail'), 'car detail layer (tinted)');
+emit('car_wheels.png', carLayer('wheels'), 'car wheels layer (untinted)');
 emit('plant_background.png', plantLayer('leaves'), 'plant leaves layer (tinted)');
 emit('plant_outline.png', plantLayer('pot'), 'plant pot layer (tinted)');
 emit('tree_background.png', treeLayer('canopy'), 'tree canopy layer (tinted)');

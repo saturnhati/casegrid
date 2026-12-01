@@ -31,6 +31,16 @@ function normalize(doc) {
   d.objects = d.objects && typeof d.objects === 'object' ? d.objects : {};
   d.objectRotation = d.objectRotation && typeof d.objectRotation === 'object' ? d.objectRotation : {};
   d.objectVariant = d.objectVariant && typeof d.objectVariant === 'object' ? d.objectVariant : {};
+  d.rugs = d.rugs && typeof d.rugs === 'object' ? d.rugs : {};
+  d.rugVariant = d.rugVariant && typeof d.rugVariant === 'object' ? d.rugVariant : {};
+  // migrate legacy levels that stored the rug as a normal object
+  for (const k of Object.keys(d.objects)) {
+    if (d.objects[k] !== 'rug') continue;
+    d.rugs[k] = 'rug';
+    if (d.objectVariant[k]) d.rugVariant[k] = d.objectVariant[k];
+    delete d.objects[k];
+    delete d.objectVariant[k];
+  }
   d.flooring = d.flooring && typeof d.flooring === 'object' ? d.flooring : {};
   d.characters = Array.isArray(d.characters) ? d.characters : [];
   for (const room of d.rooms) room.noble = !!room.noble;

@@ -26,6 +26,8 @@ function collect(doc) {
     roomMap,
     objects: doc.objects,
     objectVariant: doc.objectVariant || {},
+    rugs: doc.rugs || {},
+    rugVariant: doc.rugVariant || {},
     flooring: doc.flooring || {},
     pencils: doc.play.pencils,
     definitive: doc.play.definitive,
@@ -104,18 +106,22 @@ function cellHTML(r, c, s) {
     bgStyle = `background:${room ? room.color : 'var(--cell-bg)'};`;
   }
   let content = '';
+  let rugLayer = '';
   let rugFilter = '';
+  const kRug = s.rugs[k];
+  if (kRug === 'rug') {
+    const rugObj = objectById('rug');
+    const rv = variantOf(rugObj, s.rugVariant[k]);
+    rugFilter = (rv && rv.filter) || '';
+    rugLayer = rugTileHTML(r, c, s, rugObj, '');
+  }
   const objType = s.objects[k];
   if (objType) {
     const o = objectById(objType);
     if (o && !isStampObject(o)) {
       const dim = o.walkable ? ' obj-dim' : '';
       const layers = objectLayers(o, s.objectVariant[k]);
-      if (o.tiles) {
-        const v = variantOf(o, s.objectVariant[k]);
-        rugFilter = (v && v.filter) || '';
-        content += rugTileHTML(r, c, s, o, dim);
-      } else if (layers) {
+      if (layers) {
         content += objectLayersHTML(o, s.objectVariant[k], dim);
       } else if (o.variants) {
         const v = variantOf(o, s.objectVariant[k]);
@@ -143,7 +149,7 @@ function cellHTML(r, c, s) {
     }
   }
   const dim = store.mode === 'play' ? '<div class="bg-dim"></div>' : '';
-  return `<div class="cell${floorCls}${conflict}" data-r="${r}" data-c="${c}" style="${bgStyle}border-top:${b.top};border-left:${b.left};border-right:${b.right};border-bottom:${b.bottom};--rug-filter:${rugFilter}">${floorLayer}${content}${dim}</div>`;
+  return `<div class="cell${floorCls}${conflict}" data-r="${r}" data-c="${c}" style="${bgStyle}border-top:${b.top};border-left:${b.left};border-right:${b.right};border-bottom:${b.bottom};--rug-filter:${rugFilter}">${floorLayer}${rugLayer}${content}${dim}</div>`;
 }
 
 function variantOf(o, id) {
@@ -217,7 +223,7 @@ function shapeHTML(r, c, s, type, dim = '', color) {
 }
 
 function rugTileHTML(r, c, s, o, dim) {
-  const same = (rr, cc) => rr >= 0 && cc >= 0 && rr < s.rows && cc < s.cols && s.objects[key(rr, cc)] === 'rug';
+  const same = (rr, cc) => rr >= 0 && cc >= 0 && rr < s.rows && cc < s.cols && s.rugs[key(rr, cc)] === 'rug';
   const N = same(r - 1, c), E = same(r, c + 1), S = same(r + 1, c), W = same(r, c - 1);
   const NE = same(r - 1, c + 1), SE = same(r + 1, c + 1), SW = same(r + 1, c - 1), NW = same(r - 1, c - 1);
   const count = (N ? 1 : 0) + (E ? 1 : 0) + (S ? 1 : 0) + (W ? 1 : 0);

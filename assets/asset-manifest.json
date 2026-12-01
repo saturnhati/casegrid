@@ -31,6 +31,20 @@
       "license": "MIT"
     },
     {
+      "file": "box.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "house.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
       "file": "shelf.png",
       "w": 32,
       "h": 32,
@@ -59,6 +73,13 @@
       "license": "MIT"
     },
     {
+      "file": "lion.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
       "file": "statue.png",
       "w": 32,
       "h": 48,
@@ -68,6 +89,104 @@
     {
       "file": "bus.png",
       "w": 96,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "weapon_rack.png",
+      "w": 32,
+      "h": 48,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "cash_register.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "trash_can.png",
+      "w": 32,
+      "h": 48,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "debris.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "gift_box.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "locker.png",
+      "w": 32,
+      "h": 48,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "punching_bag.png",
+      "w": 32,
+      "h": 48,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "gas_pump.png",
+      "w": 32,
+      "h": 48,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "catapult.png",
+      "w": 32,
+      "h": 48,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "vase.png",
+      "w": 32,
+      "h": 48,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "pumpkin.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "cow.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "bear.png",
+      "w": 32,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT"
+    },
+    {
+      "file": "pig.png",
+      "w": 32,
       "h": 32,
       "source": "procedural: scripts/generate-assets.mjs",
       "license": "MIT"
@@ -202,56 +321,56 @@
     },
     {
       "file": "tarp_blue.png",
-      "w": 64,
-      "h": 32,
+      "w": 32,
+      "h": 64,
       "source": "procedural: scripts/generate-assets.mjs",
       "license": "MIT",
       "note": "tarp variant blue"
     },
     {
       "file": "tarp_green.png",
-      "w": 64,
-      "h": 32,
+      "w": 32,
+      "h": 64,
       "source": "procedural: scripts/generate-assets.mjs",
       "license": "MIT",
       "note": "tarp variant green"
     },
     {
       "file": "tarp_pink.png",
-      "w": 64,
-      "h": 32,
+      "w": 32,
+      "h": 64,
       "source": "procedural: scripts/generate-assets.mjs",
       "license": "MIT",
       "note": "tarp variant pink"
     },
     {
       "file": "tarp_purple.png",
-      "w": 64,
-      "h": 32,
+      "w": 32,
+      "h": 64,
       "source": "procedural: scripts/generate-assets.mjs",
       "license": "MIT",
       "note": "tarp variant purple"
     },
     {
       "file": "tarp_red.png",
-      "w": 64,
-      "h": 32,
+      "w": 32,
+      "h": 64,
       "source": "procedural: scripts/generate-assets.mjs",
       "license": "MIT",
       "note": "tarp variant red"
     },
     {
       "file": "tarp_turquoise.png",
-      "w": 64,
-      "h": 32,
+      "w": 32,
+      "h": 64,
       "source": "procedural: scripts/generate-assets.mjs",
       "license": "MIT",
       "note": "tarp variant turquoise"
     },
     {
       "file": "tarp_yellow.png",
-      "w": 64,
-      "h": 32,
+      "w": 32,
+      "h": 64,
       "source": "procedural: scripts/generate-assets.mjs",
       "license": "MIT",
       "note": "tarp variant yellow"
@@ -271,6 +390,14 @@
       "source": "procedural: scripts/generate-assets.mjs",
       "license": "MIT",
       "note": "car detail layer (tinted)"
+    },
+    {
+      "file": "car_wheels.png",
+      "w": 64,
+      "h": 32,
+      "source": "procedural: scripts/generate-assets.mjs",
+      "license": "MIT",
+      "note": "car wheels layer (untinted)"
     },
     {
       "file": "plant_background.png",

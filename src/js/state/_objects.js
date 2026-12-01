@@ -55,10 +55,16 @@ export function paintObject(type, cells, commit = true) {
   const doc = store.doc;
   const o = OBJECT_TYPES.find((x) => x.id === type);
   const variant = (o && o.variants && store.objectVariant) ? store.objectVariant : null;
+  const isRug = type === 'rug';
   const changed = cells.some(([r, c]) => {
     if (r < 0 || c < 0 || r >= doc.grid.rows || c >= doc.grid.cols) return false;
     if (isVoidCell(doc, r, c)) return false;
     const k = key(r, c);
+    if (type == null) return !!(doc.objects[k] || doc.rugs[k]);
+    if (isRug) {
+      if ((doc.rugs[k] || null) !== 'rug') return true;
+      return variant ? (doc.rugVariant[k] || null) !== variant : !!doc.rugVariant[k];
+    }
     if ((doc.objects[k] || null) !== type) return true;
     return variant ? (doc.objectVariant[k] || null) !== variant : !!doc.objectVariant[k];
   });
@@ -68,8 +74,14 @@ export function paintObject(type, cells, commit = true) {
     const k = key(r, c);
     if (r < 0 || c < 0 || r >= doc.grid.rows || c >= doc.grid.cols) continue;
     if (isVoidCell(doc, r, c)) continue;
-    if (type == null) { delete doc.objects[k]; delete doc.objectVariant[k]; }
-    else {
+    if (type == null) {
+      delete doc.objects[k]; delete doc.objectVariant[k];
+      delete doc.rugs[k]; delete doc.rugVariant[k];
+    } else if (isRug) {
+      doc.rugs[k] = 'rug';
+      if (variant) doc.rugVariant[k] = variant;
+      else delete doc.rugVariant[k];
+    } else {
       doc.objects[k] = type;
       if (variant) doc.objectVariant[k] = variant;
       else delete doc.objectVariant[k];

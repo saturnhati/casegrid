@@ -16,7 +16,7 @@ pnpm dev              # server statico zero-dip (scripts/serve.mjs, porta 8000)
 ## Offline e font
 
 - `sw.js` fa **cache-first** e precarica tutti gli asset elencati in `ASSETS` (incluso `src/js/render/_tint.js` e i font).
-- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v49`) e ricaricare con Cmd+Shift+R.
+- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v51`) e ricaricare con Cmd+Shift+R.
 - I font *Press Start 2P* e *VT323* sono **self-hosted** in `assets/fonts/` (subset latin, woff2, licenza OFL in `assets/fonts/OFL-*.txt`): nessuna richiesta a Google Fonts, l'app è identica offline.
 
 ## Architettura
@@ -72,6 +72,7 @@ pnpm dev              # server statico zero-dip (scripts/serve.mjs, porta 8000)
   "objects": { "1,1": "chair", "2,2": "bed" },
   "objectRotation": { "2,2": 0 },
   "objectVariant": { "1,1": "purple" },
+  "rugs": { "3,3": "rug" }, "rugVariant": { "3,3": "blue" },
   "characters": [ { "id": "c1", "name": "Alice", "gender": "female", "class": "knight", "clue": "...", "letter": "A", "color": "#e74c3c" } ],
   "clues": "...",
   "notes": "...",
@@ -105,14 +106,14 @@ Convenzioni asset: sfondo trasparente, oggetto centrato con ~10% di margine, pix
 
 | Oggetto | Celle | Asset | Note |
 |---|---|---|---|
-| Rug (tappeto) | 1+ (componibile) | 11 tile 32×32 | autotile attivo |
+| Rug (tappeto) | 1+ (componibile) | 11 tile 32×32 | autotile attivo, **layer sotto gli oggetti** |
 | Armchair (poltrona) | 1 | `chair_<colore>.png` (4) | alias legacy "Chair" |
 | Bed (letto) | 2 | `bed_<colore>.png` + `_h` (12) | R+M |
 | Horse (cavallo) | 1 | `horse.png` | |
 | Oil stain (chiazza d'olio) | 1 | 2 layer PNG | tinta a runtime |
 | Tarp (telo) | 2 | `tarp_<colore>.png` (7) | rotabile (speculare) |
 | Mud (fango) | 1 | riusa i layer oil stain | tinta a runtime |
-| Automobile (auto) | 2 | 2 layer PNG | fisso orizzontale, tinta a runtime |
+| Automobile (auto) | 2 | 3 layer PNG (body/outline ruote) | fisso orizzontale, tinta a runtime |
 | Autobus (bus) | 3 | `bus.png` (96×32) | fisso orizzontale |
 
 ### Non calpestabili (blocking)
@@ -124,29 +125,29 @@ Convenzioni asset: sfondo trasparente, oggetto centrato con ~10% di margine, pix
 | TV | 1 | `tv.png` 32×32 |
 | Shelf (scaffale) | 1 | `shelf.png` 32×32 |
 | Crate (cassa) | 1 | `crate.png` 32×32 |
-| Box (scatolone) | 1 | *(ancora emoji)* |
+| Box (scatolone) | 1 | `box.png` 32×32 (cartone, distinto dalla cassa) |
 | Boulder (masso) | 1 | `boulder.png` 32×32 |
 | Barrel (barile) | 1 | `barrel.png` 32×32 |
-| Lion (leone) | 1 | *(ancora emoji)* |
+| Lion (leone) | 1 | `lion.png` 32×32 |
 | Bush (cespuglio) | 1 | 2 layer PNG 32×32 |
 | Flowers (fiori) | 1 | `flowers_<colore>.png` (5) |
 | Tree (albero) | 1 | 2 layer PNG 32×56 |
 | Cactus | 1 | `cactus.png` 32×32 |
 | Statue (statua) | 1 | `statue.png` 32×48 |
-| Weapon rack (porta armi) | 1 | *(ancora emoji)* |
-| Cash register (registratore di cassa) | 1 | *(ancora emoji)* |
-| Trash can (cestino) | 1 | *(ancora emoji)* |
-| Debris (detriti) | 1 | *(ancora emoji)* |
-| Gift box (pacco regalo) | 1 | *(ancora emoji)* |
-| Metal locker (armadietto metallico) | 1 | *(ancora emoji)* |
-| Punching bag (sacco da boxe) | 1 | *(ancora emoji)* |
-| Gas pump (distributore di benzina) | 1 | *(ancora emoji)* |
-| Catapult (catapulta) | 1 | *(ancora emoji)* |
-| Vase (vaso) | 1 | *(ancora emoji)* |
-| Pumpkin (zucca) | 1 | *(ancora emoji)* |
-| Cow (mucca) | 1 | *(ancora emoji)* |
-| Bear (orso) | 1 | *(ancora emoji)* |
-| Pig (maiale) | 1 | *(ancora emoji)* |
+| Weapon rack (porta armi) | 1 | `weapon_rack.png` |
+| Cash register (registratore di cassa) | 1 | `cash_register.png` |
+| Trash can (cestino) | 1 | `trash_can.png` |
+| Debris (detriti) | 1 | `debris.png` |
+| Gift box (pacco regalo) | 1 | `gift_box.png` |
+| Metal locker (armadietto metallico) | 1 | `locker.png` |
+| Punching bag (sacco da boxe) | 1 | `punching_bag.png` |
+| Gas pump (distributore di benzina) | 1 | `gas_pump.png` |
+| Catapult (catapulta) | 1 | `catapult.png` |
+| Vase (vaso) | 1 | `vase.png` |
+| Pumpkin (zucca) | 1 | `pumpkin.png` |
+| Cow (mucca) | 1 | `cow.png` |
+| Bear (orso) | 1 | `bear.png` |
+| Pig (maiale) | 1 | `pig.png` |
 
 ## Autotile (tappeto e tavolo)
 
@@ -198,9 +199,9 @@ node scripts/generate-assets.mjs --sheet  # aggiunge un contact sheet di antepri
 - Dimensioni: 32×32 (1 cella), 32×64 / 64×32 (2 celle), 96×32 (3 celle), 32×48 (prop alti), 32×56 (albero).
 - Filtro nearest (`image-rendering: pixelated`), alpha netto, palette fissa, contorno `#2b2430`.
 - Gli oggetti a colore variabile usano layer **bianchi** tinti a runtime; tappeto e bed/chair/tarp usano file per colore.
-- **38 oggetti**: 21 con asset, 17 ancora emoji (house, box, lion, weapon rack, cash register, trash can, debris, gift box, locker, punching bag, gas pump, catapult, vase, pumpkin, cow, bear, pig). Per aggiungerne uno basta estendere lo script.
+- **38 oggetti: tutti con asset PNG generato** (nessuna emoji). Il tappeto è un layer separato: può stare sotto qualsiasi oggetto. Per modificare uno sprite basta estendere lo script.
 - Flooring: i pattern geometrici sono CSS; `floor_grass*` e `floor_water` sono tile PNG seamless generati.
-- Rug: 11 tile (`single`, `side`, `corner`, `inner`, `thin`, `thinCorner`, `thinEnd`, `thinInner`, `fourInner`, `sideInner`, `sideInner2`), ruotati via CSS.
+- Rug: 11 tile (`single`, `side`, `corner`, `inner`, `thin`, `thinCorner`, `thinEnd`, `thinInner`, `fourInner`, `sideInner`, `sideInner2`), ruotati via CSS. Salvato in `rugs`/`rugVariant`, renderizzato sotto gli oggetti; i livelli vecchi con il rug in `objects` vengono migrati all'import.
 
 ## Decisioni (log)
 
