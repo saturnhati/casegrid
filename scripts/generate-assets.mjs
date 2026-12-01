@@ -807,6 +807,12 @@ function rugTile(kind) {
   return c;
 }
 
+function rugFillTile() {
+  const c = new Cv(32, 32);
+  rugBase(c);
+  return c;
+}
+
 function grass(seed) {
   const c = new Cv(32, 32, '#7fb069');
   const rand = rng(seed);
@@ -917,11 +923,12 @@ const flowerCols = { blue: C.blue, orange: '#e08a3c', pink: C.pink, purple: C.pu
 let fseed = 31;
 for (const [id, col] of Object.entries(flowerCols)) emit(`flowers_${id}.png`, flowers(col, fseed++), `flowers variant ${id}`);
 
-const rugKinds = ['single', 'side', 'corner', 'inner', 'thin', 'thinCorner', 'thinEnd', 'thinInner', 'fourInner', 'sideInner', 'sideInner2'];
+const rugKinds = ['single', 'side', 'corner', 'thin', 'thinCorner', 'thinEnd'];
 const snake = (s) => s.replace(/[A-Z]/g, (m) => '_' + m.toLowerCase());
 for (const kind of rugKinds) {
   emit(`rug_${snake(kind)}.png`, rugTile(kind), `rug tile ${kind}`);
 }
+emit('rug_fill.png', rugFillTile(), 'rug fill tile');
 
 for (let i = 1; i <= 4; i++) emit(`floor_grass${i === 1 ? '' : '_' + i}.png`, grass(i * 13), `grass tile ${i}`);
 emit('floor_water.png', water(41), 'water tile');

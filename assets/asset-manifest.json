@@ -528,14 +528,6 @@
       "note": "rug tile corner"
     },
     {
-      "file": "rug_inner.png",
-      "w": 32,
-      "h": 32,
-      "source": "procedural: scripts/generate-assets.mjs",
-      "license": "MIT",
-      "note": "rug tile inner"
-    },
-    {
       "file": "rug_thin.png",
       "w": 32,
       "h": 32,
@@ -560,36 +552,12 @@
       "note": "rug tile thinEnd"
     },
     {
-      "file": "rug_thin_inner.png",
+      "file": "rug_fill.png",
       "w": 32,
       "h": 32,
       "source": "procedural: scripts/generate-assets.mjs",
       "license": "MIT",
-      "note": "rug tile thinInner"
-    },
-    {
-      "file": "rug_four_inner.png",
-      "w": 32,
-      "h": 32,
-      "source": "procedural: scripts/generate-assets.mjs",
-      "license": "MIT",
-      "note": "rug tile fourInner"
-    },
-    {
-      "file": "rug_side_inner.png",
-      "w": 32,
-      "h": 32,
-      "source": "procedural: scripts/generate-assets.mjs",
-      "license": "MIT",
-      "note": "rug tile sideInner"
-    },
-    {
-      "file": "rug_side_inner2.png",
-      "w": 32,
-      "h": 32,
-      "source": "procedural: scripts/generate-assets.mjs",
-      "license": "MIT",
-      "note": "rug tile sideInner2"
+      "note": "rug fill tile"
     },
     {
       "file": "floor_grass.png",

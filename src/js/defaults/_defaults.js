@@ -44,16 +44,12 @@ export const OBJECT_TYPES = [
     { id: 'red', label: 'Red', filter: 'hue-rotate(100deg)' },
     { id: 'pink', label: 'Pink', filter: 'hue-rotate(60deg)' }
   ], tiles: {
+    fill: 'assets/rug_fill.png',
     side: 'assets/rug_side.png',
     corner: 'assets/rug_corner.png',
-    inner: 'assets/rug_inner.png',
     thin: 'assets/rug_thin.png',
     thinCorner: 'assets/rug_thin_corner.png',
     thinEnd: 'assets/rug_thin_end.png',
-    sideInner: 'assets/rug_side_inner.png',
-    sideInner2: 'assets/rug_side_inner2.png',
-    thinInner: 'assets/rug_thin_inner.png',
-    fourInner: 'assets/rug_four_inner.png',
     single: 'assets/rug_single.png'
   } },
   { id: 'chair', label: 'Armchair', aliases: ['chair'], icon: '🪑', walkable: true, variants: [

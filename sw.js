@@ -1,5 +1,6 @@
-const CACHE = 'casegrid-v54';
+const CACHE = 'casegrid-v55';
 const ASSETS = [
+  '././',
   '././',
   './index.html',
   './manifest.webmanifest',
@@ -96,16 +97,12 @@ const ASSETS = [
   './assets/pumpkin.png',
   './assets/punching_bag.png',
   './assets/rug_corner.png',
-  './assets/rug_four_inner.png',
-  './assets/rug_inner.png',
+  './assets/rug_fill.png',
   './assets/rug_side.png',
-  './assets/rug_side_inner.png',
-  './assets/rug_side_inner2.png',
   './assets/rug_single.png',
   './assets/rug_thin.png',
   './assets/rug_thin_corner.png',
   './assets/rug_thin_end.png',
-  './assets/rug_thin_inner.png',
   './assets/shelf.png',
   './assets/shrub_background_solid.png',
   './assets/shrub_outline_solid.png',

@@ -106,7 +106,7 @@ Convenzioni asset: sfondo trasparente, oggetto centrato con ~10% di margine, pix
 
 | Oggetto | Celle | Asset | Note |
 |---|---|---|---|
-| Rug (tappeto) | 1+ (componibile) | 11 tile 32×32 | autotile attivo, **layer sotto gli oggetti** |
+| Rug (tappeto) | 1+ (componibile) | 7 tile 32×32 | autotile attivo, **layer sotto gli oggetti** |
 | Armchair (poltrona) | 1 | `chair_<colore>.png` (4) | alias legacy "Chair" |
 | Bed (letto) | 2 | `bed_<colore>.png` + `_h` (12) | R+M |
 | Horse (cavallo) | 1 | `horse.png` | |
@@ -151,7 +151,7 @@ Convenzioni asset: sfondo trasparente, oggetto centrato con ~10% di margine, pix
 
 ## Autotile (tappeto e tavolo)
 
-**Rug**: autotile attivo (11 tile, bitmask dai vicini). **Table**: singolo PNG, autotile non implementato — **congelato**.
+**Rug**: autotile attivo (7 tile, bitmask dai vicini). **Table**: singolo PNG, autotile non implementato — **congelato**.
 
 Convenzione nomi (13 tile per oggetto), es. per la rug in `assets/`:
 
@@ -201,7 +201,7 @@ node scripts/generate-assets.mjs --sheet  # aggiunge un contact sheet di antepri
 - Gli oggetti a colore variabile usano layer **bianchi** tinti a runtime; tappeto e bed/chair/tarp usano file per colore.
 - **38 oggetti: tutti con asset PNG generato** (nessuna emoji). Il tappeto è un layer separato: può stare sotto qualsiasi oggetto. Per modificare uno sprite basta estendere lo script.
 - Flooring: i pattern geometrici sono CSS; `floor_grass*` e `floor_water` sono tile PNG seamless generati.
-- Rug: 11 tile (`single`, `side`, `corner`, `inner`, `thin`, `thinCorner`, `thinEnd`, `thinInner`, `fourInner`, `sideInner`, `sideInner2`), ruotati via CSS. Salvato in `rugs`/`rugVariant`, renderizzato sotto gli oggetti; i livelli vecchi con il rug in `objects` vengono migrati all'import.
+- Rug: 7 tile (`fill`, `side`, `corner`, `thin`, `thinCorner`, `thinEnd`, `single`), ruotati via CSS. I buchi diagonali non hanno tile interno: il bordo del buco lo disegnano le celle ortogonali, quindi niente frammenti extra. Salvato in `rugs`/`rugVariant`, renderizzato sotto gli oggetti; i livelli vecchi con il rug in `objects` vengono migrati all'import.
 
 ## Decisioni (log)
 
@@ -226,7 +226,7 @@ node scripts/generate-assets.mjs --sheet  # aggiunge un contact sheet di antepri
 1. ~~Sidebar a 4 tab + campo difficoltà~~ ✅
 2. ~~Aggiunta nuovi oggetti a `defaults.js` (placeholder emoji)~~ ✅
 3. ~~Flooring layer (pavimenti con picker colore + acqua con flag)~~ ✅
-4. ~~Autotile rug~~ ✅ (11 tile); autotile `table` congelato.
+4. ~~Autotile rug~~ ✅ (7 tile); autotile `table` congelato.
 5. ~~Varianti colore (popover)~~ ✅ (poltrona, letto, auto, piante/alberi/cespugli, chiazza d'olio)
 6. ~~Rotazione R+M per letto/telo (e refactor da 4 angoli a rotate+mirror)~~ ✅
 7. ~~Setting medieval: stanze nobili + classi personaggio con vincoli in play/verify~~ ✅

@@ -240,59 +240,18 @@ function rugTileHTML(r, c, s, o, dim) {
   const count = (N ? 1 : 0) + (E ? 1 : 0) + (S ? 1 : 0) + (W ? 1 : 0);
 
   if (count === 4) {
-    const d = (NE ? 1 : 0) + (SE ? 1 : 0) + (SW ? 1 : 0) + (NW ? 1 : 0);
-    if (d === 4) return rugFill(o, dim);
-    if (d === 3) {
-      let rot;
-      if (!NE) rot = 0;
-      else if (!SE) rot = 90;
-      else if (!SW) rot = 180;
-      else rot = 270;
-      return rugImg(o.tiles.inner, rot, o, dim);
-    }
-    if (d === 2) {
-      if (!NW && !SW) return rugImg(o.tiles.thinInner, 0, o, dim);
-      if (!NE && !NW) return rugImg(o.tiles.thinInner, 90, o, dim);
-      if (!NE && !SE) return rugImg(o.tiles.thinInner, 180, o, dim);
-      if (!SE && !SW) return rugImg(o.tiles.thinInner, 270, o, dim);
-      return rugFill(o, dim);
-    }
-    if (d === 0) return rugImg(o.tiles.fourInner, 0, o, dim);
-    return rugFill(o, dim);
+    // the hole borders of a missing diagonal are drawn by the orthogonal
+    // neighbours: this cell is plain fill, no extra frame fragments
+    return rugImg(o.tiles.fill, 0, o, dim);
   }
 
   if (count === 3) {
-    let rot, mirror = false, type = 'side';
-    if (!N) {
-      rot = 0;
-      if (SE && SW) type = 'side';
-      else if (SE && !SW) type = 'sideInner';
-      else if (!SE && SW) { type = 'sideInner'; mirror = true; }
-      else type = 'sideInner2';
-    } else if (!E) {
-      rot = 90;
-      if (NW && SW) type = 'side';
-      else if (SW && !NW) type = 'sideInner';
-      else if (!SW && NW) { type = 'sideInner'; mirror = true; }
-      else type = 'sideInner2';
-    } else if (!S) {
-      rot = 180;
-      if (NE && NW) type = 'side';
-      else if (NW && !NE) type = 'sideInner';
-      else if (!NW && NE) { type = 'sideInner'; mirror = true; }
-      else type = 'sideInner2';
-    } else {
-      rot = 270;
-      if (NE && SE) type = 'side';
-      else if (NE && !SE) type = 'sideInner';
-      else if (!NE && SE) { type = 'sideInner'; mirror = true; }
-      else type = 'sideInner2';
-    }
-
-    if (type === 'sideInner2') rot = (rot + 270) % 360;
-
-    const src = type === 'side' ? o.tiles.side : (type === 'sideInner' ? o.tiles.sideInner : o.tiles.sideInner2);
-    return rugImg(src, rot, o, dim, mirror);
+    let rot;
+    if (!N) rot = 0;
+    else if (!E) rot = 90;
+    else if (!S) rot = 180;
+    else rot = 270;
+    return rugImg(o.tiles.side, rot, o, dim);
   }
 
   if (count === 2 && ((N && S) || (E && W))) {
@@ -318,10 +277,6 @@ function rugTileHTML(r, c, s, o, dim) {
   }
 
   return rugImg(o.tiles.single, 0, o, dim);
-}
-
-function rugFill(o, dim) {
-  return `<div class="rug-fill${dim}" style="background:${o.color}"></div>`;
 }
 
 function rugImg(src, rot, o, dim, mirror) {
