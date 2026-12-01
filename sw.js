@@ -1,8 +1,6 @@
-const CACHE = 'casegrid-v55';
+const CACHE = 'casegrid-v56';
 const ASSETS = [
-  '././',
-  '././',
-  './index.html',
+  './',
   './manifest.webmanifest',
   './src/css/index.css',
   './src/css/_base.css',
@@ -142,6 +140,6 @@ self.addEventListener('fetch', (e) => {
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(e.request, copy));
       return res;
-    }).catch(() => caches.match('./index.html')))
+    }).catch(() => caches.match('./')))
   );
 });
