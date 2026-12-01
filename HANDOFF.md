@@ -5,7 +5,7 @@ Data: **1 dic 2026** — punto di ripartenza per la prossima sessione.
 ## Come avviare
 
 ```bash
-cd "/Users/satu/Desktop/Coding Projects/murdoku"
+cd "/Users/satu/Desktop/Coding Projects/casegrid"
 pnpm dev               # server statico zero-dip (scripts/serve.mjs, porta 8000)
 ```
 

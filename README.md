@@ -7,7 +7,7 @@ Progetto **indipendente, gratuito e open source**: non affiliato a Manuel Garand
 ## Avvio
 
 ```bash
-cd "Coding Projects/murdoku"   # la cartella locale mantiene il vecchio nome; il repo è saturnhati/casegrid
+cd "Coding Projects/casegrid"
 pnpm dev              # server statico zero-dip (scripts/serve.mjs, porta 8000)
 ```
 
