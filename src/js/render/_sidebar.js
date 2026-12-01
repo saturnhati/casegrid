@@ -1,16 +1,24 @@
 import { store } from '../state/index.js';
-import { DIFFICULTIES, FLOOR_PATTERNS, FLOOR_COLORS, OBJECT_TYPES } from '../defaults/index.js';
+import { DIFFICULTIES, FLOOR_PATTERNS, FLOOR_COLORS, OBJECT_TYPES, SETTINGS, CHARACTER_CLASSES, classById } from '../defaults/index.js';
 import { shade, esc } from './_util.js';
+import { tintFilter, rgbCss } from './_tint.js';
+import { objectLayers } from './_grid.js';
 
-function charItem(ch, editable) {
+function classIcon(cls) {
+  const c = classById(cls);
+  return c ? c.icon : '';
+}
+
+function charItem(ch, editable, medieval) {
   const genderIcon = ch.gender === 'male' ? '♂' : '♀';
+  const clsBadge = medieval ? ` · ${classIcon(ch.class)}` : '';
   if (!editable) {
     const active = store.activeCharacterId === ch.id ? ' active' : '';
     return `<li class="char-item selectable${active}" data-action="select-character" data-id="${ch.id}">
       <span class="dot" style="background:${ch.color}"></span>
       <span class="badge" style="color:${ch.color}">${ch.letter}</span>
       <span class="char-main">
-        <span class="char-name">${esc(ch.name)} <small>${genderIcon}</small></span>
+        <span class="char-name">${esc(ch.name)} <small>${genderIcon}${clsBadge}</small></span>
         ${ch.clue ? `<span class="char-clue-text">${esc(ch.clue)}</span>` : ''}
       </span>
     </li>`;
@@ -18,7 +26,7 @@ function charItem(ch, editable) {
   return `<li class="char-item">
     <span class="dot" style="background:${ch.color}"></span>
     <span class="badge" style="color:${ch.color}">${ch.letter}</span>
-    <span class="char-name">${esc(ch.name)} <small>${genderIcon}</small></span>
+    <span class="char-name">${esc(ch.name)} <small>${genderIcon}${clsBadge}</small></span>
     <span class="char-actions">
       <button data-action="edit-character" data-id="${ch.id}">✎</button>
       <button data-action="delete-character" data-id="${ch.id}">✕</button>
@@ -49,6 +57,10 @@ function levelTabHTML(doc) {
       <select id="level-difficulty">
         ${DIFFICULTIES.map((d) => `<option value="${d}"${doc.difficulty === d ? ' selected' : ''}>${d}</option>`).join('')}
       </select>
+      <label class="field-label">Setting</label>
+      <select id="level-setting">
+        ${SETTINGS.map((s) => `<option value="${s.id}"${doc.setting === s.id ? ' selected' : ''}>${s.label}</option>`).join('')}
+      </select>
       <label class="field-label">Grid size</label>
       <div class="grid-size-row">
         <input type="number" id="grid-rows" min="2" max="40" value="${doc.grid.rows}">
@@ -60,6 +72,11 @@ function levelTabHTML(doc) {
 }
 
 function charactersTabHTML(doc) {
+  const medieval = doc.setting === 'medieval';
+  const classSelect = medieval ? `
+        <select id="char-class">
+          ${CHARACTER_CLASSES.map((c) => `<option value="${c.id}">${c.icon} ${c.label}</option>`).join('')}
+        </select>` : '';
   return `
     <section class="side-section">
       <h2>Characters</h2>
@@ -68,12 +85,12 @@ function charactersTabHTML(doc) {
         <select id="char-gender">
           <option value="female">♀ Female</option>
           <option value="male">♂ Male</option>
-        </select>
+        </select>${classSelect}
         <input type="text" id="char-clue" placeholder="Clue (optional)">
         <button type="submit" class="primary" id="char-submit">+ Add</button>
         <button type="button" class="hidden" id="char-cancel" data-action="cancel-edit-character">Cancel</button>
       </form>
-      <ul class="char-list">${doc.characters.map((c) => charItem(c, true)).join('')}</ul>
+      <ul class="char-list">${doc.characters.map((c) => charItem(c, true, medieval)).join('')}</ul>
     </section>
 
     <section class="side-section">
@@ -97,15 +114,18 @@ function floorGroupHTML(group, label) {
 }
 
 function roomsTabHTML(doc) {
+  const medieval = doc.setting === 'medieval';
   return `
     <section class="side-section">
       <h2>Rooms</h2>
       <ul class="room-list">
         ${doc.rooms.map((room) => {
           const active = store.selectedRoomId === room.id ? ' active' : '';
+          const nobleBtn = medieval ? `<button class="noble-toggle${room.noble ? ' active' : ''}" data-action="toggle-noble" data-id="${room.id}" title="Noble area (purple outline)">♛</button>` : '';
           return `<li class="room-item${active}" data-action="select-room" data-id="${room.id}">
             <span class="swatch" style="background:${room.color}"></span>
             <input class="room-name-input" data-room-name="${room.id}" value="${esc(room.name)}" title="Rename room">
+            ${nobleBtn}
             <span class="count">${room.cells.length}</span>
             <button data-action="delete-room" data-id="${room.id}">✕</button>
           </li>`;
@@ -151,16 +171,21 @@ function objectsTabHTML() {
         ${OBJECT_TYPES.map((o) => {
           const active = store.tool.type === 'object' && store.tool.objectType === o.id ? ' active' : '';
           let glyph;
+          const dots = o.variants ? `<span class="variant-dots">${o.variants.map(() => '●').join('')}</span>` : '';
           if (o.variants) {
             const v0 = o.variants[0];
-            const dots = `<span class="variant-dots">${o.variants.map(() => '●').join('')}</span>`;
-            if (v0.img) glyph = `<img class="obj-thumb" src="${v0.img}" alt="${o.label}">${dots}`;
+            if (v0.layers || o.layers) {
+              glyph = `<span class="obj-thumb-stack">${objectLayers(o, v0.id).map((l) => `<img class="obj-thumb" src="${l.img}" alt="${o.label}" style="filter:${tintFilter(l.color) || 'none'}">`).join('')}</span>${dots}`;
+            } else if (v0.img) glyph = `<img class="obj-thumb" src="${v0.img}" alt="${o.label}">${dots}`;
             else if (o.tiles && o.tiles.single) glyph = `<img class="obj-thumb" src="${o.tiles.single}" alt="${o.label}" style="filter:${v0.filter || 'none'}">${dots}`;
-            else glyph = `<span class="obj-swatch" style="background:${v0.color || o.color}"></span>${dots}`;
+            else if (v0.color) glyph = `<span class="obj-swatch" style="background:${rgbCss(v0.color)}"></span>${dots}`;
+            else glyph = `<span class="obj-swatch" style="background:${o.color}"></span>${dots}`;
+          } else if (o.layers) {
+            glyph = `<span class="obj-thumb-stack">${o.layers.map((l) => `<img class="obj-thumb" src="${l.img}" alt="${o.label}" style="filter:${tintFilter(l.color) || 'none'}">`).join('')}</span>`;
           } else if (o.img) {
             glyph = `<img class="obj-thumb" src="${o.img}" alt="${o.label}">`;
           } else if (o.color) {
-            glyph = `<span class="obj-swatch" style="background:${o.color}"></span>`;
+            glyph = `<span class="obj-swatch" style="background:${rgbCss(o.color)}"></span>`;
           } else {
             glyph = `<span>${o.icon}</span>`;
           }
@@ -186,7 +211,7 @@ export function renderSidebar() {
     sb.innerHTML = `
       <section class="side-section">
         <h2>Characters</h2>
-        <ul class="char-list">${doc.characters.map((c) => charItem(c, false)).join('')}</ul>
+        <ul class="char-list">${doc.characters.map((c) => charItem(c, false, doc.setting === 'medieval')).join('')}</ul>
         <p class="hint">Pick a character, then tap a cell for a small letter or long-press to lock it in.</p>
       </section>
 

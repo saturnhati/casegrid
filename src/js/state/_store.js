@@ -9,6 +9,7 @@ export function createDocument(rows = 9, cols = 9, name = 'Untitled level') {
     version: 1,
     name,
     difficulty: 'easy',
+    setting: 'classic',
     grid: { rows, cols },
     rooms: [],
     void: [],
@@ -58,7 +59,8 @@ export const store = {
   floorColor: '#cbb8a6',
   waterWalkable: false,
   objectVariant: null,
-  popover: null
+  popover: null,
+  hoverLetter: null
 };
 
 export function nextColor(list, i) { return list[i % list.length]; }

@@ -1,5 +1,5 @@
-import { store, setMode, setTool, newLevel, undo, addRoom, renameRoom, deleteRoom, selectCharacter, addCharacter, updateCharacter, deleteCharacter, setClues, setNotes, resizeGrid, verify, ensureSelectedRoom, rotateCW, mirror, toggleMirrored, renameLevel } from '../state/index.js';
-import { renderAll, renderGrid, renderSidebar, renderToolbar, setConflicts, updateTopbar } from '../render/index.js';
+import { store, setMode, setTool, newLevel, undo, addRoom, renameRoom, deleteRoom, selectCharacter, addCharacter, updateCharacter, deleteCharacter, setClues, setNotes, resizeGrid, verify, ensureSelectedRoom, rotateCW, mirror, toggleMirrored, renameLevel, toggleRoomNoble } from '../state/index.js';
+import { renderAll, renderGrid, renderSidebar, renderToolbar, setConflicts, updateTopbar, tintFilter, rgbCss } from '../render/index.js';
 import * as edit from '../edit/index.js';
 import * as play from '../play/index.js';
 import { saveToFile, loadFromFile } from '../io/index.js';
@@ -63,9 +63,13 @@ function renderPopover() {
   el.innerHTML = o.variants.map((v) => {
     const swatch = v.img
       ? `<img src="${v.img}" alt="${v.label}">`
-      : v.color
-        ? `<span class="variant-swatch" style="background:${v.color}"></span>`
-        : `<span class="variant-swatch" style="background:${o.color};filter:${v.filter || 'none'}"></span>`;
+      : (v.layers && v.layers.length)
+        ? `<span class="variant-stack">${v.layers.map((l) => `<img src="${l.img}" alt="${v.label}" style="filter:${tintFilter(l.color) || 'none'}">`).join('')}</span>`
+        : (o.layers && v.color)
+          ? `<img src="${o.layers[0].img}" alt="${v.label}" style="filter:${tintFilter(v.color)}">`
+          : v.color
+            ? `<span class="variant-swatch" style="background:${rgbCss(v.color)}"></span>`
+            : `<span class="variant-swatch" style="background:${o.color};filter:${v.filter || 'none'}"></span>`;
     return `<button class="variant-btn${store.objectVariant === v.id ? ' active' : ''}" data-action="variant" data-variant="${v.id}">${swatch}<small>${v.label}</small></button>`;
   }).join('');
   document.body.appendChild(el);
@@ -90,11 +94,15 @@ function submitCharacter() {
   const gender = $('char-gender').value;
   const clue = $('char-clue').value.trim();
   if (!name) return;
+  const classEl = $('char-class');
+  const cls = classEl ? classEl.value : 'knight';
   if (editingCharacterId) {
-    updateCharacter(editingCharacterId, { name, gender, clue });
+    const patch = { name, gender, clue };
+    if (classEl) patch.class = cls;
+    updateCharacter(editingCharacterId, patch);
     editingCharacterId = null;
   } else {
-    addCharacter(name, gender, clue);
+    addCharacter(name, gender, clue, cls);
   }
   resetCharForm();
   refresh();
@@ -105,6 +113,7 @@ function resetCharForm() {
   $('char-name').value = '';
   $('char-clue').value = '';
   $('char-gender').value = 'female';
+  if ($('char-class')) $('char-class').value = 'knight';
   $('char-submit').textContent = '+ Add';
   $('char-cancel').classList.add('hidden');
 }
@@ -116,6 +125,7 @@ function startEditCharacter(id) {
   $('char-name').value = ch.name;
   $('char-gender').value = ch.gender || 'female';
   $('char-clue').value = ch.clue || '';
+  if ($('char-class')) $('char-class').value = ch.class || 'knight';
   $('char-submit').textContent = 'Update';
   $('char-cancel').classList.remove('hidden');
 }
@@ -199,6 +209,7 @@ function onClick(e) {
     }
     case 'add-room': addRoom(); setTool({ type: 'room', objectType: null }); refresh(); break;
     case 'delete-room': deleteRoom(id); refresh(); break;
+    case 'toggle-noble': toggleRoomNoble(id); refresh(); break;
     case 'edit-character': startEditCharacter(id); break;
     case 'cancel-edit-character': resetCharForm(); break;
     case 'delete-character': deleteCharacter(id); resetCharForm(); refresh(); break;
@@ -215,6 +226,9 @@ function onChange(e) {
     refresh();
   } else if (e.target.id === 'level-difficulty') {
     store.doc.difficulty = e.target.value;
+  } else if (e.target.id === 'level-setting') {
+    store.doc.setting = e.target.value;
+    refresh();
   } else if (e.target.id === 'water-walkable') {
     store.waterWalkable = e.target.checked;
   }
@@ -335,6 +349,20 @@ function bindUI() {
   document.addEventListener('click', onClick);
   document.addEventListener('change', onChange);
   document.addEventListener('input', onInput);
+
+  document.addEventListener('mouseover', (e) => {
+    const item = e.target.closest ? e.target.closest('.char-item.selectable') : null;
+    if (!item) return;
+    const ch = store.doc.characters.find((c) => c.id === item.dataset.id);
+    const letter = ch ? ch.letter : null;
+    if (store.hoverLetter !== letter) { store.hoverLetter = letter; renderGrid(); }
+  });
+  document.addEventListener('mouseout', (e) => {
+    const item = e.target.closest ? e.target.closest('.char-item.selectable') : null;
+    if (!item) return;
+    if (item.contains(e.relatedTarget)) return;
+    if (store.hoverLetter !== null) { store.hoverLetter = null; renderGrid(); }
+  });
 
   document.addEventListener('pointerdown', (e) => {
     if (store.popover && !e.target.closest('#popover') && !e.target.closest('[data-action="object"]')) {

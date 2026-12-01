@@ -50,6 +50,9 @@
 .room-item .count { color: var(--muted); font-size: 11px; }
 .room-item button { border: 1px solid var(--border); background: var(--input-bg); color: var(--text); border-radius: 4px; cursor: pointer; padding: 2px 6px; }
 .room-item button:hover { border-color: var(--danger); color: var(--danger); }
+.room-item .noble-toggle { color: var(--muted); }
+.room-item .noble-toggle:hover { border-color: var(--noble-color); color: var(--noble-color); }
+.room-item .noble-toggle.active { color: var(--noble-color); border-color: var(--noble-color); background: rgba(155, 89, 182, 0.15); }
 
 .btn.full { width: 100%; margin-top: 6px; background: var(--raised); border: 1px dashed var(--border); color: var(--text); }
 
@@ -68,6 +71,8 @@
 .obj-btn span { font-size: 20px; }
 .obj-swatch { width: 20px; height: 20px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.2); display: block; }
 .obj-thumb { width: 24px; height: 24px; object-fit: contain; image-rendering: pixelated; }
+.obj-thumb-stack { position: relative; display: inline-block; width: 24px; height: 24px; }
+.obj-thumb-stack .obj-thumb { position: absolute; inset: 0; }
 .variant-dots { font-size: 6px; color: var(--muted); letter-spacing: -1px; line-height: 1; margin-top: -2px; }
 
 .popover {
@@ -93,6 +98,8 @@
   cursor: pointer;
 }
 .variant-btn img { width: 28px; height: 28px; object-fit: contain; image-rendering: pixelated; }
+.variant-stack { position: relative; display: inline-block; width: 28px; height: 28px; }
+.variant-stack img { position: absolute; inset: 0; }
 .variant-btn .variant-swatch { width: 28px; height: 28px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.2); }
 .variant-btn small { font-size: 10px; color: var(--muted); }
 .variant-btn:hover { border-color: var(--accent); }

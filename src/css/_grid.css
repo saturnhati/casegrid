@@ -23,6 +23,14 @@
   pointer-events: none;
 }
 
+.bg-dim {
+  position: absolute;
+  inset: 0;
+  background: var(--cell-dim);
+  z-index: 1;
+  pointer-events: none;
+}
+
 .floor-plain { background: var(--floor-color); }
 .floor-checker {
   background-color: var(--floor-color);

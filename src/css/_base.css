@@ -21,6 +21,8 @@
   --toast-bg: #1f2430;
   --toast-text: #ffffff;
   --room-name: rgba(0, 0, 0, 0.4);
+  --noble-color: #9b59b6;
+  --cell-dim: rgba(0, 0, 0, 0.16);
   --shadow: rgba(0, 0, 0, 0.18);
   --font-pixel: "Press Start 2P", monospace;
   --font-retro: "VT323", monospace;
@@ -43,6 +45,7 @@
   --modal-bg: #1b1e27;
   --toast-bg: #0d0f15;
   --toast-text: #e7eaf0;
+  --noble-color: #c39bd3;
   --shadow: rgba(0, 0, 0, 0.5);
 }
 

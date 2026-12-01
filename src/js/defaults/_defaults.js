@@ -1,5 +1,18 @@
 export const DIFFICULTIES = ['very easy', 'easy', 'medium', 'hard', 'expert'];
 
+export const SETTINGS = [
+  { id: 'classic', label: 'Classic' },
+  { id: 'medieval', label: 'Medieval' }
+];
+
+export const CHARACTER_CLASSES = [
+  { id: 'noble', label: 'Noble', icon: '👑' },
+  { id: 'villager', label: 'Villager', icon: '🧑‍🌾' },
+  { id: 'knight', label: 'Knight', icon: '🛡️' }
+];
+
+export const classById = (id) => CHARACTER_CLASSES.find((c) => c.id === id);
+
 export const FLOOR_PATTERNS = [
   { id: 'plain', label: 'Solid', group: 'pattern' },
   { id: 'checker', label: 'Chess tiles', group: 'pattern' },
@@ -44,21 +57,24 @@ export const OBJECT_TYPES = [
     single: 'assets/rug_single.png'
   } },
   { id: 'chair', label: 'Chair', icon: '🪑', walkable: true, variants: [
-    { id: 'brown', label: 'Brown', img: 'assets/chair_brown.png' },
-    { id: 'grey', label: 'Grey', img: 'assets/chair_grey.png' },
-    { id: 'purple', label: 'Purple', img: 'assets/chair_purple.png' },
-    { id: 'turquoise', label: 'Turquoise', img: 'assets/chair_turquoise.png' }
+    { id: 'brown', label: 'Brown', img: 'assets/chair_brown.svg' },
+    { id: 'grey', label: 'Grey', img: 'assets/chair_grey.svg' },
+    { id: 'purple', label: 'Purple', img: 'assets/chair_purple.svg' },
+    { id: 'turquoise', label: 'Turquoise', img: 'assets/chair_turquoise.svg' }
   ] },
   { id: 'bed', label: 'Bed', icon: '🛏️', walkable: true, cells: 2, rotatable: true, variants: [
-    { id: 'blue', label: 'Blue', img: 'assets/bed_blue.png' },
-    { id: 'green', label: 'Green', img: 'assets/bed_green.png' },
-    { id: 'grey', label: 'Grey', img: 'assets/bed_grey.png' },
-    { id: 'purple', label: 'Purple', img: 'assets/bed_purple.png' },
-    { id: 'red', label: 'Red', img: 'assets/bed_red.png' },
-    { id: 'turquoise', label: 'Turquoise', img: 'assets/bed_turquoise.png' }
+    { id: 'blue', label: 'Blue', img: 'assets/bed_blue.svg', imgH: 'assets/bed_blue_h.svg' },
+    { id: 'green', label: 'Green', img: 'assets/bed_green.svg', imgH: 'assets/bed_green_h.svg' },
+    { id: 'grey', label: 'Grey', img: 'assets/bed_grey.svg', imgH: 'assets/bed_grey_h.svg' },
+    { id: 'purple', label: 'Purple', img: 'assets/bed_purple.svg', imgH: 'assets/bed_purple_h.svg' },
+    { id: 'red', label: 'Red', img: 'assets/bed_red.svg', imgH: 'assets/bed_red_h.svg' },
+    { id: 'turquoise', label: 'Turquoise', img: 'assets/bed_turquoise.svg', imgH: 'assets/bed_turquoise_h.svg' }
   ] },
-  { id: 'horse', label: 'Horse', icon: '🐴', walkable: true, img: 'assets/horse.png' },
-  { id: 'oil_stain', label: 'Oil stain', icon: '⚫', walkable: true, img: 'assets/oil_stain.png' },
+  { id: 'horse', label: 'Horse', icon: '🐴', walkable: true, img: 'assets/horse.svg' },
+  { id: 'oil_stain', label: 'Oil stain', icon: '⚫', walkable: true, layers: [
+    { img: 'assets/oil_stain_1.svg', color: [70, 58, 24] },
+    { img: 'assets/oil_stain_2.svg', color: [235, 228, 200] }
+  ] },
   { id: 'tarp', label: 'Tarp', icon: '🟩', walkable: true, cells: 2, rotatable: true, variants: [
     { id: 'blue', label: 'Blue', img: 'assets/tarp_blue.png' },
     { id: 'green', label: 'Green', img: 'assets/tarp_green.png' },
@@ -69,17 +85,39 @@ export const OBJECT_TYPES = [
     { id: 'yellow', label: 'Yellow', img: 'assets/tarp_yellow.png' }
   ] },
   { id: 'car', label: 'Car', icon: '🚗', walkable: true, cells: 2, mirrorable: true, variants: [
-    { id: 'green', label: 'Green', img: 'assets/car_green.png' },
-    { id: 'grey', label: 'Grey', img: 'assets/car_grey.png' },
-    { id: 'pink', label: 'Pink', img: 'assets/car_pink.png' },
-    { id: 'purple', label: 'Purple', img: 'assets/car_purple.png' },
-    { id: 'red', label: 'Red', img: 'assets/car_red.png' },
-    { id: 'turquoise', label: 'Turquoise', img: 'assets/car_turquoise.png' },
-    { id: 'yellow', label: 'Yellow', img: 'assets/car_yellow.png' }
+    { id: 'black', label: 'Black', layers: [
+      { img: 'assets/car_background.svg', color: [45, 45, 48] },
+      { img: 'assets/car_outline.svg', color: [45, 45, 48] }
+    ] },
+    { id: 'white', label: 'White', layers: [
+      { img: 'assets/car_background.svg', color: [240, 240, 242] },
+      { img: 'assets/car_outline.svg', color: [240, 240, 242] }
+    ] }
   ] },
-  { id: 'bus', label: 'Bus', icon: '🚌', walkable: true, cells: 3 },
-  { id: 'mud', label: 'Mud', icon: '🟫', walkable: true, img: 'assets/mud.png' },
-  { id: 'plant', label: 'Plant', icon: '🪴', walkable: false, img: 'assets/plant.png' },
+  { id: 'bus', label: 'Bus', icon: '🚌', walkable: true, cells: 3, img: 'assets/bus.svg' },
+  { id: 'mud', label: 'Mud', icon: '🟫', walkable: true, layers: [
+    { img: 'assets/oil_stain_1.svg', color: [70, 48, 30] },
+    { img: 'assets/oil_stain_2.svg', color: [155, 110, 70] }
+  ] },
+  { id: 'house', label: 'House', icon: '🏠', walkable: true },
+  { id: 'plant', label: 'Plant', icon: '🪴', walkable: false, variants: [
+    { id: 'terracotta', label: 'Terracotta', layers: [
+      { img: 'assets/plant_background.svg', color: [95, 165, 90] },
+      { img: 'assets/plant_outline.svg', color: [165, 105, 60] }
+    ] },
+    { id: 'blue', label: 'Blue', layers: [
+      { img: 'assets/plant_background.svg', color: [95, 165, 90] },
+      { img: 'assets/plant_outline.svg', color: [85, 125, 180] }
+    ] },
+    { id: 'green', label: 'Green', layers: [
+      { img: 'assets/plant_background.svg', color: [95, 165, 90] },
+      { img: 'assets/plant_outline.svg', color: [70, 125, 85] }
+    ] },
+    { id: 'grey', label: 'Grey', layers: [
+      { img: 'assets/plant_background.svg', color: [95, 165, 90] },
+      { img: 'assets/plant_outline.svg', color: [140, 140, 145] }
+    ] }
+  ] },
   { id: 'table', label: 'Table', icon: '🪵', walkable: false, multi: true, img: 'assets/table.png' },
   { id: 'tv', label: 'TV', icon: '📺', walkable: false, img: 'assets/tv.png' },
   { id: 'shelf', label: 'Shelf', icon: '🗄️', walkable: false, img: 'assets/shelf.png' },
@@ -88,7 +126,10 @@ export const OBJECT_TYPES = [
   { id: 'boulder', label: 'Boulder', icon: '🪨', walkable: false, img: 'assets/boulder.png' },
   { id: 'barrel', label: 'Barrel', icon: '🛢️', walkable: false, img: 'assets/barrel.png' },
   { id: 'lion', label: 'Lion', icon: '🦁', walkable: false },
-  { id: 'bush', label: 'Bush', icon: '🌿', walkable: false, img: 'assets/bush.png' },
+  { id: 'bush', label: 'Bush', icon: '🌿', walkable: false, layers: [
+    { img: 'assets/shrub_background_solid.svg', color: [80, 150, 90] },
+    { img: 'assets/shrub_outline_solid.svg', color: [80, 150, 90] }
+  ] },
   { id: 'flowers', label: 'Flowers', icon: '🌼', walkable: false, variants: [
     { id: 'blue', label: 'Blue', img: 'assets/flowers_blue.png' },
     { id: 'orange', label: 'Orange', img: 'assets/flowers_orange.png' },
@@ -96,9 +137,12 @@ export const OBJECT_TYPES = [
     { id: 'purple', label: 'Purple', img: 'assets/flowers_purple.png' },
     { id: 'red', label: 'Red', img: 'assets/flowers_red.png' }
   ] },
-  { id: 'tree', label: 'Tree', icon: '🌳', walkable: false, img: 'assets/tree.png' },
+  { id: 'tree', label: 'Tree', icon: '🌳', walkable: false, layers: [
+    { img: 'assets/tree_outline.svg', color: [120, 85, 55] },
+    { img: 'assets/tree_background.svg', color: [95, 170, 105] }
+  ] },
   { id: 'cactus', label: 'Cactus', icon: '🌵', walkable: false, img: 'assets/cactus.png' },
-  { id: 'statue', label: 'Statue', icon: '🗿', walkable: false, img: 'assets/statue.png' },
+  { id: 'statue', label: 'Statue', icon: '🗿', walkable: false, img: 'assets/statue.svg' },
   { id: 'weapon_rack', label: 'Weapon rack', icon: '🗡️', walkable: false },
   { id: 'cash_register', label: 'Cash register', icon: '🧾', walkable: false },
   { id: 'trash_can', label: 'Trash can', icon: '🗑️', walkable: false },

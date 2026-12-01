@@ -23,6 +23,7 @@ function normalize(doc) {
   if (!d.grid || !d.grid.rows || !d.grid.cols) d.grid = base.grid;
   if (!d.name) d.name = base.name;
   if (!d.difficulty) d.difficulty = base.difficulty;
+  if (!d.setting) d.setting = base.setting;
   d.rooms = Array.isArray(d.rooms) ? d.rooms : [];
   d.void = Array.isArray(d.void) ? d.void : [];
   d.windows = Array.isArray(d.windows) ? d.windows : [];
@@ -32,6 +33,8 @@ function normalize(doc) {
   d.objectVariant = d.objectVariant && typeof d.objectVariant === 'object' ? d.objectVariant : {};
   d.flooring = d.flooring && typeof d.flooring === 'object' ? d.flooring : {};
   d.characters = Array.isArray(d.characters) ? d.characters : [];
+  for (const room of d.rooms) room.noble = !!room.noble;
+  for (const ch of d.characters) ch.class = ch.class || 'knight';
   d.play = d.play && typeof d.play === 'object' ? d.play : {};
   d.play.pencils = d.play.pencils || {};
   d.play.definitive = d.play.definitive || {};

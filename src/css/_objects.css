@@ -113,6 +113,14 @@
   border-radius: 2px;
   padding: 0 1px;
 }
+.pencils span.hl {
+  font-size: calc(var(--cell) * 0.52);
+  font-weight: 800;
+  background: #ffffff;
+  border-radius: 3px;
+  padding: 1px 3px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.25);
+}
 
 .xmark {
   position: absolute;
@@ -136,6 +144,10 @@
   overflow: hidden;
   max-width: calc(var(--cell) - 4px);
   z-index: 4;
+}
+.room-name .crown {
+  color: var(--noble-color);
+  margin-right: 2px;
 }
 
 .window {

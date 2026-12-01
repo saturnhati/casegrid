@@ -3,7 +3,7 @@ import { ROOM_COLORS } from '../defaults/index.js';
 
 export function addRoom(name) {
   pushHistory();
-  const room = { id: uid('room'), name: name || `Room ${store.doc.rooms.length + 1}`, color: nextColor(ROOM_COLORS, store.doc.rooms.length), cells: [] };
+  const room = { id: uid('room'), name: name || `Room ${store.doc.rooms.length + 1}`, color: nextColor(ROOM_COLORS, store.doc.rooms.length), cells: [], noble: false };
   store.doc.rooms.push(room);
   store.selectedRoomId = room.id;
   return room.id;
@@ -12,7 +12,7 @@ export function addRoom(name) {
 export function ensureSelectedRoom() {
   const doc = store.doc;
   if (roomById(doc, store.selectedRoomId)) return store.selectedRoomId;
-  const room = { id: uid('room'), name: `Room ${doc.rooms.length + 1}`, color: nextColor(ROOM_COLORS, doc.rooms.length), cells: [] };
+  const room = { id: uid('room'), name: `Room ${doc.rooms.length + 1}`, color: nextColor(ROOM_COLORS, doc.rooms.length), cells: [], noble: false };
   doc.rooms.push(room);
   store.selectedRoomId = room.id;
   return room.id;
@@ -21,6 +21,21 @@ export function ensureSelectedRoom() {
 export function renameRoom(id, name) {
   const room = roomById(store.doc, id);
   if (room) { pushHistory(); room.name = name; }
+}
+
+export function toggleRoomNoble(id) {
+  const room = roomById(store.doc, id);
+  if (!room) return;
+  pushHistory();
+  room.noble = !room.noble;
+}
+
+export function isNobleCell(doc, r, c) {
+  const idx = buildRoomIndex(doc);
+  const roomId = idx[key(r, c)];
+  if (!roomId) return false;
+  const room = roomById(doc, roomId);
+  return !!(room && room.noble);
 }
 
 export function deleteRoom(id) {

@@ -45,6 +45,7 @@ export function stampObject(type, r, c) {
   }
   if (o.rotatable) doc.objectRotation[anchorKey] = store.rotation;
   else if (o.mirrorable) doc.objectRotation[anchorKey] = mirrorVal;
+  else doc.objectRotation[anchorKey] = 0;
   if (variant) doc.objectVariant[anchorKey] = variant;
   else delete doc.objectVariant[anchorKey];
   return true;
