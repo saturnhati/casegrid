@@ -197,8 +197,11 @@ function objectsTabHTML() {
 }
 
 const MOBILE_HEAD = `<div class="sidebar-mobile-head">
-  <span class="sidebar-mobile-brand">CASEGRID</span>
-  <button class="sidebar-close" data-action="close-sidebar" aria-label="Close sidebar">✕</button>
+  <span class="sheet-handle" aria-hidden="true"></span>
+  <div class="sidebar-mobile-bar">
+    <span class="sidebar-mobile-brand">CASEGRID</span>
+    <button class="sidebar-close" data-action="close-sidebar" aria-label="Close sidebar">✕</button>
+  </div>
 </div>`;
 
 export function renderSidebar() {

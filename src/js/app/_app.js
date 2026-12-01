@@ -358,6 +358,34 @@ function bindUI() {
     if (e.key === 'Escape') closeSidebar();
   });
 
+  // Bottom sheet: drag the header down to dismiss (mobile only)
+  let sheetDrag = null;
+  document.addEventListener('pointerdown', (e) => {
+    if (!document.body.classList.contains('sidebar-open')) return;
+    if (!window.matchMedia('(max-width: 760px)').matches) return;
+    if (e.target.closest('.sidebar-close')) return;
+    const head = e.target.closest('.sidebar-mobile-head');
+    if (!head) return;
+    const sheet = $('sidebar');
+    if (!sheet) return;
+    sheetDrag = { y: e.clientY, dy: 0, sheet };
+    e.preventDefault();
+  });
+  document.addEventListener('pointermove', (e) => {
+    if (!sheetDrag) return;
+    sheetDrag.dy = Math.max(0, e.clientY - sheetDrag.y);
+    sheetDrag.sheet.style.transition = 'none';
+    sheetDrag.sheet.style.transform = `translateY(${sheetDrag.dy}px)`;
+  });
+  document.addEventListener('pointerup', () => {
+    if (!sheetDrag) return;
+    const { sheet, dy } = sheetDrag;
+    sheetDrag = null;
+    sheet.style.transition = '';
+    sheet.style.transform = '';
+    if (dy > 80) closeSidebar();
+  });
+
   $('btn-theme').addEventListener('click', toggleTheme);
 
   document.addEventListener('click', onClick);
