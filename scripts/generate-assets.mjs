@@ -372,18 +372,23 @@ function bed(color, horizontal) {
 
 function tarp(color, seed) {
   const c = new Cv(32, 64);
-  const rand = rng(seed);
-  const dark = shade(color, 0.7), light = shade(color, 1.3);
-  for (let y = 5; y < 59; y++) {
-    const left = 5 + Math.round(Math.sin(y / 7) * 2 + rand());
-    const right = 26 + Math.round(Math.cos(y / 8) * 2);
-    for (let x = left; x <= right; x++) c.set(x, y, color);
-    c.set(left, y, light);
-    c.set(right, y, dark);
+  const dark = shade(color, 0.72), light = shade(color, 1.25), deep = shade(color, 0.55);
+  c.rect(4, 4, 24, 56, color);
+  c.rect(4, 4, 24, 2, dark);
+  c.rect(4, 58, 24, 2, dark);
+  c.rect(4, 4, 2, 56, dark);
+  c.rect(26, 4, 2, 56, dark);
+  c.hline(7, 24, 5, light);
+  for (let y = 12; y < 58; y += 10) c.hline(6, 25, y, light);
+  for (let x = 10; x < 28; x += 10) c.vline(x, 6, 58, light);
+  for (let y = 12; y < 58; y += 10) {
+    for (let x = 10; x < 28; x += 10) {
+      c.set(x - 1, y - 1, deep); c.set(x + 1, y - 1, deep);
+      c.set(x - 1, y + 1, deep); c.set(x + 1, y + 1, deep);
+    }
   }
-  for (let i = 0; i < 6; i++) {
-    const y = 9 + i * 8;
-    for (let x = 10; x < 24; x++) c.set(x + Math.round(Math.sin(x / 4)), y, dark);
+  for (const [x, y] of [[7, 7], [23, 7], [7, 55], [23, 55]]) {
+    c.rect(x, y, 2, 2, '#4a4a52');
   }
   c.outline();
   return c;
@@ -561,19 +566,16 @@ function cashRegister() {
 function trashCan() {
   const c = new Cv(32, 48);
   const metal = '#9aa1a8', dark = '#6f7378', light = '#c9ced3';
-  c.poly([[8, 12], [24, 12], [21, 40], [11, 40]], metal);
-  c.vline(10, 14, 39, light);
-  c.vline(13, 14, 39, dark);
-  c.vline(19, 14, 39, dark);
-  c.vline(22, 14, 39, light);
-  c.ellipse(16, 12, 9, 3, metal);
-  c.ellipse(16, 11, 9, 3, light);
-  c.rect(7, 12, 18, 2, dark);
-  c.rect(14, 5, 4, 1, metal);
-  c.vline(15, 6, 8, metal);
-  c.vline(17, 6, 8, metal);
-  c.rect(13, 41, 6, 2, dark);
-  c.rect(19, 39, 2, 2, dark);
+  c.rect(5, 14, 22, 28, metal);
+  c.rect(4, 10, 24, 4, metal);
+  c.rect(5, 9, 22, 2, light);
+  c.rect(14, 6, 4, 3, metal);
+  c.vline(15, 7, 9, dark); c.vline(17, 7, 9, dark);
+  for (const x of [9, 13, 19, 23]) c.vline(x, 16, 40, dark);
+  c.vline(6, 16, 40, light);
+  c.hline(5, 26, 41, dark);
+  c.rect(12, 42, 7, 2, dark);
+  c.rect(19, 40, 2, 2, dark);
   c.outline();
   return c;
 }
