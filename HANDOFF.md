@@ -34,7 +34,7 @@ Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `caseg
 ## Da riprendere (in ordine)
 
 1. **Deploy statico** — decisione rimandata: GitHub Pages / Netlify / sottodominio. Nessuna configurazione presente.
-2. **Media portfolio** dopo il commit: `CAPTURE_ONLY=murdoku node capture/capture.mjs` + `optimize.mjs murdoku`; aggiungere URL demo in `myprojects/projects.js` quando esiste il deploy.
+2. **Media portfolio** dopo il commit: `CAPTURE_ONLY=casegrid node capture/capture.mjs` + `optimize.mjs casegrid`; aggiungere URL demo in `myprojects/projects.js` quando esiste il deploy.
 3. **Autotile table** — **congelato**: la rug è completa (11 tile), il tavolo usa un PNG singolo.
 4. **Asset mancanti**: house, box, lion, weapon_rack, cash_register, trash_can, debris, gift_box, locker, punching_bag, gas_pump, catapult, vase, pumpkin, cow, bear, pig.
 5. **Opacità calpestabili**: se il problema torna, proporre un valore intermedio (es. 0.8) invece di 0.55/1.
