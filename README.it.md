@@ -29,7 +29,7 @@ La guida si chiude con ✕ e torna quando crei un nuovo livello. Il pulsante **L
 ## Offline e font
 
 - `sw.js` fa **cache-first** e precarica tutti gli asset elencati in `ASSETS` (incluso `src/js/render/_tint.js` e i font).
-- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v63`) e ricaricare con Cmd+Shift+R.
+- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v64`) e ricaricare con Cmd+Shift+R.
 - I font *Press Start 2P* e *VT323* sono **self-hosted** in `assets/fonts/` (subset latin, woff2, licenza OFL in `assets/fonts/OFL-*.txt`): nessuna richiesta a Google Fonts, l'app è identica offline.
 
 ## Architettura

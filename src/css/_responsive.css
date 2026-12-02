@@ -100,9 +100,14 @@
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    gap: 8px;
+    padding-right: 20px;
+    scroll-padding-inline: 12px;
+    overscroll-behavior-x: contain;
   }
   .toolbar::-webkit-scrollbar { display: none; }
   .tool-group { flex-wrap: nowrap; flex: 0 0 auto; }
-  .tool-btn { flex: 0 0 auto; }
+  .tool-btn { flex: 0 0 auto; padding: 6px 10px; }
+  .tool-name { max-width: 110px; }
   .tool-hint { display: none; }
 }

@@ -5,12 +5,21 @@ function toolBtn(type, label, active) {
   return `<button class="tool-btn${active ? ' active' : ''}" data-action="tool" data-tool="${type}">${label}</button>`;
 }
 
+function toolSep() {
+  return '<span class="tool-sep" aria-hidden="true"></span>';
+}
+
+/**
+ * Renders the edit or play toolbar for the current tool.
+ * @returns {void}
+ */
 export function renderToolbar() {
   const bar = document.getElementById('toolbar');
   const doc = store.doc;
   if (store.mode === 'edit') {
     const t = store.tool;
-    const roomLabel = roomById(doc, store.selectedRoomId) ? `Room: ${roomById(doc, store.selectedRoomId).name}` : 'Room';
+    const selectedRoom = roomById(doc, store.selectedRoomId);
+    const roomLabel = selectedRoom ? `Room: ${selectedRoom.name}` : 'Room';
     const rotateArrows = ['↑', '→', '↓', '←'];
     const activeObj = t.type === 'object' ? objectById(t.objectType) : null;
     let rotControls = '';
@@ -25,13 +34,17 @@ export function renderToolbar() {
         ${toolBtn('select', '⟲ Select', t.type === 'select')}
         ${toolBtn('grid', '▢ Grid', t.type === 'grid')}
         ${toolBtn('void', '⛶ Void', t.type === 'void')}
-        ${toolBtn('room', `▦ ${roomLabel}`, t.type === 'room')}
-        ${toolBtn('wand', `🪄 Wand`, t.type === 'wand')}
-        ${toolBtn('floor', `▥ Floor`, t.type === 'floor')}
+        ${toolBtn('room', `▦ <span class="tool-name">${roomLabel}</span>`, t.type === 'room')}
+        ${toolBtn('wand', '✧ Wand', t.type === 'wand')}
+        ${toolBtn('floor', '▥ Floor', t.type === 'floor')}
+      </div>
+      ${toolSep()}
+      <div class="tool-group">
         ${toolBtn('window', '▭ Window', t.type === 'window')}
         ${toolBtn('door', '⊞ Door', t.type === 'door')}
       </div>
-      ${rotControls ? `<div class="tool-group">${rotControls}</div>` : ''}
+      ${rotControls ? `${toolSep()}<div class="tool-group">${rotControls}</div>` : ''}
+      ${toolSep()}
       <div class="tool-group zoom">
         <button class="tool-btn" data-action="zoom-out" title="Zoom out">−</button>
         <span class="zoom-label">${Math.round((store.zoom || 1) * 100)}%</span>
@@ -45,7 +58,7 @@ export function renderToolbar() {
     const chLabel = ch ? `✎ ${ch.letter} · ${ch.name}` : '✎ Character';
     bar.innerHTML = `
       <div class="tool-group">
-        ${toolBtn('character', chLabel, t.type === 'character')}
+        ${toolBtn('character', `<span class="tool-name">${chLabel}</span>`, t.type === 'character')}
         ${toolBtn('mark', '✕ Mark', t.type === 'mark')}
         ${toolBtn('erase', '⌫ Erase', t.type === 'erase')}
       </div>
