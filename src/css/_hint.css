@@ -8,7 +8,7 @@
   background: var(--accent-soft);
   border-bottom: 1px solid var(--border);
   color: var(--text);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .create-hint-text {
@@ -21,14 +21,14 @@
 
 .create-hint-step {
   font-family: var(--font-pixel);
-  font-size: 9px;
-  letter-spacing: 0.5px;
+  font-size: 10px;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
   color: var(--accent);
   white-space: nowrap;
 }
 
-.create-hint strong { font-size: 13px; }
+.create-hint strong { font-size: 14px; }
 
 .create-hint-actions {
   display: flex;
@@ -40,7 +40,7 @@
 
 .create-hint-actions .btn {
   padding: 6px 10px;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .create-hint-close {
@@ -48,7 +48,7 @@
   border: 0;
   color: var(--muted);
   cursor: pointer;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   padding: 4px 6px;
 }
