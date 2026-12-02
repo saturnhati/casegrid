@@ -84,3 +84,15 @@ Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `caseg
 - Le classi `.floor-*` devono stare DOPO `.cell` nel CSS (specificità) o il pavimento non si vede.
 - Il popover varianti è un elemento `#popover` appeso a `body`; si chiude su click fuori (listener `pointerdown` in `app.js`).
 - Verifica: bundle di controllo con `npx --yes esbuild src/js/index.js --bundle --outfile=/tmp/x.js` (solo per validare la sintassi, non serve in produzione).
+
+
+## Desktop-only gate (2 dic 2026)
+
+- Commit `44b1db6`, cache **`casegrid-v74`**, deployato.
+- L'editor è nascosto su `max-width: 900px`, `max-height: 600px` o
+  `(hover: none) and (pointer: coarse)`; al suo posto compare un avviso IT/EN
+  che rimanda al desktop.
+- Il gate è CSS-only (nessun cambio alla logica JS); il layout mobile storico
+  resta nel codice ma non è raggiungibile.
+- Verificato a 390×844, 844×390, 768×1024, 900×800, 901×800, 1280×900 e
+  1280×600, con reload offline.
