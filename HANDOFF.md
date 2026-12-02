@@ -40,7 +40,7 @@ Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `caseg
 ## Da riprendere (in ordine)
 
 1. ~~**Deploy statico**~~ ✅ live su **https://casegrid.saturnhati.com** (Caddy/VPS, `/var/www/casegrid`); repo `saturnhati/casegrid`.
-2. ~~**Media portfolio**~~ ✅ rigenerati il 2 dic dall'esempio (cover + 3 shot + video) e ottimizzati in `myprojects/assets/casegrid/`.
+2. ~~**Media portfolio**~~ ✅ rigenerati il 2 dic dall'esempio in **dark mode** (cover + 3 shot + video) e ottimizzati in `myprojects/assets/casegrid/`.
 3. **Rifiniture UI rimandate** — font, contrasto, toolbar, restyle, tema
    automatico e layout mobile (bottom bar + pannello non overlay) fatti il 2 dic;
    resta la prova su iPhone/iPad reali.
