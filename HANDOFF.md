@@ -10,7 +10,7 @@ pnpm dev               # server statico zero-dip (scripts/serve.mjs, porta 8000)
 ```
 
 Non aprire `index.html` direttamente (servono HTTP per i moduli ES e il service worker).
-Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `casegrid-v72`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
+Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `casegrid-v73`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
 
 ## Stato attuale (funzionante)
 
@@ -25,6 +25,7 @@ Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `caseg
 - **Flusso di creazione guidato** (2 dic): la sidebar parte su **Level**; sopra la griglia compare una barra a 4 step (disegna stanza → aggiungi oggetti → personaggi → indizi), con pulsanti che aprono il tab giusto. Si può chiudere con ✕, torna con New.
 - **Tool**: Pan (trascina per spostare la griglia quando è zoomata), Paint (dipinge la stanza o il pavimento scelto nella sidebar), Wand, Grid, Void, Window, Door. Room e Floor non sono più due pulsanti separati.
 - **Leggibilità griglia**: nomi stanza come tag in alto a sinistra (VT323 bold, bordo, max larghezza della stanza); X dei candidati nere e spesse (6% della cella).
+- **Mobile (2 dic)**: niente hamburger; i 4 tab sono in una **barra in basso**, il pannello si apre sopra a altezza fissa (`clamp(220px, 42dvh, 380px)`) e scrolla da solo, senza overlay: la griglia resta visibile e cliccabile. In Play la barra mostra solo Characters.
 - **Livello di esempio** (2 dic): "Load example" nel primo step o nel tab Level carica *The Manor Case*, un 6×6 giocabile con 2 stanze, sospetti A–E + vittima V, due lettere già piazzate e indizi; il caso è completo quando ogni riga/colonna ha un personaggio. Undo riporta al livello precedente.
 - **Flooring**: 6 pattern geometrici + 4 texture naturali (grass/asphalt/stone/sand) + acqua (flag calpestabile); color picker + palette.
 - Tema chiaro/scuro (solo UI; la griglia resta identica). Default: **segue il sistema** (`prefers-color-scheme`), con override Light/Dark dal toggle o dal tab Level. Zoom in edit mode. Stile pixel art (Press Start 2P solo brand / VT323 **self-hosted**, OFL).
@@ -40,9 +41,9 @@ Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `caseg
 
 1. ~~**Deploy statico**~~ ✅ live su **https://casegrid.saturnhati.com** (Caddy/VPS, `/var/www/casegrid`); repo `saturnhati/casegrid`.
 2. ~~**Media portfolio**~~ ✅ rigenerati il 2 dic dall'esempio (cover + 3 shot + video) e ottimizzati in `myprojects/assets/casegrid/`.
-3. **Rifiniture UI rimandate** — font, contrasto, toolbar, restyle e tema
-   automatico fatti il 2 dic; i tool hanno tooltip. Resta un test su iPhone/iPad
-   reali.
+3. **Rifiniture UI rimandate** — font, contrasto, toolbar, restyle, tema
+   automatico e layout mobile (bottom bar + pannello non overlay) fatti il 2 dic;
+   resta la prova su iPhone/iPad reali.
 4. ~~**README inglese**~~ ✅ `README.md` EN + `README.it.md` IT, con link incrociati; descrizione repo aggiornata.
 5. **Autotile table** — **congelato**: la rug è completa (7 tile), il tavolo usa un PNG singolo.
 6. **Asset**: tutti i 38 oggetti hanno un PNG (`assets/asset-manifest.json`); nessuna emoji.

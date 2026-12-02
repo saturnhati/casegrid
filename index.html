@@ -19,7 +19,6 @@
   <div class="app">
 
     <header class="topbar">
-      <button class="icon-btn" id="btn-sidebar-toggle" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false">☰</button>
       <h1 class="brand">CASEGRID</h1>
       <div class="mode-toggle" id="mode-toggle">
         <button id="btn-mode-edit" class="mode-btn active">Edit</button>
@@ -47,9 +46,14 @@
       </main>
     </div>
 
-  </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Editor panels">
+      <button class="mobile-nav-btn" data-action="mobile-tab" data-tab="level">Level</button>
+      <button class="mobile-nav-btn" data-action="mobile-tab" data-tab="rooms">Rooms</button>
+      <button class="mobile-nav-btn" data-action="mobile-tab" data-tab="objects">Objects</button>
+      <button class="mobile-nav-btn" data-action="mobile-tab" data-tab="characters">Characters</button>
+    </nav>
 
-  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  </div>
 
   <div class="overlay hidden" id="overlay">
     <div class="modal">

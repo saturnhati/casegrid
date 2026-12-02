@@ -1,8 +1,6 @@
-#btn-sidebar-toggle { display: none; }
-
-.sidebar-backdrop { display: none; }
-
 .sidebar-mobile-head { display: none; }
+
+.mobile-nav { display: none; }
 
 .sidebar-close {
   display: inline-flex;
@@ -23,39 +21,24 @@
 .sidebar-close:hover { background: var(--accent-soft); border-color: var(--accent); }
 
 @media (max-width: 760px) {
-  #btn-sidebar-toggle { display: inline-flex; }
+  .body { flex-direction: column; }
+  .canvas-wrap { order: 1; }
 
   .sidebar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    top: auto;
+    order: 2;
+    display: none;
     width: 100%;
     min-width: 0;
-    max-height: min(78dvh, 720px);
-    z-index: 40;
-    transform: translateY(100%);
-    transition: transform 0.24s ease;
+    height: clamp(220px, 42dvh, 380px);
     border-right: none;
     border-top: 2px solid var(--border);
     border-radius: 0;
-    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.28);
-    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    box-shadow: none;
+    padding-bottom: 12px;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
   }
-  body.sidebar-open .sidebar { transform: translateY(0); }
-  body.sidebar-open { overflow: hidden; }
-
-  .sidebar-backdrop {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 35;
-    background: rgba(8, 10, 15, 0.5);
-  }
-  body.sidebar-open .sidebar-backdrop { display: block; }
+  body.sidebar-open .sidebar { display: block; }
 
   .sidebar-mobile-head {
     display: flex;
@@ -68,8 +51,8 @@
     padding: 8px 12px 6px;
     background: var(--panel);
     border-radius: 0;
-    touch-action: none;
   }
+  .sidebar .tabs { display: none; }
   .sheet-handle {
     width: 36px;
     height: 4px;
@@ -90,6 +73,30 @@
     letter-spacing: 1px;
     color: var(--text);
   }
+
+  .mobile-nav {
+    display: flex;
+    flex: 0 0 auto;
+    border-top: 2px solid var(--border);
+    background: var(--panel);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .mobile-nav-btn {
+    flex: 1 1 0;
+    min-height: 48px;
+    padding: 8px 4px;
+    border: 0;
+    border-right: 2px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-retro);
+    font-size: 15px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .mobile-nav-btn:last-child { border-right: 0; }
+  .mobile-nav-btn.active { background: var(--accent); color: var(--on-accent); }
 
   .brand { display: none; }
   .btn { padding: 6px 9px; font-size: 16px; }

@@ -29,7 +29,7 @@ La guida si chiude con ✕ e torna quando crei un nuovo livello. Il pulsante **L
 ## Offline e font
 
 - `sw.js` fa **cache-first** e precarica tutti gli asset elencati in `ASSETS` (incluso `src/js/render/_tint.js` e i font).
-- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v72`) e ricaricare con Cmd+Shift+R.
+- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v73`) e ricaricare con Cmd+Shift+R.
 - I font *Press Start 2P* e *VT323* sono **self-hosted** in `assets/fonts/` (subset latin, woff2, licenza OFL in `assets/fonts/OFL-*.txt`): nessuna richiesta a Google Fonts, l'app è identica offline.
 
 ## Architettura
@@ -80,6 +80,8 @@ Azioni nell'header: **Edit/Play**, **New**, **Load**, **Save**, **Undo**.
 In Play la toolbar diventa **Character**, **Mark**, **Erase**.
 
 ## Sidebar (edit mode) — 4 tab
+
+Su telefono la sidebar diventa un pannello in basso: i quattro tab stanno in una barra in fondo allo schermo, il pannello si apre sopra con altezza fissa e scrolla da solo, così la griglia resta visibile e utilizzabile.
 
 1. **Level** — nome, setting (classic/medieval), difficoltà, griglia (righe×colonne), Load example.
 2. **Rooms** — stanze (nome, colore, flag nobile in medieval), pavimenti e acqua.
