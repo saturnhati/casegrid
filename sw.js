@@ -1,10 +1,11 @@
-const CACHE = 'casegrid-v60';
+const CACHE = 'casegrid-v61';
 const ASSETS = [
   './',
   './manifest.webmanifest',
   './src/css/index.css',
   './src/css/_base.css',
   './src/css/_layout.css',
+  './src/css/_hint.css',
   './src/css/_controls.css',
   './src/css/_sidebar.css',
   './src/css/_grid.css',
@@ -16,6 +17,7 @@ const ASSETS = [
   './src/js/app/_app.js',
   './src/js/defaults/index.js',
   './src/js/defaults/_defaults.js',
+  './src/js/defaults/_example.js',
   './src/js/state/index.js',
   './src/js/state/_store.js',
   './src/js/state/_rooms.js',
@@ -29,6 +31,7 @@ const ASSETS = [
   './src/js/render/_tint.js',
   './src/js/render/_toolbar.js',
   './src/js/render/_sidebar.js',
+  './src/js/render/_hint.js',
   './src/js/render/_topbar.js',
   './src/js/render/_all.js',
   './src/js/edit/index.js',

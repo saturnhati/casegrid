@@ -36,9 +36,9 @@ function charItem(ch, editable, medieval) {
 
 const SIDEBAR_TABS = [
   { id: 'level', label: 'Level' },
-  { id: 'characters', label: 'Characters' },
   { id: 'rooms', label: 'Rooms' },
-  { id: 'objects', label: 'Objects' }
+  { id: 'objects', label: 'Objects' },
+  { id: 'characters', label: 'Characters' }
 ];
 
 function tabBar() {
@@ -68,6 +68,12 @@ function levelTabHTML(doc) {
         <input type="number" id="grid-cols" min="2" max="40" value="${doc.grid.cols}">
         <button class="btn small" data-action="resize">Apply</button>
       </div>
+    </section>
+
+    <section class="side-section">
+      <h2>Start from an example</h2>
+      <p class="hint">A ready-made case with rooms, furniture, suspects and clues. You can undo it.</p>
+      <button class="btn full" data-action="load-example">Load example level</button>
     </section>`;
 }
 
@@ -119,7 +125,7 @@ function roomsTabHTML(doc) {
     <section class="side-section">
       <h2>Rooms</h2>
       <ul class="room-list">
-        ${doc.rooms.map((room) => {
+        ${doc.rooms.length === 0 ? '<li class="hint">No rooms yet. Pick the Room tool and drag on the grid.</li>' : doc.rooms.map((room) => {
           const active = store.selectedRoomId === room.id ? ' active' : '';
           const nobleBtn = medieval ? `<button class="noble-toggle${room.noble ? ' active' : ''}" data-action="toggle-noble" data-id="${room.id}" title="Noble area (purple outline)">♛</button>` : '';
           return `<li class="room-item${active}" data-action="select-room" data-id="${room.id}">

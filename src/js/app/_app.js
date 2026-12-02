@@ -1,8 +1,8 @@
 import { store, setMode, setTool, newLevel, undo, addRoom, renameRoom, deleteRoom, selectCharacter, addCharacter, updateCharacter, deleteCharacter, setClues, setNotes, resizeGrid, verify, ensureSelectedRoom, rotateCW, mirror, toggleMirrored, renameLevel, toggleRoomNoble } from '../state/index.js';
-import { renderAll, renderGrid, renderSidebar, renderToolbar, setConflicts, updateTopbar, tintFilter, rgbCss } from '../render/index.js';
+import { renderAll, renderGrid, renderSidebar, renderToolbar, renderHint, setConflicts, updateTopbar, tintFilter, rgbCss } from '../render/index.js';
 import * as edit from '../edit/index.js';
 import * as play from '../play/index.js';
-import { saveToFile, loadFromFile } from '../io/index.js';
+import { saveToFile, loadFromFile, loadExampleDoc } from '../io/index.js';
 import { objectById } from '../defaults/index.js';
 
 let editingCharacterId = null;
@@ -93,6 +93,13 @@ function closeSidebar() {
   document.body.classList.remove('sidebar-open');
   const btn = $('btn-sidebar-toggle');
   if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function openSidebarOnMobile() {
+  if (!window.matchMedia('(max-width: 760px)').matches) return;
+  document.body.classList.add('sidebar-open');
+  const btn = $('btn-sidebar-toggle');
+  if (btn) btn.setAttribute('aria-expanded', 'true');
 }
 
 function submitCharacter() {
@@ -222,6 +229,40 @@ function onClick(e) {
     case 'select-character': selectCharacter(id); refresh(); break;
     case 'tab': store.sidebarTab = el.dataset.tab; renderSidebar(); break;
     case 'close-sidebar': closeSidebar(); break;
+    case 'start-room':
+      ensureSelectedRoom();
+      setTool({ type: 'room', objectType: null });
+      store.sidebarTab = 'rooms';
+      refresh();
+      break;
+    case 'goto-objects':
+      store.sidebarTab = 'objects';
+      openSidebarOnMobile();
+      renderSidebar();
+      break;
+    case 'goto-characters':
+      store.sidebarTab = 'characters';
+      openSidebarOnMobile();
+      renderSidebar();
+      break;
+    case 'goto-clues':
+      store.sidebarTab = 'characters';
+      openSidebarOnMobile();
+      renderSidebar();
+      requestAnimationFrame(() => {
+        const clues = $('clues-input');
+        if (clues) clues.focus();
+      });
+      break;
+    case 'dismiss-hint':
+      store.hintDismissed = true;
+      renderHint();
+      break;
+    case 'load-example':
+      loadExampleDoc();
+      refresh();
+      toast('Example level loaded. Undo to go back.');
+      break;
     default: break;
   }
 }
@@ -305,6 +346,7 @@ function onPointerUp(e) {
   store.dragStart = null;
   renderGrid();
   renderSidebar();
+  renderHint();
   updateTopbar();
 }
 

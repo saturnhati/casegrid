@@ -1,4 +1,5 @@
-import { store, createDocument, buildRoomIndex } from '../state/index.js';
+import { store, createDocument, buildRoomIndex, pushHistory } from '../state/index.js';
+import { createExampleLevel } from '../defaults/index.js';
 
 function sanitizeFilename(name) {
   return (name || 'casegrid-level').replace(/[^a-zA-Z0-9 _-]/g, '').trim() || 'casegrid-level';
@@ -64,6 +65,8 @@ export function loadFromFile(file) {
         store.selectedRoomId = doc.rooms[0] ? doc.rooms[0].id : null;
         store.activeCharacterId = null;
         store.tool = { type: 'select', objectType: null };
+        store.sidebarTab = 'rooms';
+        store.hintDismissed = false;
         resolve();
       } catch (err) {
         reject(err);
@@ -75,3 +78,17 @@ export function loadFromFile(file) {
 }
 
 export function buildRoomIndexFromDoc(doc) { return buildRoomIndex(doc); }
+
+/**
+ * Replaces the current document with the built-in example, keeping undo history.
+ * @returns {void}
+ */
+export function loadExampleDoc() {
+  pushHistory();
+  store.doc = normalize(createExampleLevel());
+  store.selectedRoomId = store.doc.rooms[0] ? store.doc.rooms[0].id : null;
+  store.activeCharacterId = null;
+  store.tool = { type: 'select', objectType: null };
+  store.sidebarTab = 'rooms';
+  store.hintDismissed = false;
+}
