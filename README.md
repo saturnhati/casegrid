@@ -13,7 +13,7 @@ cd "Coding Projects/casegrid"
 pnpm dev              # zero-dependency static server (scripts/serve.mjs, port 8000)
 ```
 
-It is a PWA: you can install it on iPad/iPhone ("Add to Home Screen"). Do not open `index.html` directly (ES modules and the service worker need an HTTP server). No `pnpm install` needed: there are no dependencies.
+It is a PWA, but the editor requires a desktop screen (at least 900 px wide and 600 px tall). Phones, tablets and short windows show a desktop notice instead. Do not open `index.html` directly (ES modules and the service worker need an HTTP server). No `pnpm install` needed: there are no dependencies.
 
 ## Creation flow
 
@@ -29,7 +29,7 @@ The guide can be dismissed with ✕ and comes back when you create a new level. 
 ## Offline and fonts
 
 - `sw.js` is **cache-first** and precaches every asset listed in `ASSETS` (including `src/js/render/_tint.js` and the fonts).
-- After any JS/CSS/asset change, **bump `CACHE`** (currently `casegrid-v73`) and reload with Cmd+Shift+R.
+- After any JS/CSS/asset change, **bump `CACHE`** (currently `casegrid-v74`) and reload with Cmd+Shift+R.
 - *Press Start 2P* and *VT323* are **self-hosted** in `assets/fonts/` (Latin subset, woff2, OFL license in `assets/fonts/OFL-*.txt`): no Google Fonts request, the app looks the same offline.
 
 ## Architecture
@@ -81,7 +81,7 @@ In Play mode the toolbar becomes **Character**, **Mark** and **Erase**.
 
 ## Sidebar (edit mode) — 4 tabs
 
-On phones the sidebar becomes a bottom panel: the four tabs sit in a bar at the bottom of the screen, the panel opens above it at a fixed height and scrolls on its own, so the grid stays visible and usable.
+The editor is desktop-only: on phones, tablets and short windows a notice asks you to open Casegrid on a computer.
 
 1. **Level** — name, setting (classic/medieval), difficulty, grid (rows×columns), Load example.
 2. **Rooms** — rooms (name, color, noble flag in medieval), flooring and water.
