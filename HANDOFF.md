@@ -38,9 +38,9 @@ Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `caseg
 
 1. ~~**Deploy statico**~~ ✅ live su **https://casegrid.saturnhati.com** (Caddy/VPS, `/var/www/casegrid`); repo `saturnhati/casegrid`.
 2. ~~**Media portfolio**~~ ✅ rigenerati il 2 dic dall'esempio (cover + 3 shot + video) e ottimizzati in `myprojects/assets/casegrid/`.
-3. **Rifiniture UI rimandate** — font e contrasto fatti il 2 dic (testi pixel
-   10-11px, `--on-accent` per il dark); restano toolbar/mobile e un eventuale
-   test su iPhone/iPad reali.
+3. **Rifiniture UI rimandate** — font, contrasto e toolbar fatti il 2 dic
+   (testi pixel 10-11px, `--on-accent` per il dark, toolbar raggruppata e
+   scrollabile con nomi stanza truncati); resta un test su iPhone/iPad reali.
 4. ~~**README inglese**~~ ✅ `README.md` EN + `README.it.md` IT, con link incrociati; descrizione repo aggiornata.
 5. **Autotile table** — **congelato**: la rug è completa (7 tile), il tavolo usa un PNG singolo.
 6. **Asset**: tutti i 38 oggetti hanno un PNG (`assets/asset-manifest.json`); nessuna emoji.
