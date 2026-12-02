@@ -329,6 +329,7 @@ function isStampActive() {
 }
 
 function onPointerDown(e) {
+  if (store.mode === 'edit' && store.tool.type === 'select') return;
   const cellEl = e.target.closest ? e.target.closest('.cell') : null;
   if (cellEl) {
     gridPointerActive = true;
@@ -500,6 +501,32 @@ function bindUI() {
   grid.addEventListener('pointerdown', onPointerDown);
   window.addEventListener('pointermove', onPointerMove);
   window.addEventListener('pointerup', onPointerUp);
+
+  const scroll = document.querySelector('.grid-scroll');
+  let panState = null;
+  if (scroll) {
+    scroll.addEventListener('pointerdown', (e) => {
+      if (store.mode !== 'edit' || store.tool.type !== 'select') return;
+      if (e.pointerType === 'touch' || e.button !== 0) return;
+      panState = { id: e.pointerId, x: e.clientX, y: e.clientY, left: scroll.scrollLeft, top: scroll.scrollTop };
+      scroll.classList.add('panning');
+      scroll.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    scroll.addEventListener('pointermove', (e) => {
+      if (!panState) return;
+      scroll.scrollLeft = panState.left - (e.clientX - panState.x);
+      scroll.scrollTop = panState.top - (e.clientY - panState.y);
+    });
+    const endPan = () => {
+      if (!panState) return;
+      if (scroll.hasPointerCapture(panState.id)) scroll.releasePointerCapture(panState.id);
+      scroll.classList.remove('panning');
+      panState = null;
+    };
+    scroll.addEventListener('pointerup', endPan);
+    scroll.addEventListener('pointercancel', endPan);
+  }
   grid.addEventListener('contextmenu', (e) => e.preventDefault());
   grid.addEventListener('pointerleave', () => {
     if (store.preview) { store.preview = null; renderGrid(); }

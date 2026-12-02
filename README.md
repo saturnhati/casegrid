@@ -29,7 +29,7 @@ The guide can be dismissed with ✕ and comes back when you create a new level. 
 ## Offline and fonts
 
 - `sw.js` is **cache-first** and precaches every asset listed in `ASSETS` (including `src/js/render/_tint.js` and the fonts).
-- After any JS/CSS/asset change, **bump `CACHE`** (currently `casegrid-v69`) and reload with Cmd+Shift+R.
+- After any JS/CSS/asset change, **bump `CACHE`** (currently `casegrid-v70`) and reload with Cmd+Shift+R.
 - *Press Start 2P* and *VT323* are **self-hosted** in `assets/fonts/` (Latin subset, woff2, OFL license in `assets/fonts/OFL-*.txt`): no Google Fonts request, the app looks the same offline.
 
 ## Architecture
@@ -67,7 +67,7 @@ Every button has a tooltip; the groups are paint tools, wall markers and zoom.
 
 | Tool | What it does |
 |---|---|
-| Pan | Stops painting; use it to move the grid without editing (also the safe mode on touch). |
+| Pan | Drag to move the grid when it is zoomed in; it also stops painting. |
 | Grid | Restores plain cells, clearing room and void. |
 | Void | Carves a hole; removes room, objects, floors and marks. |
 | Paint | Paints the selected room or floor, depending on what you picked in the sidebar. The label shows the current target. |

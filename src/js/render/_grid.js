@@ -143,7 +143,7 @@ function cellHTML(r, c, s) {
     const color = s.letterColor[def] || '#111';
     content += `<div class="def-letter" style="color:${color};border-color:${color}">${def}</div>`;
   } else if (s.marks[k]) {
-    content += `<div class="xmark">✕</div>`;
+    content += `<div class="xmark" aria-hidden="true"></div>`;
   } else {
     const pencils = s.pencils[k] || [];
     if (pencils.length) {
@@ -297,6 +297,7 @@ export function renderGrid() {
 
   const wrap = document.getElementById('canvas-wrap');
   const scrollEl = grid.closest('.grid-scroll');
+  if (scrollEl) scrollEl.classList.toggle('pan-mode', store.mode === 'edit' && store.tool.type === 'select');
   const availW = Math.max(0, wrap.clientWidth - 24);
   const availH = Math.max(0, scrollEl ? scrollEl.clientHeight - 32 : 0);
 
@@ -447,6 +448,13 @@ function renderRoomNames(grid, doc, s, cell) {
     if (!cellEl) continue;
     const label = document.createElement('div');
     label.className = 'room-name';
+    let minC = Infinity;
+    let maxC = -Infinity;
+    for (const [, cc] of room.cells) {
+      minC = Math.min(minC, cc);
+      maxC = Math.max(maxC, cc);
+    }
+    label.style.maxWidth = `calc(var(--cell) * ${maxC - minC + 1} - 6px)`;
     if (room.noble) {
       label.classList.add('noble');
       const crown = document.createElement('span');

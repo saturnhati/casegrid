@@ -85,6 +85,8 @@
 .tool-hint { margin-left: auto; display: flex; gap: 14px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
 
 .grid-scroll { flex: 1 1 auto; overflow: auto; padding: 16px; display: flex; align-items: flex-start; justify-content: center; }
+.grid-scroll.pan-mode { cursor: grab; }
+.grid-scroll.panning { cursor: grabbing; }
 .grid { display: grid; gap: 0; line-height: 1; user-select: none; }
 
 .sidebar { scrollbar-gutter: stable; }

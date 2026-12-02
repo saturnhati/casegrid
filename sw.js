@@ -1,4 +1,4 @@
-const CACHE = 'casegrid-v69';
+const CACHE = 'casegrid-v70';
 const ASSETS = [
   './',
   './manifest.webmanifest',

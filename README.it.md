@@ -29,7 +29,7 @@ La guida si chiude con ✕ e torna quando crei un nuovo livello. Il pulsante **L
 ## Offline e font
 
 - `sw.js` fa **cache-first** e precarica tutti gli asset elencati in `ASSETS` (incluso `src/js/render/_tint.js` e i font).
-- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v69`) e ricaricare con Cmd+Shift+R.
+- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v70`) e ricaricare con Cmd+Shift+R.
 - I font *Press Start 2P* e *VT323* sono **self-hosted** in `assets/fonts/` (subset latin, woff2, licenza OFL in `assets/fonts/OFL-*.txt`): nessuna richiesta a Google Fonts, l'app è identica offline.
 
 ## Architettura
@@ -67,7 +67,7 @@ Ogni pulsante ha un tooltip; i gruppi sono tool di pittura, marker dei muri e zo
 
 | Tool | Cosa fa |
 |---|---|
-| Pan | Ferma la pittura; serve per spostare la griglia senza modificare (anche modalità sicura su touch). |
+| Pan | Trascina per spostare la griglia quando è zoomata; ferma anche la pittura. |
 | Grid | Riporta le celle a griglia normale, togliendo stanza e void. |
 | Void | Scava un buco; rimuove stanza, oggetti, pavimenti e segni. |
 | Paint | Dipinge la stanza o il pavimento selezionato nella sidebar; l'etichetta mostra il target attivo. |

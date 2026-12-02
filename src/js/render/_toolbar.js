@@ -36,7 +36,7 @@ export function renderToolbar() {
     }
     bar.innerHTML = `
       <div class="tool-group">
-        ${toolBtn('select', '✥ Pan', t.type === 'select', 'Pan: move or inspect the grid without drawing')}
+        ${toolBtn('select', '✥ Pan', t.type === 'select', 'Pan: drag to move the grid when it is zoomed in, without drawing')}
         ${toolBtn('grid', '▢ Grid', t.type === 'grid', 'Grid: restore plain cells, clearing room and void')}
         ${toolBtn('void', '⛶ Void', t.type === 'void', 'Void: carve a hole; removes room, objects, floors and marks')}
         ${toolBtn('paint', `✎ <span class="tool-name">${paintLabel}</span>`, paintActive, `Paint ${paintLabel}; choose a room or floor in the sidebar to switch`)}
