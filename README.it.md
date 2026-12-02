@@ -29,7 +29,7 @@ La guida si chiude con ✕ e torna quando crei un nuovo livello. Il pulsante **L
 ## Offline e font
 
 - `sw.js` fa **cache-first** e precarica tutti gli asset elencati in `ASSETS` (incluso `src/js/render/_tint.js` e i font).
-- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v65`) e ricaricare con Cmd+Shift+R.
+- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v67`) e ricaricare con Cmd+Shift+R.
 - I font *Press Start 2P* e *VT323* sono **self-hosted** in `assets/fonts/` (subset latin, woff2, licenza OFL in `assets/fonts/OFL-*.txt`): nessuna richiesta a Google Fonts, l'app è identica offline.
 
 ## Architettura
@@ -44,7 +44,7 @@ La guida si chiude con ✕ e torna quando crei un nuovo livello. Il pulsante **L
   - `src/js/render/` — rendering (`_grid`, `_toolbar`, `_sidebar`, `_hint`, `_topbar`, `_all`, `_util`).
   - `src/js/edit/`, `src/js/play/`, `src/js/io/`, `src/js/defaults/` (con `_example.js` per il livello demo).
 - **Undo** a snapshot (stack di copie del documento).
-- **Tema** chiaro/scuro (toggle in alto, salvato in `localStorage`).
+- **Tema**: segue il sistema operativo di default (`prefers-color-scheme`), con override manuale Light/Dark dal toggle in alto o dal tab Level; la scelta è salvata in `localStorage`.
 
 ## Modalità
 
@@ -60,6 +60,26 @@ La guida si chiude con ✕ e torna quando crei un nuovo livello. Il pulsante **L
 - **Long-press** (500 ms) = lettera grande cerchiata (definitivo) + X automatiche su riga e colonna.
 - Tool **X** = marca liberamente le celle; tool **Erase** = rimuove i segni.
 - **Verify** = controlla duplicati di personaggi su righe/colonne.
+
+## Toolbar (modalità edit)
+
+Ogni pulsante ha un tooltip; i gruppi sono tool di pittura, marker dei muri e zoom.
+
+| Tool | Cosa fa |
+|---|---|
+| Select | Ferma la pittura; serve per spostare o ispezionare la griglia. |
+| Grid | Riporta le celle a griglia normale, togliendo stanza e void. |
+| Void | Scava un buco; rimuove stanza, oggetti, pavimenti e segni. |
+| Room | Dipinge le celle nella stanza selezionata (l'etichetta mostra il nome). |
+| Wand | Riempie un'area contigua nella stanza selezionata. |
+| Floor | Dipinge il pavimento scelto nel tab Rooms. |
+| Window | Clicca sul bordo di una cella per aggiungere o togliere una finestra. |
+| Door | Clicca sul bordo di una cella per aggiungere o togliere una porta. |
+| Rotate / Mirror | Compare per gli oggetti rotabili o specchiabili (tasti R / M). |
+| − / % / + / 1:1 | Zoom out, zoom attuale, zoom in, reset. |
+
+Azioni nell'header: **Edit/Play**, **New**, **Load**, **Save**, **Undo**, **Verify**.
+In Play la toolbar diventa **Character**, **Mark**, **Erase**.
 
 ## Sidebar (edit mode) — 4 tab
 
@@ -229,6 +249,9 @@ node scripts/generate-assets.mjs --sheet  # aggiunge un contact sheet di antepri
 - UI coerente (2 dic): **VT323** per tutta l'interfaccia, **Press Start 2P** solo per
   il brand; bottoni pixel quadrati con bordo 2px e ombra dura; accent **viola**
   (`#7c3aed` chiaro, `#a78bfa` scuro) con `--on-accent` per il contrasto.
+- Il tema segue il sistema operativo di default; il toggle in alto e il tab Level
+  possono forzare Light o Dark, e la scelta viene salvata. I tool della toolbar
+  hanno tooltip descrittivi.
 - Autotile rug: attivo; table: congelato.
 - Nome pubblico: **Casegrid** (repo/app/PWA), con riferimento descrittivo a Murdoku e disclaimer di non affiliazione.
 - Asset: PNG procedurali generati da `scripts/generate-assets.mjs`, provenienza in `assets/asset-manifest.json`.

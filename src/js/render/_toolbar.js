@@ -1,8 +1,9 @@
 import { store, roomById } from '../state/index.js';
 import { objectById } from '../defaults/index.js';
+import { esc } from './_util.js';
 
-function toolBtn(type, label, active) {
-  return `<button class="tool-btn${active ? ' active' : ''}" data-action="tool" data-tool="${type}">${label}</button>`;
+function toolBtn(type, label, active, title) {
+  return `<button class="tool-btn${active ? ' active' : ''}" data-action="tool" data-tool="${type}" title="${title || ''}">${label}</button>`;
 }
 
 function toolSep() {
@@ -19,7 +20,7 @@ export function renderToolbar() {
   if (store.mode === 'edit') {
     const t = store.tool;
     const selectedRoom = roomById(doc, store.selectedRoomId);
-    const roomLabel = selectedRoom ? `Room: ${selectedRoom.name}` : 'Room';
+    const roomLabel = selectedRoom ? `Room: ${esc(selectedRoom.name)}` : 'Room';
     const rotateArrows = ['↑', '→', '↓', '←'];
     const activeObj = t.type === 'object' ? objectById(t.objectType) : null;
     let rotControls = '';
@@ -31,17 +32,17 @@ export function renderToolbar() {
     }
     bar.innerHTML = `
       <div class="tool-group">
-        ${toolBtn('select', '⟲ Select', t.type === 'select')}
-        ${toolBtn('grid', '▢ Grid', t.type === 'grid')}
-        ${toolBtn('void', '⛶ Void', t.type === 'void')}
-        ${toolBtn('room', `▦ <span class="tool-name">${roomLabel}</span>`, t.type === 'room')}
-        ${toolBtn('wand', '✧ Wand', t.type === 'wand')}
-        ${toolBtn('floor', '▥ Floor', t.type === 'floor')}
+        ${toolBtn('select', '⟲ Select', t.type === 'select', 'Select: stop painting and pan or inspect the grid')}
+        ${toolBtn('grid', '▢ Grid', t.type === 'grid', 'Grid: restore plain cells, clearing room and void')}
+        ${toolBtn('void', '⛶ Void', t.type === 'void', 'Void: carve a hole; removes room, objects, floors and marks')}
+        ${toolBtn('room', `▦ <span class="tool-name">${roomLabel}</span>`, t.type === 'room', `Room: paint cells into ${selectedRoom ? esc(selectedRoom.name) : 'the selected room'}`)}
+        ${toolBtn('wand', '✧ Wand', t.type === 'wand', 'Wand: fill a connected area into the selected room')}
+        ${toolBtn('floor', '▥ Floor', t.type === 'floor', 'Floor: paint the pattern and color chosen in Rooms')}
       </div>
       ${toolSep()}
       <div class="tool-group">
-        ${toolBtn('window', '▭ Window', t.type === 'window')}
-        ${toolBtn('door', '⊞ Door', t.type === 'door')}
+        ${toolBtn('window', '▭ Window', t.type === 'window', 'Window: click a cell edge to add or remove a window')}
+        ${toolBtn('door', '⊞ Door', t.type === 'door', 'Door: click a cell edge to add or remove a door')}
       </div>
       ${rotControls ? `${toolSep()}<div class="tool-group">${rotControls}</div>` : ''}
       ${toolSep()}
@@ -55,12 +56,12 @@ export function renderToolbar() {
   } else {
     const t = store.tool;
     const ch = store.activeCharacterId ? store.doc.characters.find((c) => c.id === store.activeCharacterId) : null;
-    const chLabel = ch ? `✎ ${ch.letter} · ${ch.name}` : '✎ Character';
+    const chLabel = ch ? `✎ ${ch.letter} · ${esc(ch.name)}` : '✎ Character';
     bar.innerHTML = `
       <div class="tool-group">
-        ${toolBtn('character', `<span class="tool-name">${chLabel}</span>`, t.type === 'character')}
-        ${toolBtn('mark', '✕ Mark', t.type === 'mark')}
-        ${toolBtn('erase', '⌫ Erase', t.type === 'erase')}
+        ${toolBtn('character', `<span class="tool-name">${chLabel}</span>`, t.type === 'character', 'Character: choose the suspect, then click cells to place their letter')}
+        ${toolBtn('mark', '✕ Mark', t.type === 'mark', 'Mark: cross out cells where the character cannot be')}
+        ${toolBtn('erase', '⌫ Erase', t.type === 'erase', 'Erase: remove letters and marks')}
       </div>
       <div class="tool-hint">
         <span>Tap = small letter</span>

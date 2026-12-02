@@ -58,6 +58,7 @@ export const store = {
   zoom: 1,
   sidebarTab: 'rooms',
   hintDismissed: false,
+  themeMode: 'system',
   floorType: 'planks',
   floorColor: '#cbb8a6',
   waterWalkable: false,

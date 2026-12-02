@@ -131,7 +131,7 @@
   color: var(--text);
 }
 
-#level-difficulty, #level-setting {
+#level-difficulty, #level-setting, #theme-mode {
   width: 100%;
   padding: 6px 9px;
   border: 2px solid var(--border);

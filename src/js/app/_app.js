@@ -28,15 +28,35 @@ function zoomBy(factor) {
   renderGrid();
 }
 
-function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  $('btn-theme').textContent = theme === 'dark' ? '☀' : '🌙';
-  try { localStorage.setItem('casegrid-theme', theme); } catch {}
+const THEME_MODES = ['system', 'light', 'dark'];
+
+function systemTheme() {
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function resolvedTheme(mode) {
+  return mode === 'system' ? systemTheme() : mode;
+}
+
+function applyTheme(mode, persist) {
+  store.themeMode = THEME_MODES.includes(mode) ? mode : 'system';
+  const resolved = resolvedTheme(store.themeMode);
+  document.documentElement.setAttribute('data-theme', resolved);
+  const btn = $('btn-theme');
+  if (btn) {
+    btn.textContent = store.themeMode === 'system' ? '🌗' : resolved === 'dark' ? '☀' : '🌙';
+    btn.title = `Theme: ${store.themeMode} (${resolved})`;
+    btn.setAttribute('aria-label', `Theme: ${store.themeMode}, ${resolved}`);
+  }
+  if (persist) {
+    try { localStorage.setItem('casegrid-theme', store.themeMode); } catch {}
+  }
 }
 
 function toggleTheme() {
-  const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  applyTheme(cur === 'dark' ? 'light' : 'dark');
+  const next = resolvedTheme(store.themeMode) === 'dark' ? 'light' : 'dark';
+  applyTheme(next, true);
+  if (store.sidebarTab === 'level') renderSidebar();
 }
 
 function openPopover(id, x, y) {
@@ -277,6 +297,8 @@ function onChange(e) {
   } else if (e.target.id === 'level-setting') {
     store.doc.setting = e.target.value;
     refresh();
+  } else if (e.target.id === 'theme-mode') {
+    applyTheme(e.target.value, true);
   } else if (e.target.id === 'water-walkable') {
     store.waterWalkable = e.target.checked;
   }
@@ -498,9 +520,13 @@ function bindUI() {
 export function init() {
   bindUI();
   store.selectedRoomId = store.doc.rooms[0] ? store.doc.rooms[0].id : null;
-  let theme = 'light';
-  try { theme = localStorage.getItem('casegrid-theme') || localStorage.getItem('murdoku-theme') || 'light'; } catch {}
-  applyTheme(theme);
+  let themeMode = 'system';
+  try { themeMode = localStorage.getItem('casegrid-theme') || localStorage.getItem('murdoku-theme') || 'system'; } catch {}
+  applyTheme(themeMode, false);
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+  media.addEventListener('change', () => {
+    if (store.themeMode === 'system') applyTheme('system', false);
+  });
   renderAll();
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('sw.js').catch(() => {});

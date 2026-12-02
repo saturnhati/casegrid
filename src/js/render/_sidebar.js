@@ -61,6 +61,12 @@ function levelTabHTML(doc) {
       <select id="level-setting">
         ${SETTINGS.map((s) => `<option value="${s.id}"${doc.setting === s.id ? ' selected' : ''}>${s.label}</option>`).join('')}
       </select>
+      <label class="field-label">Theme</label>
+      <select id="theme-mode">
+        <option value="system"${store.themeMode === 'system' ? ' selected' : ''}>System</option>
+        <option value="light"${store.themeMode === 'light' ? ' selected' : ''}>Light</option>
+        <option value="dark"${store.themeMode === 'dark' ? ' selected' : ''}>Dark</option>
+      </select>
       <label class="field-label">Grid size</label>
       <div class="grid-size-row">
         <input type="number" id="grid-rows" min="2" max="40" value="${doc.grid.rows}">

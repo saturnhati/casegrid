@@ -10,7 +10,7 @@ pnpm dev               # server statico zero-dip (scripts/serve.mjs, porta 8000)
 ```
 
 Non aprire `index.html` direttamente (servono HTTP per i moduli ES e il service worker).
-Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `casegrid-v65`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
+Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `casegrid-v67`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
 
 ## Stato attuale (funzionante)
 
@@ -25,7 +25,7 @@ Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `caseg
 - **Flusso di creazione guidato** (2 dic): la sidebar parte su Rooms; sopra la griglia compare una barra a 4 step (disegna stanza → aggiungi oggetti → personaggi → indizi), con pulsanti che aprono il tab giusto. Si può chiudere con ✕, torna con New.
 - **Livello di esempio** (2 dic): "Load example" nel primo step o nel tab Level carica *The Manor Case* (9×9, 3 stanze, arredi, 3 sospetti, indizi); undo riporta al livello precedente.
 - **Flooring**: 6 pattern geometrici + 4 texture naturali (grass/asphalt/stone/sand) + acqua (flag calpestabile); color picker + palette.
-- Tema scuro (solo UI; la griglia resta identica). Zoom in edit mode. Stile pixel art (Press Start 2P / VT323 **self-hosted**, OFL).
+- Tema chiaro/scuro (solo UI; la griglia resta identica). Default: **segue il sistema** (`prefers-color-scheme`), con override Light/Dark dal toggle o dal tab Level. Zoom in edit mode. Stile pixel art (Press Start 2P solo brand / VT323 **self-hosted**, OFL).
 - Oggetti multi-cella a footprint fisso: letto (2, R+M), telo (2, R+M), auto (2, fisso), bus (3, fisso) — con piazzamento "stamp" e anteprima fantasma.
 - **Varianti colore** (popover) attive: poltrona 4 colori, letto 6 colori, tarp 7 colori, auto/piantina/cespuglio/albero/chiazza d'olio a layer bianchi tinti con `tintFilter()`.
 - **Opacità oggetti calpestabili RIMOSSA** (messa a 1 in `src/css/_objects.css`, vedi `.obj-dim` e `.bed img`).
@@ -38,9 +38,9 @@ Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `caseg
 
 1. ~~**Deploy statico**~~ ✅ live su **https://casegrid.saturnhati.com** (Caddy/VPS, `/var/www/casegrid`); repo `saturnhati/casegrid`.
 2. ~~**Media portfolio**~~ ✅ rigenerati il 2 dic dall'esempio (cover + 3 shot + video) e ottimizzati in `myprojects/assets/casegrid/`.
-3. **Rifiniture UI rimandate** — font, contrasto, toolbar e restyle fatti il 2 dic
-   (VT323 per la UI, Press Start solo brand, bottoni pixel, accent viola); resta
-   un test su iPhone/iPad reali.
+3. **Rifiniture UI rimandate** — font, contrasto, toolbar, restyle e tema
+   automatico fatti il 2 dic; i tool hanno tooltip. Resta un test su iPhone/iPad
+   reali.
 4. ~~**README inglese**~~ ✅ `README.md` EN + `README.it.md` IT, con link incrociati; descrizione repo aggiornata.
 5. **Autotile table** — **congelato**: la rug è completa (7 tile), il tavolo usa un PNG singolo.
 6. **Asset**: tutti i 38 oggetti hanno un PNG (`assets/asset-manifest.json`); nessuna emoji.
