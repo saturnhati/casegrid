@@ -6,9 +6,9 @@
   flex: 0 0 auto;
   padding: 8px 12px;
   background: var(--accent-soft);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 2px solid var(--border);
   color: var(--text);
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .create-hint-text {
@@ -20,15 +20,15 @@
 }
 
 .create-hint-step {
-  font-family: var(--font-pixel);
-  font-size: 10px;
-  letter-spacing: 0.4px;
+  font-family: var(--font-retro);
+  font-size: 15px;
+  letter-spacing: 0.8px;
   text-transform: uppercase;
   color: var(--accent);
   white-space: nowrap;
 }
 
-.create-hint strong { font-size: 14px; }
+.create-hint strong { font-size: 18px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.4px; }
 
 .create-hint-actions {
   display: flex;
@@ -40,18 +40,19 @@
 
 .create-hint-actions .btn {
   padding: 6px 10px;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .create-hint-close {
   background: transparent;
-  border: 0;
+  border: 2px solid transparent;
   color: var(--muted);
   cursor: pointer;
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1;
-  padding: 4px 6px;
+  padding: 3px 7px;
 }
+.create-hint-close:hover { color: var(--text); border-color: var(--border); }
 
 @media (max-width: 760px) {
   .create-hint-text {

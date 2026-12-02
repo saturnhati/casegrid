@@ -8,15 +8,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   padding: 0;
-  border: 1px solid var(--btn-border);
-  border-radius: 7px;
+  border: 2px solid var(--btn-border);
+  border-radius: 0;
   background: var(--btn-bg);
   color: var(--btn-text);
   cursor: pointer;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1;
   transition: background 0.15s ease, border-color 0.15s ease;
 }
@@ -38,8 +38,8 @@
     transform: translateY(100%);
     transition: transform 0.24s ease;
     border-right: none;
-    border-top: 1px solid var(--border);
-    border-radius: 16px 16px 0 0;
+    border-top: 2px solid var(--border);
+    border-radius: 0;
     box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.28);
     padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     overscroll-behavior: contain;
@@ -67,7 +67,7 @@
     margin: -12px -12px 10px;
     padding: 8px 12px 6px;
     background: var(--panel);
-    border-radius: 16px 16px 0 0;
+    border-radius: 0;
     touch-action: none;
   }
   .sheet-handle {
@@ -92,7 +92,8 @@
   }
 
   .brand { display: none; }
-  .btn { padding: 6px 8px; font-size: 12px; }
+  .btn { padding: 6px 9px; font-size: 16px; }
+  .tab { font-size: 16px; }
 
   .toolbar {
     flex-wrap: nowrap;
@@ -107,7 +108,7 @@
   }
   .toolbar::-webkit-scrollbar { display: none; }
   .tool-group { flex-wrap: nowrap; flex: 0 0 auto; }
-  .tool-btn { flex: 0 0 auto; padding: 6px 10px; }
+  .tool-btn { flex: 0 0 auto; padding: 6px 10px; font-size: 16px; }
   .tool-name { max-width: 110px; }
   .tool-hint { display: none; }
 }

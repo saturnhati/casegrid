@@ -29,7 +29,7 @@ La guida si chiude con ✕ e torna quando crei un nuovo livello. Il pulsante **L
 ## Offline e font
 
 - `sw.js` fa **cache-first** e precarica tutti gli asset elencati in `ASSETS` (incluso `src/js/render/_tint.js` e i font).
-- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v64`) e ricaricare con Cmd+Shift+R.
+- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v65`) e ricaricare con Cmd+Shift+R.
 - I font *Press Start 2P* e *VT323* sono **self-hosted** in `assets/fonts/` (subset latin, woff2, licenza OFL in `assets/fonts/OFL-*.txt`): nessuna richiesta a Google Fonts, l'app è identica offline.
 
 ## Architettura
@@ -226,6 +226,9 @@ node scripts/generate-assets.mjs --sheet  # aggiunge un contact sheet di antepri
 - Setting **classic / medieval** con stanze nobili e classi personaggio (noble/villager/knight).
 - Varianti colore: layer bianchi tinti a runtime (`layers` + `tintFilter`) invece di un file per colore; tappeto/bed/chair/tarp usano file per colore.
 - Font self-hosted (OFL) nel precache; `LICENSE` MIT.
+- UI coerente (2 dic): **VT323** per tutta l'interfaccia, **Press Start 2P** solo per
+  il brand; bottoni pixel quadrati con bordo 2px e ombra dura; accent **viola**
+  (`#7c3aed` chiaro, `#a78bfa` scuro) con `--on-accent` per il contrasto.
 - Autotile rug: attivo; table: congelato.
 - Nome pubblico: **Casegrid** (repo/app/PWA), con riferimento descrittivo a Murdoku e disclaimer di non affiliazione.
 - Asset: PNG procedurali generati da `scripts/generate-assets.mjs`, provenienza in `assets/asset-manifest.json`.

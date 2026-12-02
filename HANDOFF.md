@@ -10,7 +10,7 @@ pnpm dev               # server statico zero-dip (scripts/serve.mjs, porta 8000)
 ```
 
 Non aprire `index.html` direttamente (servono HTTP per i moduli ES e il service worker).
-Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `casegrid-v64`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
+Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `casegrid-v65`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
 
 ## Stato attuale (funzionante)
 
@@ -38,9 +38,9 @@ Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `caseg
 
 1. ~~**Deploy statico**~~ ✅ live su **https://casegrid.saturnhati.com** (Caddy/VPS, `/var/www/casegrid`); repo `saturnhati/casegrid`.
 2. ~~**Media portfolio**~~ ✅ rigenerati il 2 dic dall'esempio (cover + 3 shot + video) e ottimizzati in `myprojects/assets/casegrid/`.
-3. **Rifiniture UI rimandate** — font, contrasto e toolbar fatti il 2 dic
-   (testi pixel 10-11px, `--on-accent` per il dark, toolbar raggruppata e
-   scrollabile con nomi stanza truncati); resta un test su iPhone/iPad reali.
+3. **Rifiniture UI rimandate** — font, contrasto, toolbar e restyle fatti il 2 dic
+   (VT323 per la UI, Press Start solo brand, bottoni pixel, accent viola); resta
+   un test su iPhone/iPad reali.
 4. ~~**README inglese**~~ ✅ `README.md` EN + `README.it.md` IT, con link incrociati; descrizione repo aggiornata.
 5. **Autotile table** — **congelato**: la rug è completa (7 tile), il tavolo usa un PNG singolo.
 6. **Asset**: tutti i 38 oggetti hanno un PNG (`assets/asset-manifest.json`); nessuna emoji.

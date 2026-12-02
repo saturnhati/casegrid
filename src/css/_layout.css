@@ -19,11 +19,10 @@
   color: #fff;
   text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
 }
-
 .mode-toggle {
   display: flex;
-  border: 1px solid rgba(255,255,255,0.25);
-  border-radius: 6px;
+  border: 2px solid rgba(255,255,255,0.25);
+  border-radius: 0;
   overflow: hidden;
 }
 .mode-btn {
@@ -32,19 +31,21 @@
   border: none;
   padding: 6px 14px;
   cursor: pointer;
-  font-weight: 700;
-  font-size: 13px;
-  font-family: var(--font-pixel);
+  font-family: var(--font-retro);
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  line-height: 1;
 }
 .mode-btn.active { background: var(--accent); color: var(--on-accent); }
 
-.head-actions { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+.head-actions { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
 
 .body { display: flex; flex: 1 1 auto; min-height: 0; }
 
 .sidebar {
-  width: 300px;
-  min-width: 300px;
+  width: 340px;
+  min-width: 340px;
   background: var(--panel);
   border-right: 1px solid var(--border);
   overflow-y: auto;
@@ -78,6 +79,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   vertical-align: bottom;
+  text-transform: uppercase;
 }
 .tool-hint { margin-left: auto; display: flex; gap: 14px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
 
