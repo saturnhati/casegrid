@@ -1,70 +1,83 @@
 # Casegrid
 
-Editor + risolutore per puzzle logici investigativi (Sudoku + murder mystery), nello stile di [Murdoku](https://murdoku.com/). Web app PWA, nessun backend, dati solo locali via export/import JSON.
+**English** · [Italiano](README.it.md)
 
-Progetto **indipendente, gratuito e open source**: non affiliato a Manuel Garand / Studios Digivoid Inc. "Murdoku" è un marchio registrato dei rispettivi titolari; qui è usato solo come riferimento descrittivo al genere e al gioco ufficiale. Nessun asset o testo ufficiale è incluso.
+Editor and solver for murder-mystery logic puzzles (Sudoku + whodunit) in the style of [Murdoku](https://murdoku.com/). A PWA with no backend: your data stays on your device and moves through JSON export/import.
 
-## Avvio
+**Independent, free and open source**: not affiliated with Manuel Garand / Studios Digivoid Inc. "Murdoku" is a registered trademark of its owners; it appears here only as a descriptive reference to the genre and to the official game. No official assets or text are included.
+
+## Run it
 
 ```bash
 cd "Coding Projects/casegrid"
-pnpm dev              # server statico zero-dip (scripts/serve.mjs, porta 8000)
+pnpm dev              # zero-dependency static server (scripts/serve.mjs, port 8000)
 ```
 
-È una PWA: si può installare su iPad/iPhone ("Aggiungi a schermata Home"). Non aprire `index.html` direttamente (serve un server HTTP per i moduli ES e il service worker). Niente `pnpm install` necessario: non ci sono dipendenze.
+It is a PWA: you can install it on iPad/iPhone ("Add to Home Screen"). Do not open `index.html` directly (ES modules and the service worker need an HTTP server). No `pnpm install` needed: there are no dependencies.
 
-## Offline e font
+## Creation flow
 
-- `sw.js` fa **cache-first** e precarica tutti gli asset elencati in `ASSETS` (incluso `src/js/render/_tint.js` e i font).
-- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v51`) e ricaricare con Cmd+Shift+R.
-- I font *Press Start 2P* e *VT323* sono **self-hosted** in `assets/fonts/` (subset latin, woff2, licenza OFL in `assets/fonts/OFL-*.txt`): nessuna richiesta a Google Fonts, l'app è identica offline.
+On first load the sidebar opens on **Rooms** and a four-step guide appears above the grid:
 
-## Architettura
+1. **Draw your first room** — pick the Room tool and drag on the grid.
+2. **Add some furniture** — opens the Objects tab.
+3. **Add the suspects** — opens the Characters tab.
+4. **Write the case** — takes you to the general clues.
 
-- **Vanilla JS + ES modules**, nessuna dipendenza, nessun build step.
-- Tutto il codice vive in `src/`, separato in `src/css` e `src/js`.
-- Ogni modulo è una cartella con un `index.js` che ri-esporta gli altri file, nominati con `_` davanti (così `index` resta sempre l'ultimo file, visibile in fondo alla tree view).
-- Struttura:
-  - `src/js/index.js` — entry point (avvia `app`).
-  - `src/js/app/` — bootstrap, eventi DOM, tema, zoom, popover, modal.
-  - `src/js/state/` — modello dati + undo, diviso per dominio (`_store`, `_rooms`, `_objects`, `_flooring`, `_characters`, `_play`).
-  - `src/js/render/` — rendering (`_grid`, `_toolbar`, `_sidebar`, `_topbar`, `_all`, `_util`).
-  - `src/js/edit/`, `src/js/play/`, `src/js/io/`, `src/js/defaults/`.
-- **Undo** a snapshot (stack di copie del documento).
-- **Tema** chiaro/scuro (toggle in alto, salvato in `localStorage`).
+The guide can be dismissed with ✕ and comes back when you create a new level. **Load example** (in the first step or in the Level tab) loads *The Manor Case*: 9×9, three rooms, furniture, three suspects and clues. Undo takes you back to the previous level.
 
-## Modalità
+## Offline and fonts
 
-- **Edit** — costruzione: griglia, stanze, muri/finestre/porte, oggetti, personaggi, indizi, flooring.
-- **Play** — gioco: posizionamento personaggi (lettera piccola / definitiva), X, note, verifica.
+- `sw.js` is **cache-first** and precaches every asset listed in `ASSETS` (including `src/js/render/_tint.js` and the fonts).
+- After any JS/CSS/asset change, **bump `CACHE`** (currently `casegrid-v61`) and reload with Cmd+Shift+R.
+- *Press Start 2P* and *VT323* are **self-hosted** in `assets/fonts/` (Latin subset, woff2, OFL license in `assets/fonts/OFL-*.txt`): no Google Fonts request, the app looks the same offline.
+
+## Architecture
+
+- **Vanilla JS + ES modules**, no dependencies, no build step.
+- All code lives in `src/`, split into `src/css` and `src/js`.
+- Each module is a folder with an `index.js` that re-exports the other files, named with a leading `_` (so `index` stays last in the tree view).
+- Layout:
+  - `src/js/index.js` — entry point (starts `app`).
+  - `src/js/app/` — bootstrap, DOM events, theme, zoom, popover, modal.
+  - `src/js/state/` — data model + undo, split by domain (`_store`, `_rooms`, `_objects`, `_flooring`, `_characters`, `_play`).
+  - `src/js/render/` — rendering (`_grid`, `_toolbar`, `_sidebar`, `_hint`, `_topbar`, `_all`, `_util`).
+  - `src/js/edit/`, `src/js/play/`, `src/js/io/`, `src/js/defaults/` (with `_example.js` for the demo level).
+- **Undo** uses snapshots (a stack of document copies).
+- **Theme**: light/dark toggle in the header, saved in `localStorage`.
+
+## Modes
+
+- **Edit** — build the level: grid, rooms, walls/windows/doors, objects, characters, clues, flooring.
+- **Play** — solve it: place characters (small letter / definitive), X marks, notes, verify.
 
 ### Setting (Level)
-- **Classic** — regole base.
-- **Medieval** — stanze **nobili** (badge 👑 in tab Rooms) e classi personaggio: **Noble** (👑, solo celle nobili), **Villager** (🧑‍🌾, solo celle non nobili), **Knight** (🛡️, nessun vincolo). I vincoli sono applicati sia nel piazzamento in Play sia in **Verify**.
+- **Classic** — base rules.
+- **Medieval** — **noble** rooms (👑 badge in the Rooms tab) and character classes: **Noble** (👑, noble cells only), **Villager** (🧑‍🌾, non-noble cells only), **Knight** (🛡️, no restriction). Constraints apply both while placing in Play and in **Verify**.
 
-### Play mode (regole)
-- Seleziona un personaggio → **tap** = lettera piccola (candidato).
-- **Long-press** (500 ms) = lettera grande cerchiata (definitivo) + X automatiche su riga e colonna.
-- Tool **X** = marca liberamente le celle; tool **Erase** = rimuove i segni.
-- **Verify** = controlla duplicati di personaggi su righe/colonne.
+### Play mode (rules)
+- Select a character → **tap** places a small letter (candidate).
+- **Long-press** (500 ms) places a circled capital letter (definitive) and adds X marks to its row and column.
+- **X** tool marks cells freely; **Erase** removes marks.
+- **Verify** checks for duplicate characters in rows and columns.
 
-## Sidebar (edit mode) — 4 tab
+## Sidebar (edit mode) — 4 tabs
 
-1. **Level** — nome, setting (classic/medieval), difficoltà, griglia (righe×colonne).
-2. **Characters** — personaggi (nome, sesso, classe in medieval, indizio, colore, lettera automatica) + indizi generali.
-3. **Rooms & Flooring** — stanze (nome, colore, flag nobile in medieval) e pavimenti/acqua.
-4. **Objects** — palette oggetti (con varianti colore e rotazione).
+1. **Level** — name, setting (classic/medieval), difficulty, grid (rows×columns), Load example.
+2. **Rooms** — rooms (name, color, noble flag in medieval), flooring and water.
+3. **Objects** — object palette (color variants and rotation).
+4. **Characters** — characters (name, gender, class in medieval, clue, color, automatic letter) plus general clues.
 
-## Modello dati (JSON)
+## Data model (JSON)
 
 ```json
 {
   "version": 1,
-  "name": "Nome livello",
+  "name": "Level name",
   "setting": "classic",
   "difficulty": "easy",
   "grid": { "rows": 9, "cols": 9 },
-  "rooms": [ { "id": "r1", "name": "Cucina", "color": "#fdecea", "noble": false, "cells": [[0,0]] } ],
+  "rooms": [ { "id": "r1", "name": "Kitchen", "color": "#fdecea", "noble": false, "cells": [[0,0]] } ],
   "void": [[4,4]],
   "windows": [{ "r": 0, "c": 0, "side": "top" }],
   "doors": [{ "r": 0, "c": 1, "side": "top" }],
@@ -80,164 +93,162 @@ pnpm dev              # server statico zero-dip (scripts/serve.mjs, porta 8000)
 }
 ```
 
-L'import normalizza i campi mancanti: `setting` → `classic`, `room.noble` → `false`, `character.class` → `knight`, `objectVariant` → `{}`.
+Import normalizes missing fields: `setting` → `classic`, `room.noble` → `false`, `character.class` → `knight`, `objectVariant` → `{}`.
 
 ## Flooring
 
-- **Pavimenti** (layer sotto gli oggetti, non blocca niente): pattern generati via CSS — `plain`, `checker`, `planks`, `tiles`, `dots`, `stripes` (geometrici, colore libero) + `grass`, `asphalt`, `stone`, `sand` (texture naturali con colore di default, comunque modificabile) — con colore scelto via palette (8 colori tenui) o color picker custom. Il pattern usa il colore base + una tonalità più scura generata automaticamente.
-- **Acqua**: tile blu unica, con flag **calpestabile sì/no** (es. piscina = sì, stagno = no). L'acqua non calpestabile blocca i personaggi (come un oggetto non calpestabile).
-- Si dipinge con il tool **Floor** nella toolbar.
+- **Floors** (a layer below objects, never blocking): CSS-generated patterns — `plain`, `checker`, `planks`, `tiles`, `dots`, `stripes` (geometric, any color) plus `grass`, `asphalt`, `stone`, `sand` (natural textures with a default color that you can still change). Pick a color from the palette (8 muted tones) or with the custom color picker. The pattern uses the base color plus an automatically generated darker shade.
+- **Water**: a single blue tile with a **walkable yes/no** flag (e.g. pool = yes, pond = no). Non-walkable water blocks characters like a blocking object.
+- Paint it with the **Floor** tool in the toolbar.
 
-## Difficoltà
+## Difficulty
 
-Valori: `very easy`, `easy`, `medium`, `hard`, `expert`.
+Values: `very easy`, `easy`, `medium`, `hard`, `expert`.
 
-## Griglia / Stanze / Muri
+## Grid / Rooms / Walls
 
-- La **griglia** è indipendente dalle stanze: celle "normali", `void` (buchi), o assegnate a una stanza.
-- I **muri spessi** compaiono automaticamente tra celle di stanze diverse e sul bordo esterno; tra celle della stessa stanza c'è solo la griglia sottile.
-- **Finestre** e **porte** sono marcatori sui muri (tool dedicati). Finestre più grandi (9px) e azzurre, porte color legno.
+- The **grid** is independent from rooms: cells can be normal, `void` (holes), or assigned to a room.
+- **Thick walls** appear automatically between cells of different rooms and on the outer edge; cells in the same room only show the thin grid line.
+- **Windows** and **doors** are wall markers (dedicated tools). Windows are larger (9px) and light blue; doors are wood-colored.
 
-## Oggetti
+## Objects
 
-Convenzioni asset: sfondo trasparente, oggetto centrato con ~10% di margine, pixel art pulita (`image-rendering: pixelated`). Tutti gli asset sono PNG generati da `scripts/generate-assets.mjs` (vedi `assets/ART-DIRECTION.md`).
+Asset conventions: transparent background, centered object with ~10% margin, clean pixel art (`image-rendering: pixelated`). All assets are PNGs generated by `scripts/generate-assets.mjs` (see `assets/ART-DIRECTION.md`).
 
-### Calpestabili (walkable — lettere visibili sopra)
+### Walkable (letters render above)
 
-| Oggetto | Celle | Asset | Note |
+| Object | Cells | Asset | Notes |
 |---|---|---|---|
-| Rug (tappeto) | 1+ (componibile) | 7 tile 32×32 | autotile attivo, **layer sotto gli oggetti** |
-| Armchair (poltrona) | 1 | `chair_<colore>.png` (4) | alias legacy "Chair" |
-| Bed (letto) | 2 | `bed_<colore>.png` + `_h` (12) | R+M |
-| Horse (cavallo) | 1 | `horse.png` | |
-| Oil stain (chiazza d'olio) | 1 | 2 layer PNG | tinta a runtime |
-| Tarp (telo) | 2 | `tarp_<colore>.png` (7) | rotabile (speculare) |
-| Mud (fango) | 1 | riusa i layer oil stain | tinta a runtime |
-| Automobile (auto) | 2 | 3 layer PNG (body/outline ruote) | fisso orizzontale, tinta a runtime |
-| Autobus (bus) | 3 | `bus.png` (96×32) | fisso orizzontale |
+| Rug | 1+ (composable) | 7 tiles, 32×32 | autotile, **layer below objects** |
+| Armchair | 1 | `chair_<color>.png` (4) | legacy alias "Chair" |
+| Bed | 2 | `bed_<color>.png` + `_h` (12) | R+M |
+| Horse | 1 | `horse.png` | |
+| Oil stain | 1 | 2 PNG layers | tinted at runtime |
+| Tarp | 2 | `tarp_<color>.png` (7) | rotatable (mirrored) |
+| Mud | 1 | reuses oil stain layers | tinted at runtime |
+| Car | 2 | 3 PNG layers (body/wheel outline) | fixed horizontal, tinted at runtime |
+| Bus | 3 | `bus.png` (96×32) | fixed horizontal |
 
-### Non calpestabili (blocking)
+### Blocking
 
-| Oggetto | Celle | Asset |
+| Object | Cells | Asset |
 |---|---|---|
-| Table (tavolo) | 1 | `table.png` 32×32 (autotile non implementato) |
-| Plant (piantina) | 1 | 2 layer PNG 32×48 |
+| Table | 1 | `table.png` 32×32 (no autotile) |
+| Plant | 1 | 2 PNG layers, 32×48 |
 | TV | 1 | `tv.png` 32×32 |
-| Shelf (scaffale) | 1 | `shelf.png` 32×32 |
-| Crate (cassa) | 1 | `crate.png` 32×32 |
-| Box (scatolone) | 1 | `box.png` 32×32 (cartone, distinto dalla cassa) |
-| Boulder (masso) | 1 | `boulder.png` 32×32 |
-| Barrel (barile) | 1 | `barrel.png` 32×32 |
-| Lion (leone) | 1 | `lion.png` 32×32 |
-| Bush (cespuglio) | 1 | 2 layer PNG 32×32 |
-| Flowers (fiori) | 1 | `flowers_<colore>.png` (5) |
-| Tree (albero) | 1 | 2 layer PNG 32×56 |
+| Shelf | 1 | `shelf.png` 32×32 |
+| Crate | 1 | `crate.png` 32×32 |
+| Box | 1 | `box.png` 32×32 (cardboard, distinct from the crate) |
+| Boulder | 1 | `boulder.png` 32×32 |
+| Barrel | 1 | `barrel.png` 32×32 |
+| Lion | 1 | `lion.png` 32×32 |
+| Bush | 1 | 2 PNG layers, 32×32 |
+| Flowers | 1 | `flowers_<color>.png` (5) |
+| Tree | 1 | 2 PNG layers, 32×56 |
 | Cactus | 1 | `cactus.png` 32×32 |
-| Statue (statua) | 1 | `statue.png` 32×48 |
-| Weapon rack (porta armi) | 1 | `weapon_rack.png` |
-| Cash register (registratore di cassa) | 1 | `cash_register.png` |
-| Trash can (cestino) | 1 | `trash_can.png` |
-| Debris (detriti) | 1 | `debris.png` |
-| Gift box (pacco regalo) | 1 | `gift_box.png` |
-| Metal locker (armadietto metallico) | 1 | `locker.png` |
-| Punching bag (sacco da boxe) | 1 | `punching_bag.png` |
-| Gas pump (distributore di benzina) | 1 | `gas_pump.png` |
-| Catapult (catapulta) | 1 | `catapult.png` |
-| Vase (vaso) | 1 | `vase.png` |
-| Pumpkin (zucca) | 1 | `pumpkin.png` |
-| Cow (mucca) | 1 | `cow.png` |
-| Bear (orso) | 1 | `bear.png` |
-| Pig (maiale) | 1 | `pig.png` |
+| Statue | 1 | `statue.png` 32×48 |
+| Weapon rack | 1 | `weapon_rack.png` |
+| Cash register | 1 | `cash_register.png` |
+| Trash can | 1 | `trash_can.png` |
+| Debris | 1 | `debris.png` |
+| Gift box | 1 | `gift_box.png` |
+| Metal locker | 1 | `locker.png` |
+| Punching bag | 1 | `punching_bag.png` |
+| Gas pump | 1 | `gas_pump.png` |
+| Catapult | 1 | `catapult.png` |
+| Vase | 1 | `vase.png` |
+| Pumpkin | 1 | `pumpkin.png` |
+| Cow | 1 | `cow.png` |
+| Bear | 1 | `bear.png` |
+| Pig | 1 | `pig.png` |
 
-## Autotile (tappeto e tavolo)
+## Autotile (rug and table)
 
-**Rug**: autotile attivo (7 tile, bitmask dai vicini). **Table**: singolo PNG, autotile non implementato — **congelato**.
+**Rug**: autotile enabled (7 tiles, neighbour bitmask). **Table**: single PNG, autotile not implemented — **frozen**.
 
-Convenzione nomi (13 tile per oggetto), es. per la rug in `assets/`:
+Naming convention (13 tiles per object), e.g. the rug in `assets/`:
 
 ```
-rug_fill.png        # interno pieno
-rug_n.png rug_s.png rug_e.png rug_w.png         # lati
-rug_ne.png rug_nw.png rug_se.png rug_sw.png     # angoli esterni
-rug_in_ne.png rug_in_nw.png rug_in_se.png rug_in_sw.png   # angoli interni
+rug_fill.png        # solid interior
+rug_n.png rug_s.png rug_e.png rug_w.png         # sides
+rug_ne.png rug_nw.png rug_se.png rug_sw.png     # outer corners
+rug_in_ne.png rug_in_nw.png rug_in_se.png rug_in_sw.png   # inner corners
 ```
 
-Stessa cosa per `table_*`.
+Same for `table_*`.
 
-## Flooring (non oggetti, non bloccano l'aggiunta di oggetti sopra)
+## Color variants
 
-- **Pavimenti**: si importa solo il PNG con i **contorni** e si cambia il colore nell'editor con un **color picker**.
-- **Acqua**: una sola tile; l'utente decide per ogni area se è **calpestabile o no** (es. piscina = sì, stagno = no).
+Some objects have multiple colors or layers. Selecting them in the palette opens a **popover** with the variants; the choice is stored per cell in `objectVariant` (variant id).
 
-## Varianti colore
+Two mechanisms, defined in `src/js/defaults/_defaults.js`:
 
-Alcuni oggetti hanno più colori o più layer. Nella palette, selezionandoli, si apre un **popover** con le varianti; la scelta si salva per ogni cella nel campo `objectVariant` (id variante).
+- **`variants` with `img`** — separate files per color (`chair_brown.svg`, `bed_blue.svg` / `bed_blue_h.svg` for the horizontal orientation).
+- **`layers` + tint** — one or more monochrome (white) PNGs tinted at runtime with `tintFilter()` (`src/js/render/_tint.js`, SVG `feColorMatrix`). Used by car, plant, bush, tree and oil stain: one asset per shape, any color, no duplicate files.
 
-Due meccanismi, definiti in `src/js/defaults/_defaults.js`:
+The emoji fallback remains for objects without assets.
 
-- **`variants` con `img`** — file separati per colore (`chair_brown.svg`, `bed_blue.svg` / `bed_blue_h.svg` per l'orientamento orizzontale).
-- **`layers` + tinta** — uno o più PNG monocromatici (bianchi) tinti a runtime con `tintFilter()` (`src/js/render/_tint.js`, `feColorMatrix` SVG). Usato da auto, piantina, cespuglio, albero, chiazza d'olio: un solo asset per forma, colore libero e nessun file duplicato.
+## Rotation / Mirror (bed and tarp)
 
-Il fallback emoji resta per gli oggetti senza asset.
+- **R** = rotate 90° (vertical ↔ horizontal).
+- **M** = mirror the image, which covers the pillow side without extra textures.
 
-## Rotazione / Mirror (letto e telo)
+Car and bus are fixed horizontal (no rotation).
 
-- **R** = ruota di 90° (verticale ↔ orizzontale).
-- **M** = mirror (specchia l'immagine) → copre il lato del cuscino senza texture extra.
+## Assets and generation
 
-Car e bus sono fissi orizzontali (no rotazione).
-
-## Asset e generazione
-
-Tutti gli asset sono **PNG procedurali** prodotti da `scripts/generate-assets.mjs` (nessuna dipendenza). Il brief, la palette e le regole di QA sono in `assets/ART-DIRECTION.md`; l'elenco file/dimensioni/licenza è in `assets/asset-manifest.json`.
+All assets are **procedural PNGs** produced by `scripts/generate-assets.mjs` (no dependencies). The brief, palette and QA rules live in `assets/ART-DIRECTION.md`; the file/size/license list is in `assets/asset-manifest.json`.
 
 ```bash
-node scripts/generate-assets.mjs          # riscrive assets/*.png + manifest
-node scripts/generate-assets.mjs --sheet  # aggiunge un contact sheet di anteprima
+node scripts/generate-assets.mjs          # rewrite assets/*.png + manifest
+node scripts/generate-assets.mjs --sheet  # add a preview contact sheet
 ```
 
-- Dimensioni: 32×32 (1 cella), 32×64 / 64×32 (2 celle), 96×32 (3 celle), 32×48 (prop alti), 32×56 (albero).
-- Filtro nearest (`image-rendering: pixelated`), alpha netto, palette fissa, contorno `#2b2430`.
-- Gli oggetti a colore variabile usano layer **bianchi** tinti a runtime; tappeto e bed/chair/tarp usano file per colore.
-- **38 oggetti: tutti con asset PNG generato** (nessuna emoji). Il tappeto è un layer separato: può stare sotto qualsiasi oggetto. Per modificare uno sprite basta estendere lo script.
-- Flooring: i pattern geometrici sono CSS; `floor_grass*` e `floor_water` sono tile PNG seamless generati.
-- Rug: 7 tile (`fill`, `side`, `corner`, `thin`, `thinCorner`, `thinEnd`, `single`), ruotati via CSS. I buchi diagonali non hanno tile interno: il bordo lo disegnano le celle ortogonali e l'angolo concavo riceve un piccolo blocco 3px arrotondato. Le linee della griglia restano visibili anche sopra il tappeto. Salvato in `rugs`/`rugVariant`, renderizzato sotto gli oggetti; i livelli vecchi con il rug in `objects` vengono migrati all'import.
+- Sizes: 32×32 (1 cell), 32×64 / 64×32 (2 cells), 96×32 (3 cells), 32×48 (tall props), 32×56 (tree).
+- Nearest-neighbour filtering (`image-rendering: pixelated`), hard alpha, fixed palette, `#2b2430` outline.
+- Color-variable objects use **white** layers tinted at runtime; rug and bed/chair/tarp use one file per color.
+- **38 objects: all with a generated PNG asset** (no emoji). The rug is a separate layer and can sit below any object. To change a sprite, extend the script.
+- Flooring: geometric patterns are CSS; `floor_grass*` and `floor_water` are generated seamless PNG tiles.
+- Rug: 7 tiles (`fill`, `side`, `corner`, `thin`, `thinCorner`, `thinEnd`, `single`), rotated with CSS. Diagonal holes have no inner tile: the orthogonal cells draw the border and the concave corner gets a small rounded 3px block. Grid lines stay visible above the rug. Stored in `rugs`/`rugVariant`, rendered below objects; older levels with the rug in `objects` are migrated on import.
 
-## Decisioni (log)
+## Decisions (log)
 
-- PWA, niente DB; JSON export/import (nome file = nome livello).
-- Griglia e stanze separate; nessuna stanza di default.
-- Lettera personaggio = iniziale automatica (dedup).
-- Personaggi su celle vuote + calpestabili; X sulle non occupabili.
-- Difficoltà: very easy / easy / medium / hard / expert.
-- Oggetti multi-cella: tappeto e tavolo = autotile; letto/telo = rotabili (R+M); auto/bus = fissi orizzontali.
-- Acqua = tile unica con flag calpestabile/sì-no.
-- Sidebar edit: 4 tab (Level · Characters · Rooms+Flooring · Objects).
-- "Chair" → **"Armchair"** (label UI); l'id resta `chair` e `objectById` accetta alias legacy `chair`/`Chair`.
-- Setting **classic / medieval** con stanze nobili e classi personaggio (noble/villager/knight).
-- Varianti colore: layer bianchi tinti a runtime (`layers` + `tintFilter`) invece di un file per colore; tappeto/bed/chair/tarp usano file per colore.
-- Font self-hosted (OFL) nel precache; `LICENSE` MIT.
-- Autotile rug: attivo; table: congelato.
-- Nome pubblico: **Casegrid** (repo/app/PWA), con riferimento descrittivo a Murdoku e disclaimer di non affiliazione.
-- Asset: PNG procedurali generati da `scripts/generate-assets.mjs`, provenienza in `assets/asset-manifest.json`.
+- PWA, no DB; JSON export/import (file name = level name).
+- Grid and rooms are separate; no default room.
+- Character letter = automatic initial (deduplicated).
+- Characters go on empty or walkable cells; X marks unusable cells.
+- Difficulty: very easy / easy / medium / hard / expert.
+- Multi-cell objects: rug and table = autotile; bed/tarp = rotatable (R+M); car/bus = fixed horizontal.
+- Water = single tile with a walkable yes/no flag.
+- Edit sidebar: 4 tabs (Level · Rooms · Objects · Characters).
+- Guided four-step creation flow + *The Manor Case* demo level.
+- "Chair" → **"Armchair"** (UI label); the id stays `chair` and `objectById` accepts the legacy `chair`/`Chair` aliases.
+- **Classic / medieval** setting with noble rooms and character classes (noble/villager/knight).
+- Color variants: white layers tinted at runtime (`layers` + `tintFilter`) instead of one file per color; rug/bed/chair/tarp use one file per color.
+- Self-hosted fonts (OFL) in the precache; MIT `LICENSE`.
+- Rug autotile: enabled; table: frozen.
+- Public name: **Casegrid** (repo/app/PWA), with a descriptive reference to Murdoku and a non-affiliation disclaimer.
+- Assets: procedural PNGs generated by `scripts/generate-assets.mjs`, provenance in `assets/asset-manifest.json`.
 
-## Roadmap implementazione
+## Roadmap
 
-1. ~~Sidebar a 4 tab + campo difficoltà~~ ✅
-2. ~~Aggiunta nuovi oggetti a `defaults.js` (placeholder emoji)~~ ✅
-3. ~~Flooring layer (pavimenti con picker colore + acqua con flag)~~ ✅
-4. ~~Autotile rug~~ ✅ (7 tile); autotile `table` congelato.
-5. ~~Varianti colore (popover)~~ ✅ (poltrona, letto, auto, piante/alberi/cespugli, chiazza d'olio)
-6. ~~Rotazione R+M per letto/telo (e refactor da 4 angoli a rotate+mirror)~~ ✅
-7. ~~Setting medieval: stanze nobili + classi personaggio con vincoli in play/verify~~ ✅
-8. ~~Asset: set completo PNG procedurale (oggetti, varianti, tile, flooring)~~ ✅
-9. ~~Rinomina pubblica in Casegrid + disclaimer marchio~~ ✅
-10. Prossimo: deploy statico (GitHub Pages / Netlify / sottodominio) — decisione rimandata.
+1. ~~Four-tab sidebar + difficulty field~~ ✅
+2. ~~New objects in `defaults.js` (emoji placeholders)~~ ✅
+3. ~~Flooring layer (color-picker floors + water flag)~~ ✅
+4. ~~Rug autotile~~ ✅ (7 tiles); `table` autotile frozen.
+5. ~~Color variants (popover)~~ ✅ (armchair, bed, car, plants/trees/bushes, oil stain)
+6. ~~R+M rotation for bed/tarp (and refactor from 4 corners to rotate+mirror)~~ ✅
+7. ~~Medieval setting: noble rooms + character classes with play/verify constraints~~ ✅
+8. ~~Assets: full procedural PNG set (objects, variants, tiles, flooring)~~ ✅
+9. ~~Public rename to Casegrid + trademark disclaimer~~ ✅
+10. ~~Static deploy~~ ✅ at [casegrid.saturnhati.com](https://casegrid.saturnhati.com).
+11. ~~Guided creation flow + demo level~~ ✅
+12. Next: UI polish (fonts, palette, mobile toolbar).
 
-## Licenza e marchi
+## License and trademarks
 
-- **Codice e asset**: MIT (vedi `LICENSE`). Gli asset sono generati proceduralmente da `scripts/generate-assets.mjs` e non derivano da pacchetti di terzi.
-- **Font**: *Press Start 2P* e *VT323*, SIL Open Font License 1.1 (`assets/fonts/OFL-*.txt`).
-- **Indipendenza**: Casegrid è un progetto gratuito e open source, **non affiliato** a Manuel Garand o Studios Digivoid Inc.
-- **Marchio**: "Murdoku" è un marchio registrato di Studios Digivoid Inc. (EU 019308162, UK UK00004336152, Canada TMA1459099). In questo progetto compare solo come riferimento descrittivo al genere e al [gioco ufficiale](https://murdoku.com/); non è usato come nome del prodotto, dominio o icona. Nessun artwork, testo o libro ufficiale è incluso.
-- Dettagli in `NOTICE`. Questo avviso è informativo e non costituisce consulenza legale.
+- **Code and assets**: MIT (see `LICENSE`). Assets are generated procedurally by `scripts/generate-assets.mjs` and do not derive from third-party packs.
+- **Fonts**: *Press Start 2P* and *VT323*, SIL Open Font License 1.1 (`assets/fonts/OFL-*.txt`).
+- **Independence**: Casegrid is a free, open-source project and is **not affiliated** with Manuel Garand or Studios Digivoid Inc.
+- **Trademark**: "Murdoku" is a registered trademark of Studios Digivoid Inc. (EU 019308162, UK UK00004336152, Canada TMA1459099). It appears here only as a descriptive reference to the genre and the [official game](https://murdoku.com/); it is not used as the product name, domain or icon. No official artwork, text or book is included.
+- Details in `NOTICE`. This notice is informational and is not legal advice.

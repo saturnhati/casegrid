@@ -1,6 +1,6 @@
 # Handoff — Casegrid
 
-Data: **1 dic 2026** — punto di ripartenza per la prossima sessione.
+Data: **2 dic 2026** — punto di ripartenza per la prossima sessione.
 
 ## Come avviare
 
@@ -10,7 +10,7 @@ pnpm dev               # server statico zero-dip (scripts/serve.mjs, porta 8000)
 ```
 
 Non aprire `index.html` direttamente (servono HTTP per i moduli ES e il service worker).
-Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `casegrid-v51`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
+Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `casegrid-v61`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
 
 ## Stato attuale (funzionante)
 
@@ -21,7 +21,9 @@ Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `caseg
 - Personaggi (nome/sesso/classe/indizio/colore/lettera automatica), indizi generali (edit) e note (play).
 - Play mode: tap = lettera piccola, long-press = definitiva + X su riga/colonna (e rimozione della lettera dai candidati), tool X, erase, undo, verify.
 - Livello: nome + setting + difficoltà (very easy…expert).
-- Sidebar **4 tab**: Level · Characters · Rooms · Objects. Hover su un personaggio evidenzia la sua lettera nella griglia.
+- Sidebar **4 tab**: Level · Rooms · Objects · Characters. Hover su un personaggio evidenzia la sua lettera nella griglia.
+- **Flusso di creazione guidato** (2 dic): la sidebar parte su Rooms; sopra la griglia compare una barra a 4 step (disegna stanza → aggiungi oggetti → personaggi → indizi), con pulsanti che aprono il tab giusto. Si può chiudere con ✕, torna con New.
+- **Livello di esempio** (2 dic): "Load example" nel primo step o nel tab Level carica *The Manor Case* (9×9, 3 stanze, arredi, 3 sospetti, indizi); undo riporta al livello precedente.
 - **Flooring**: 6 pattern geometrici + 4 texture naturali (grass/asphalt/stone/sand) + acqua (flag calpestabile); color picker + palette.
 - Tema scuro (solo UI; la griglia resta identica). Zoom in edit mode. Stile pixel art (Press Start 2P / VT323 **self-hosted**, OFL).
 - Oggetti multi-cella a footprint fisso: letto (2, R+M), telo (2, R+M), auto (2, fisso), bus (3, fisso) — con piazzamento "stamp" e anteprima fantasma.
@@ -34,18 +36,21 @@ Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `caseg
 
 ## Da riprendere (in ordine)
 
-1. **Deploy statico** — decisione rimandata: GitHub Pages / Netlify / sottodominio. Nessuna configurazione presente.
-2. **Media portfolio** dopo il commit: `CAPTURE_ONLY=casegrid node capture/capture.mjs` + `optimize.mjs casegrid`; aggiungere URL demo in `myprojects/projects.js` quando esiste il deploy.
-3. **Autotile table** — **congelato**: la rug è completa (7 tile), il tavolo usa un PNG singolo.
-4. **Asset mancanti**: house, box, lion, weapon_rack, cash_register, trash_can, debris, gift_box, locker, punching_bag, gas_pump, catapult, vase, pumpkin, cow, bear, pig.
-5. **Opacità calpestabili**: se il problema torna, proporre un valore intermedio (es. 0.8) invece di 0.55/1.
-6. ~~**Rinomina repo GitHub** `murdoku-studio` → `casegrid`~~ ✅ (repo: `saturnhati/casegrid`; remote locale aggiornato; cartella locale resta `murdoku`). Resta da aggiornare la voce in `myprojects/projects.js`.
+1. ~~**Deploy statico**~~ ✅ live su **https://casegrid.saturnhati.com** (Caddy/VPS, `/var/www/casegrid`); repo `saturnhati/casegrid`.
+2. ~~**Media portfolio**~~ ✅ rigenerati il 2 dic dall'esempio (cover + 3 shot + video) e ottimizzati in `myprojects/assets/casegrid/`.
+3. **Rifiniture UI rimandate** (vedi `PROJECTS-REVIEW.md`): leggibilità font, palette temi, toolbar su mobile.
+4. **README inglese** — `README.md` EN + `README.it.md` IT (convenzione del 2 dic); la versione IT attuale è la base.
+5. **Autotile table** — **congelato**: la rug è completa (7 tile), il tavolo usa un PNG singolo.
+6. **Asset**: tutti i 38 oggetti hanno un PNG (`assets/asset-manifest.json`); nessuna emoji.
+7. **Opacità calpestabili**: se il problema torna, proporre un valore intermedio (es. 0.8) invece di 0.55/1.
 
 ## Dove cercare
 
 - `src/js/defaults/_defaults.js` — oggetti, pattern flooring, palette, difficoltà.
 - `src/js/state/` — modello dati, undo, azioni (paint/stamp/flooring/verify), diviso per dominio.
 - `src/js/render/` — griglia, sidebar, tab, popover, ghost, autotile-shape, flooring CSS.
+- `src/js/render/_hint.js` — barra guidata dei 4 step di creazione.
+- `src/js/defaults/_example.js` — livello demo "The Manor Case".
 - `scripts/generate-assets.mjs` — generatore PNG procedurale (zero dipendenze).
 - `src/js/edit/` / `src/js/play/` — interazioni pointer.
 - `src/js/io/` — export/import JSON (normalizzazione campi).
