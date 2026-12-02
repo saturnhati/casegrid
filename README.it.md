@@ -24,12 +24,12 @@ All'avvio la sidebar mostra **Rooms** e sopra la griglia compare una guida in 4 
 3. **Add the suspects** — apre il tab Characters.
 4. **Write the case** — porta agli indizi generali.
 
-La guida si chiude con ✕ e torna quando crei un nuovo livello. Il pulsante **Load example** (nel primo step o nel tab Level) carica *The Manor Case*: 9×9, tre stanze, arredi, tre sospetti e indizi. Undo riporta al livello precedente.
+La guida si chiude con ✕ e torna quando crei un nuovo livello. Il pulsante **Load example** (nel primo step o nel tab Level) carica *The Manor Case*: un 6×6 giocabile, due stanze, cinque sospetti più la vittima **V**, due personaggi già piazzati e gli indizi. Piazza tutti e premi **Verify**: segnala i conflitti o quando il caso è risolto. Undo riporta al livello precedente.
 
 ## Offline e font
 
 - `sw.js` fa **cache-first** e precarica tutti gli asset elencati in `ASSETS` (incluso `src/js/render/_tint.js` e i font).
-- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v67`) e ricaricare con Cmd+Shift+R.
+- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v68`) e ricaricare con Cmd+Shift+R.
 - I font *Press Start 2P* e *VT323* sono **self-hosted** in `assets/fonts/` (subset latin, woff2, licenza OFL in `assets/fonts/OFL-*.txt`): nessuna richiesta a Google Fonts, l'app è identica offline.
 
 ## Architettura

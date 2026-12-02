@@ -382,14 +382,24 @@ function bindUI() {
   $('btn-undo').addEventListener('click', () => { if (undo()) { setConflicts(null); renderAll(); } });
   $('btn-verify').addEventListener('click', () => {
     const conflicts = verify();
-    if (conflicts.length === 0) { setConflicts(null); renderAll(); toast('No conflicts found ✓'); }
-    else {
-      const keys = new Set();
-      for (const cf of conflicts) for (const k of cf.cells) keys.add(k);
-      setConflicts(keys);
+    if (conflicts.length === 0) {
+      setConflicts(null);
       renderAll();
-      toast(`${conflicts.length} conflict${conflicts.length > 1 ? 's' : ''} found`);
+      const placed = Object.values(store.doc.play.definitive);
+      const characters = store.doc.characters;
+      const missing = characters.filter((ch) => !placed.includes(ch.letter));
+      if (missing.length === 0 && placed.length === characters.length) {
+        toast('Case solved — everyone is in place.');
+      } else {
+        toast(`No conflicts. ${missing.length} character${missing.length === 1 ? '' : 's'} still to place.`);
+      }
+      return;
     }
+    const keys = new Set();
+    for (const cf of conflicts) for (const k of cf.cells) keys.add(k);
+    setConflicts(keys);
+    renderAll();
+    toast(`${conflicts.length} conflict${conflicts.length > 1 ? 's' : ''} found`);
   });
 
   $('file-input').addEventListener('change', async (e) => {

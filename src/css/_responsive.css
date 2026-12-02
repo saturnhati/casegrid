@@ -108,6 +108,7 @@
   }
   .toolbar::-webkit-scrollbar { display: none; }
   .tool-group { flex-wrap: nowrap; flex: 0 0 auto; }
+  .tool-group.zoom { margin-left: 0; }
   .tool-btn { flex: 0 0 auto; padding: 6px 10px; font-size: 16px; }
   .tool-name { max-width: 110px; }
   .tool-hint { display: none; }

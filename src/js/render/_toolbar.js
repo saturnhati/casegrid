@@ -45,7 +45,6 @@ export function renderToolbar() {
         ${toolBtn('door', '⊞ Door', t.type === 'door', 'Door: click a cell edge to add or remove a door')}
       </div>
       ${rotControls ? `${toolSep()}<div class="tool-group">${rotControls}</div>` : ''}
-      ${toolSep()}
       <div class="tool-group zoom">
         <button class="tool-btn" data-action="zoom-out" title="Zoom out">−</button>
         <span class="zoom-label">${Math.round((store.zoom || 1) * 100)}%</span>

@@ -12,13 +12,14 @@ function classIcon(cls) {
 function charItem(ch, editable, medieval) {
   const genderIcon = ch.gender === 'male' ? '♂' : '♀';
   const clsBadge = medieval ? ` · ${classIcon(ch.class)}` : '';
+  const victimTag = ch.victim ? ' <span class="victim-tag">victim</span>' : '';
   if (!editable) {
     const active = store.activeCharacterId === ch.id ? ' active' : '';
     return `<li class="char-item selectable${active}" data-action="select-character" data-id="${ch.id}">
       <span class="dot" style="background:${ch.color}"></span>
       <span class="badge" style="color:${ch.color}">${ch.letter}</span>
       <span class="char-main">
-        <span class="char-name">${esc(ch.name)} <small>${genderIcon}${clsBadge}</small></span>
+        <span class="char-name">${esc(ch.name)} <small>${genderIcon}${clsBadge}</small>${victimTag}</span>
         ${ch.clue ? `<span class="char-clue-text">${esc(ch.clue)}</span>` : ''}
       </span>
     </li>`;
@@ -26,7 +27,7 @@ function charItem(ch, editable, medieval) {
   return `<li class="char-item">
     <span class="dot" style="background:${ch.color}"></span>
     <span class="badge" style="color:${ch.color}">${ch.letter}</span>
-    <span class="char-name">${esc(ch.name)} <small>${genderIcon}${clsBadge}</small></span>
+    <span class="char-name">${esc(ch.name)} <small>${genderIcon}${clsBadge}</small>${victimTag}</span>
     <span class="char-actions">
       <button data-action="edit-character" data-id="${ch.id}">✎</button>
       <button data-action="delete-character" data-id="${ch.id}">✕</button>

@@ -24,12 +24,12 @@ On first load the sidebar opens on **Rooms** and a four-step guide appears above
 3. **Add the suspects** — opens the Characters tab.
 4. **Write the case** — takes you to the general clues.
 
-The guide can be dismissed with ✕ and comes back when you create a new level. **Load example** (in the first step or in the Level tab) loads *The Manor Case*: 9×9, three rooms, furniture, three suspects and clues. Undo takes you back to the previous level.
+The guide can be dismissed with ✕ and comes back when you create a new level. **Load example** (in the first step or in the Level tab) loads *The Manor Case*: a playable 6×6, two rooms, five suspects plus the victim **V**, two starting placements and clues. Place everyone, then press **Verify**: it reports conflicts or when the case is solved. Undo takes you back to the previous level.
 
 ## Offline and fonts
 
 - `sw.js` is **cache-first** and precaches every asset listed in `ASSETS` (including `src/js/render/_tint.js` and the fonts).
-- After any JS/CSS/asset change, **bump `CACHE`** (currently `casegrid-v67`) and reload with Cmd+Shift+R.
+- After any JS/CSS/asset change, **bump `CACHE`** (currently `casegrid-v68`) and reload with Cmd+Shift+R.
 - *Press Start 2P* and *VT323* are **self-hosted** in `assets/fonts/` (Latin subset, woff2, OFL license in `assets/fonts/OFL-*.txt`): no Google Fonts request, the app looks the same offline.
 
 ## Architecture
