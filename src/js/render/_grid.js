@@ -3,12 +3,6 @@ import { objectById, FLOOR_PATTERNS } from '../defaults/index.js';
 import { shade } from './_util.js';
 import { tintFilter, DROP_SHADOW } from './_tint.js';
 
-let conflictKeys = new Set();
-
-export function setConflicts(keys) {
-  conflictKeys = keys ? new Set(keys) : new Set();
-}
-
 function letterColorMap(doc) {
   const m = {};
   for (const ch of doc.characters) m[ch.letter] = ch.color;
@@ -87,7 +81,6 @@ function cellHTML(r, c, s) {
   const roomId = s.idx[k];
   const room = s.roomMap[roomId];
   const b = borders(s, r, c);
-  const conflict = conflictKeys.has(k) ? ' conflict' : '';
   const floor = s.flooring[k];
   let bgStyle = '';
   let floorCls = '';
@@ -151,7 +144,7 @@ function cellHTML(r, c, s) {
     }
   }
   const dim = store.mode === 'play' ? '<div class="bg-dim"></div>' : '';
-  return `<div class="cell${floorCls}${conflict}" data-r="${r}" data-c="${c}" style="${bgStyle}border-top:${b.top};border-left:${b.left};border-right:${b.right};border-bottom:${b.bottom};--rug-filter:${rugFilter}">${floorLayer}${rugLayer}${content}${dim}</div>`;
+  return `<div class="cell${floorCls}" data-r="${r}" data-c="${c}" style="${bgStyle}border-top:${b.top};border-left:${b.left};border-right:${b.right};border-bottom:${b.bottom};--rug-filter:${rugFilter}">${floorLayer}${rugLayer}${content}${dim}</div>`;
 }
 
 function variantOf(o, id) {

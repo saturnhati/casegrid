@@ -14,14 +14,6 @@
 .grid.drawing .cell { touch-action: none; }
 .cell > * { pointer-events: none; }
 .cell.void { background: repeating-linear-gradient(45deg, var(--void-a), var(--void-a) 4px, var(--void-b) 4px, var(--void-b) 8px); }
-.cell.conflict::after {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  border: 3px solid var(--danger);
-  border-radius: 3px;
-  pointer-events: none;
-}
 
 .bg-dim {
   position: absolute;

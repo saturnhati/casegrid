@@ -10,22 +10,22 @@ pnpm dev               # server statico zero-dip (scripts/serve.mjs, porta 8000)
 ```
 
 Non aprire `index.html` direttamente (servono HTTP per i moduli ES e il service worker).
-Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `casegrid-v71`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
+Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `casegrid-v72`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
 
 ## Stato attuale (funzionante)
 
 - PWA vanilla JS, nessun backend/DB, export/import JSON (nome file = nome livello).
 - Griglia custom + bordi irregolari (void), stanze separate dalla griglia, Paint (stanza/pavimento) + Wand (flood-fill), finestre e porte sui muri.
 - **38 oggetti** (lista in `src/js/defaults/_defaults.js`): calpestabili/non, multi-cella; **tutti e 38 con asset PNG generato**; nessuna emoji.
-- **Setting** classic / **medieval**: stanze nobili (flag per stanza), classi personaggio Noble/Villager/Knight con vincoli applicati in Play e in Verify.
+- **Setting** classic / **medieval**: stanze nobili (flag per stanza), classi personaggio Noble/Villager/Knight con vincoli applicati in Play.
 - Personaggi (nome/sesso/classe/indizio/colore/lettera automatica), indizi generali (edit) e note (play).
-- Play mode: tap = lettera piccola, long-press = definitiva + X su riga/colonna (e rimozione della lettera dai candidati), tool X, erase, undo, verify.
+- Play mode: tap = lettera piccola, long-press = definitiva + X su riga/colonna (e rimozione della lettera dai candidati), tool X, erase, undo.
 - Livello: nome + setting + difficoltà (very easy…expert).
 - Sidebar **4 tab**: Level · Rooms · Objects · Characters. Hover su un personaggio evidenzia la sua lettera nella griglia.
 - **Flusso di creazione guidato** (2 dic): la sidebar parte su **Level**; sopra la griglia compare una barra a 4 step (disegna stanza → aggiungi oggetti → personaggi → indizi), con pulsanti che aprono il tab giusto. Si può chiudere con ✕, torna con New.
 - **Tool**: Pan (trascina per spostare la griglia quando è zoomata), Paint (dipinge la stanza o il pavimento scelto nella sidebar), Wand, Grid, Void, Window, Door. Room e Floor non sono più due pulsanti separati.
 - **Leggibilità griglia**: nomi stanza come tag in alto a sinistra (VT323 bold, bordo, max larghezza della stanza); X dei candidati nere e spesse (6% della cella).
-- **Livello di esempio** (2 dic): "Load example" nel primo step o nel tab Level carica *The Manor Case*, un 6×6 giocabile con 2 stanze, sospetti A–E + vittima V, due lettere già piazzate e indizi; Verify dice quando il caso è risolto. Undo riporta al livello precedente.
+- **Livello di esempio** (2 dic): "Load example" nel primo step o nel tab Level carica *The Manor Case*, un 6×6 giocabile con 2 stanze, sospetti A–E + vittima V, due lettere già piazzate e indizi; il caso è completo quando ogni riga/colonna ha un personaggio. Undo riporta al livello precedente.
 - **Flooring**: 6 pattern geometrici + 4 texture naturali (grass/asphalt/stone/sand) + acqua (flag calpestabile); color picker + palette.
 - Tema chiaro/scuro (solo UI; la griglia resta identica). Default: **segue il sistema** (`prefers-color-scheme`), con override Light/Dark dal toggle o dal tab Level. Zoom in edit mode. Stile pixel art (Press Start 2P solo brand / VT323 **self-hosted**, OFL).
 - Oggetti multi-cella a footprint fisso: letto (2, R+M), telo (2, R+M), auto (2, fisso), bus (3, fisso) — con piazzamento "stamp" e anteprima fantasma.
@@ -51,7 +51,7 @@ Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `caseg
 ## Dove cercare
 
 - `src/js/defaults/_defaults.js` — oggetti, pattern flooring, palette, difficoltà.
-- `src/js/state/` — modello dati, undo, azioni (paint/stamp/flooring/verify), diviso per dominio.
+- `src/js/state/` — modello dati, undo, azioni (paint/stamp/flooring/play), diviso per dominio.
 - `src/js/render/` — griglia, sidebar, tab, popover, ghost, autotile-shape, flooring CSS.
 - `src/js/render/_hint.js` — barra guidata dei 4 step di creazione.
 - `src/js/defaults/_example.js` — livello demo "The Manor Case".

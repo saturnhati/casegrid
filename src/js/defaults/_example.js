@@ -105,7 +105,7 @@ export function createExampleLevel() {
       'The Lounge is the top four rows; the Study is the bottom two.',
       'The killer is the suspect alone with the victim in the Study.'
     ].join('\n'),
-    notes: 'A small playable case: Anna and the victim are already placed. Use the clues to place Bruno, Carla, Dario and Elena, then press Verify.',
+    notes: 'A small playable case: Anna and the victim are already placed. Use the clues to place Bruno, Carla, Dario and Elena.',
     play: { pencils: {}, definitive: { '0,2': 'A', '5,3': 'V' }, marks: {} }
   };
 }

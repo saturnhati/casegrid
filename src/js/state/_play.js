@@ -1,4 +1,4 @@
-import { store, key, parseKey, characterById, pushHistory, isVoidCell } from './_store.js';
+import { store, key, characterById, pushHistory, isVoidCell } from './_store.js';
 import { isOccupiable } from './_objects.js';
 import { isNobleCell } from './_rooms.js';
 
@@ -74,40 +74,4 @@ export function eraseCell(r, c) {
   delete doc.play.definitive[k];
   delete doc.play.marks[k];
   delete doc.play.pencils[k];
-}
-
-export function verify() {
-  const doc = store.doc;
-  const def = doc.play.definitive;
-  const conflicts = [];
-  const { rows, cols } = doc.grid;
-
-  const checkLine = (cells, label) => {
-    const seen = {};
-    for (const k of cells) {
-      const letter = def[k];
-      if (!letter) continue;
-      if (seen[letter]) conflicts.push({ cells: [seen[letter], k], letter, label });
-      else seen[letter] = k;
-    }
-  };
-
-  for (let r = 0; r < rows; r++) { const cells = []; for (let c = 0; c < cols; c++) cells.push(key(r, c)); checkLine(cells, `Row ${r + 1}`); }
-  for (let c = 0; c < cols; c++) { const cells = []; for (let r = 0; r < rows; r++) cells.push(key(r, c)); checkLine(cells, `Column ${c + 1}`); }
-
-  if (doc.setting === 'medieval') {
-    const letterClass = {};
-    for (const ch of doc.characters) letterClass[ch.letter] = ch.class || 'knight';
-    for (const k of Object.keys(def)) {
-      const letter = def[k];
-      if (!letter) continue;
-      const [r, c] = parseKey(k);
-      const cls = letterClass[letter] || 'knight';
-      const noble = isNobleCell(doc, r, c);
-      if (cls === 'noble' && !noble) conflicts.push({ cells: [k], letter, label: 'Noble must stay in a noble area' });
-      else if (cls === 'villager' && noble) conflicts.push({ cells: [k], letter, label: 'Villager cannot stay in a noble area' });
-    }
-  }
-
-  return conflicts;
 }

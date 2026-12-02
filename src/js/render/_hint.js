@@ -37,7 +37,7 @@ function currentStep() {
     return {
       n: 4,
       title: 'Write the case',
-      text: 'Add the general clues, then verify the level and play it.',
+      text: 'Add the general clues, then play the level.',
       action: 'goto-clues',
       label: 'Write clues'
     };

@@ -24,12 +24,12 @@ On first load the sidebar opens on **Level** and a four-step guide appears above
 3. **Add the suspects** — opens the Characters tab.
 4. **Write the case** — takes you to the general clues.
 
-The guide can be dismissed with ✕ and comes back when you create a new level. **Load example** (in the first step or in the Level tab) loads *The Manor Case*: a playable 6×6, two rooms, five suspects plus the victim **V**, two starting placements and clues. Place everyone, then press **Verify**: it reports conflicts or when the case is solved. Undo takes you back to the previous level.
+The guide can be dismissed with ✕ and comes back when you create a new level. **Load example** (in the first step or in the Level tab) loads *The Manor Case*: a playable 6×6, two rooms, five suspects plus the victim **V**, two starting placements and clues. Place everyone using the clues; the case is complete when each row and column has one character. Undo takes you back to the previous level.
 
 ## Offline and fonts
 
 - `sw.js` is **cache-first** and precaches every asset listed in `ASSETS` (including `src/js/render/_tint.js` and the fonts).
-- After any JS/CSS/asset change, **bump `CACHE`** (currently `casegrid-v71`) and reload with Cmd+Shift+R.
+- After any JS/CSS/asset change, **bump `CACHE`** (currently `casegrid-v72`) and reload with Cmd+Shift+R.
 - *Press Start 2P* and *VT323* are **self-hosted** in `assets/fonts/` (Latin subset, woff2, OFL license in `assets/fonts/OFL-*.txt`): no Google Fonts request, the app looks the same offline.
 
 ## Architecture
@@ -49,17 +49,16 @@ The guide can be dismissed with ✕ and comes back when you create a new level. 
 ## Modes
 
 - **Edit** — build the level: grid, rooms, walls/windows/doors, objects, characters, clues, flooring.
-- **Play** — solve it: place characters (small letter / definitive), X marks, notes, verify.
+- **Play** — solve it: place characters (small letter / definitive), X marks, notes.
 
 ### Setting (Level)
 - **Classic** — base rules.
-- **Medieval** — **noble** rooms (👑 badge in the Rooms tab) and character classes: **Noble** (👑, noble cells only), **Villager** (🧑‍🌾, non-noble cells only), **Knight** (🛡️, no restriction). Constraints apply both while placing in Play and in **Verify**.
+- **Medieval** — **noble** rooms (👑 badge in the Rooms tab) and character classes: **Noble** (👑, noble cells only), **Villager** (🧑‍🌾, non-noble cells only), **Knight** (🛡️, no restriction). Constraints apply while placing in Play.
 
 ### Play mode (rules)
 - Select a character → **tap** places a small letter (candidate).
 - **Long-press** (500 ms) places a circled capital letter (definitive) and adds X marks to its row and column.
 - **X** tool marks cells freely; **Erase** removes marks.
-- **Verify** checks for duplicate characters in rows and columns.
 
 ## Toolbar (edit mode)
 
@@ -77,7 +76,7 @@ Every button has a tooltip; the groups are paint tools, wall markers and zoom.
 | Rotate / Mirror | Appears for rotatable or mirrorable objects (R / M keys). |
 | − / % / + / 1:1 | Zoom out, current zoom, zoom in, reset. |
 
-Header actions: **Edit/Play**, **New**, **Load**, **Save**, **Undo**, **Verify**.
+Header actions: **Edit/Play**, **New**, **Load**, **Save**, **Undo**.
 In Play mode the toolbar becomes **Character**, **Mark** and **Erase**.
 
 ## Sidebar (edit mode) — 4 tabs
@@ -264,7 +263,7 @@ node scripts/generate-assets.mjs --sheet  # add a preview contact sheet
 4. ~~Rug autotile~~ ✅ (7 tiles); `table` autotile frozen.
 5. ~~Color variants (popover)~~ ✅ (armchair, bed, car, plants/trees/bushes, oil stain)
 6. ~~R+M rotation for bed/tarp (and refactor from 4 corners to rotate+mirror)~~ ✅
-7. ~~Medieval setting: noble rooms + character classes with play/verify constraints~~ ✅
+7. ~~Medieval setting: noble rooms + character classes with play constraints~~ ✅
 8. ~~Assets: full procedural PNG set (objects, variants, tiles, flooring)~~ ✅
 9. ~~Public rename to Casegrid + trademark disclaimer~~ ✅
 10. ~~Static deploy~~ ✅ at [casegrid.saturnhati.com](https://casegrid.saturnhati.com).

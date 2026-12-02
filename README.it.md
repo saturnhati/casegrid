@@ -24,12 +24,12 @@ All'avvio la sidebar mostra **Level** e sopra la griglia compare una guida in 4 
 3. **Add the suspects** — apre il tab Characters.
 4. **Write the case** — porta agli indizi generali.
 
-La guida si chiude con ✕ e torna quando crei un nuovo livello. Il pulsante **Load example** (nel primo step o nel tab Level) carica *The Manor Case*: un 6×6 giocabile, due stanze, cinque sospetti più la vittima **V**, due personaggi già piazzati e gli indizi. Piazza tutti e premi **Verify**: segnala i conflitti o quando il caso è risolto. Undo riporta al livello precedente.
+La guida si chiude con ✕ e torna quando crei un nuovo livello. Il pulsante **Load example** (nel primo step o nel tab Level) carica *The Manor Case*: un 6×6 giocabile, due stanze, cinque sospetti più la vittima **V**, due personaggi già piazzati e gli indizi. Piazza tutti seguendo gli indizi; il caso è completo quando ogni riga e ogni colonna ha un personaggio. Undo riporta al livello precedente.
 
 ## Offline e font
 
 - `sw.js` fa **cache-first** e precarica tutti gli asset elencati in `ASSETS` (incluso `src/js/render/_tint.js` e i font).
-- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v71`) e ricaricare con Cmd+Shift+R.
+- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v72`) e ricaricare con Cmd+Shift+R.
 - I font *Press Start 2P* e *VT323* sono **self-hosted** in `assets/fonts/` (subset latin, woff2, licenza OFL in `assets/fonts/OFL-*.txt`): nessuna richiesta a Google Fonts, l'app è identica offline.
 
 ## Architettura
@@ -49,17 +49,16 @@ La guida si chiude con ✕ e torna quando crei un nuovo livello. Il pulsante **L
 ## Modalità
 
 - **Edit** — costruzione: griglia, stanze, muri/finestre/porte, oggetti, personaggi, indizi, flooring.
-- **Play** — gioco: posizionamento personaggi (lettera piccola / definitiva), X, note, verifica.
+- **Play** — gioco: posizionamento personaggi (lettera piccola / definitiva), X, note.
 
 ### Setting (Level)
 - **Classic** — regole base.
-- **Medieval** — stanze **nobili** (badge 👑 in tab Rooms) e classi personaggio: **Noble** (👑, solo celle nobili), **Villager** (🧑‍🌾, solo celle non nobili), **Knight** (🛡️, nessun vincolo). I vincoli sono applicati sia nel piazzamento in Play sia in **Verify**.
+- **Medieval** — stanze **nobili** (badge 👑 in tab Rooms) e classi personaggio: **Noble** (👑, solo celle nobili), **Villager** (🧑‍🌾, solo celle non nobili), **Knight** (🛡️, nessun vincolo). I vincoli sono applicati nel piazzamento in Play.
 
 ### Play mode (regole)
 - Seleziona un personaggio → **tap** = lettera piccola (candidato).
 - **Long-press** (500 ms) = lettera grande cerchiata (definitivo) + X automatiche su riga e colonna.
 - Tool **X** = marca liberamente le celle; tool **Erase** = rimuove i segni.
-- **Verify** = controlla duplicati di personaggi su righe/colonne.
 
 ## Toolbar (modalità edit)
 
@@ -77,7 +76,7 @@ Ogni pulsante ha un tooltip; i gruppi sono tool di pittura, marker dei muri e zo
 | Rotate / Mirror | Compare per gli oggetti rotabili o specchiabili (tasti R / M). |
 | − / % / + / 1:1 | Zoom out, zoom attuale, zoom in, reset. |
 
-Azioni nell'header: **Edit/Play**, **New**, **Load**, **Save**, **Undo**, **Verify**.
+Azioni nell'header: **Edit/Play**, **New**, **Load**, **Save**, **Undo**.
 In Play la toolbar diventa **Character**, **Mark**, **Erase**.
 
 ## Sidebar (edit mode) — 4 tab
@@ -264,7 +263,7 @@ node scripts/generate-assets.mjs --sheet  # aggiunge un contact sheet di antepri
 4. ~~Autotile rug~~ ✅ (7 tile); autotile `table` congelato.
 5. ~~Varianti colore (popover)~~ ✅ (poltrona, letto, auto, piante/alberi/cespugli, chiazza d'olio)
 6. ~~Rotazione R+M per letto/telo (e refactor da 4 angoli a rotate+mirror)~~ ✅
-7. ~~Setting medieval: stanze nobili + classi personaggio con vincoli in play/verify~~ ✅
+7. ~~Setting medieval: stanze nobili + classi personaggio con vincoli in play~~ ✅
 8. ~~Asset: set completo PNG procedurale (oggetti, varianti, tile, flooring)~~ ✅
 9. ~~Rinomina pubblica in Casegrid + disclaimer marchio~~ ✅
 10. ~~Deploy statico~~ ✅ su [casegrid.saturnhati.com](https://casegrid.saturnhati.com).

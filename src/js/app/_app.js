@@ -1,5 +1,5 @@
-import { store, setMode, setTool, newLevel, undo, addRoom, renameRoom, deleteRoom, selectCharacter, addCharacter, updateCharacter, deleteCharacter, setClues, setNotes, resizeGrid, verify, ensureSelectedRoom, rotateCW, mirror, toggleMirrored, renameLevel, toggleRoomNoble } from '../state/index.js';
-import { renderAll, renderGrid, renderSidebar, renderToolbar, renderHint, setConflicts, updateTopbar, tintFilter, rgbCss } from '../render/index.js';
+import { store, setMode, setTool, newLevel, undo, addRoom, renameRoom, deleteRoom, selectCharacter, addCharacter, updateCharacter, deleteCharacter, setClues, setNotes, resizeGrid, ensureSelectedRoom, rotateCW, mirror, toggleMirrored, renameLevel, toggleRoomNoble } from '../state/index.js';
+import { renderAll, renderGrid, renderSidebar, renderToolbar, renderHint, updateTopbar, tintFilter, rgbCss } from '../render/index.js';
 import * as edit from '../edit/index.js';
 import * as play from '../play/index.js';
 import { saveToFile, loadFromFile, loadExampleDoc } from '../io/index.js';
@@ -18,7 +18,6 @@ function toast(msg) {
 }
 
 function refresh() {
-  setConflicts(null);
   renderAll();
 }
 
@@ -336,7 +335,6 @@ function onPointerDown(e) {
     if (store.mode === 'edit') edit.handlePointerDown(e);
     else play.handlePointerDown(e);
     if (isStampActive()) store.preview = null;
-    setConflicts(null);
     renderGrid();
     updateTopbar();
     store.dragging = store.mode === 'edit';
@@ -386,28 +384,7 @@ function bindUI() {
   $('btn-new').addEventListener('click', openNewModal);
   $('btn-save').addEventListener('click', () => { saveToFile(); toast('Saved JSON file.'); });
   $('btn-load').addEventListener('click', () => $('file-input').click());
-  $('btn-undo').addEventListener('click', () => { if (undo()) { setConflicts(null); renderAll(); } });
-  $('btn-verify').addEventListener('click', () => {
-    const conflicts = verify();
-    if (conflicts.length === 0) {
-      setConflicts(null);
-      renderAll();
-      const placed = Object.values(store.doc.play.definitive);
-      const characters = store.doc.characters;
-      const missing = characters.filter((ch) => !placed.includes(ch.letter));
-      if (missing.length === 0 && placed.length === characters.length) {
-        toast('Case solved — everyone is in place.');
-      } else {
-        toast(`No conflicts. ${missing.length} character${missing.length === 1 ? '' : 's'} still to place.`);
-      }
-      return;
-    }
-    const keys = new Set();
-    for (const cf of conflicts) for (const k of cf.cells) keys.add(k);
-    setConflicts(keys);
-    renderAll();
-    toast(`${conflicts.length} conflict${conflicts.length > 1 ? 's' : ''} found`);
-  });
+  $('btn-undo').addEventListener('click', () => { if (undo()) { renderAll(); } });
 
   $('file-input').addEventListener('change', async (e) => {
     const file = e.target.files[0];
