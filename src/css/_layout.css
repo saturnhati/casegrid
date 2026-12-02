@@ -36,7 +36,7 @@
   font-size: 13px;
   font-family: var(--font-pixel);
 }
-.mode-btn.active { background: var(--accent); color: #fff; }
+.mode-btn.active { background: var(--accent); color: var(--on-accent); }
 
 .head-actions { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
 

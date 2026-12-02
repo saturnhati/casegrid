@@ -25,7 +25,7 @@
 }
 .btn:hover { background: var(--btn-hover); }
 .btn:active { background: var(--btn-active); transform: translateY(1px); box-shadow: none; }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 
 .topbar .btn {
@@ -55,7 +55,7 @@
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 .tab:hover { color: var(--text); background: var(--accent-soft); }
-.tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tab.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
 .field-label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; font-weight: 600; }
 .grid-size-row { display: flex; align-items: center; gap: 6px; }
@@ -97,7 +97,7 @@
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 .char-form button:hover { background: var(--btn-hover); }
-.char-form button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.char-form button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .char-form button.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 
 .side-section textarea {
@@ -149,7 +149,7 @@
 }
 .tool-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
 .tool-btn:active { transform: translateY(1px); box-shadow: none; }
-.tool-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tool-btn.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .tool-btn.active:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .grid-size label { font-size: 12px; color: var(--muted); }
 .grid-size input { width: 48px; padding: 5px; border: 1px solid var(--border); border-radius: 5px; font-size: 13px; background: var(--input-bg); color: var(--text); }

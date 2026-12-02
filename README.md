@@ -29,7 +29,7 @@ The guide can be dismissed with ✕ and comes back when you create a new level. 
 ## Offline and fonts
 
 - `sw.js` is **cache-first** and precaches every asset listed in `ASSETS` (including `src/js/render/_tint.js` and the fonts).
-- After any JS/CSS/asset change, **bump `CACHE`** (currently `casegrid-v62`) and reload with Cmd+Shift+R.
+- After any JS/CSS/asset change, **bump `CACHE`** (currently `casegrid-v63`) and reload with Cmd+Shift+R.
 - *Press Start 2P* and *VT323* are **self-hosted** in `assets/fonts/` (Latin subset, woff2, OFL license in `assets/fonts/OFL-*.txt`): no Google Fonts request, the app looks the same offline.
 
 ## Architecture
