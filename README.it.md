@@ -19,7 +19,7 @@ pnpm dev              # server statico zero-dip (scripts/serve.mjs, porta 8000)
 
 All'avvio la sidebar mostra **Level** e sopra la griglia compare una guida in 4 step:
 
-1. **Draw your first room** — scegli il tool Room e trascina sulla griglia.
+1. **Draw your first room** — premi Start drawing (o usa Paint con una stanza selezionata) e trascina sulla griglia.
 2. **Add some furniture** — apre il tab Objects.
 3. **Add the suspects** — apre il tab Characters.
 4. **Write the case** — porta agli indizi generali.
@@ -29,7 +29,7 @@ La guida si chiude con ✕ e torna quando crei un nuovo livello. Il pulsante **L
 ## Offline e font
 
 - `sw.js` fa **cache-first** e precarica tutti gli asset elencati in `ASSETS` (incluso `src/js/render/_tint.js` e i font).
-- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v70`) e ricaricare con Cmd+Shift+R.
+- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v71`) e ricaricare con Cmd+Shift+R.
 - I font *Press Start 2P* e *VT323* sono **self-hosted** in `assets/fonts/` (subset latin, woff2, licenza OFL in `assets/fonts/OFL-*.txt`): nessuna richiesta a Google Fonts, l'app è identica offline.
 
 ## Architettura

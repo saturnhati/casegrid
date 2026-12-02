@@ -10,12 +10,12 @@ pnpm dev               # server statico zero-dip (scripts/serve.mjs, porta 8000)
 ```
 
 Non aprire `index.html` direttamente (servono HTTP per i moduli ES e il service worker).
-Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `casegrid-v70`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
+Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `casegrid-v71`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
 
 ## Stato attuale (funzionante)
 
 - PWA vanilla JS, nessun backend/DB, export/import JSON (nome file = nome livello).
-- Griglia custom + bordi irregolari (void), stanze separate dalla griglia, tool Room/Wand (flood-fill), finestre e porte sui muri.
+- Griglia custom + bordi irregolari (void), stanze separate dalla griglia, Paint (stanza/pavimento) + Wand (flood-fill), finestre e porte sui muri.
 - **38 oggetti** (lista in `src/js/defaults/_defaults.js`): calpestabili/non, multi-cella; **tutti e 38 con asset PNG generato**; nessuna emoji.
 - **Setting** classic / **medieval**: stanze nobili (flag per stanza), classi personaggio Noble/Villager/Knight con vincoli applicati in Play e in Verify.
 - Personaggi (nome/sesso/classe/indizio/colore/lettera automatica), indizi generali (edit) e note (play).

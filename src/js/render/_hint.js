@@ -7,7 +7,7 @@ function currentStep() {
     return {
       n: 1,
       title: 'Draw your first room',
-      text: 'Pick the Room tool, then drag on the grid to outline a room.',
+      text: 'Press Start drawing, then drag on the grid to outline a room.',
       action: 'start-room',
       label: 'Start drawing'
     };
