@@ -56,9 +56,10 @@ export const store = {
   mirrored: false,
   preview: null,
   zoom: 1,
-  sidebarTab: 'rooms',
+  sidebarTab: 'level',
   hintDismissed: false,
   themeMode: 'system',
+  paintMode: 'room',
   floorType: 'planks',
   floorColor: '#cbb8a6',
   waterWalkable: false,
@@ -110,8 +111,9 @@ export function newLevel(rows, cols, name) {
   store.doc = createDocument(rows, cols, name);
   store.selectedRoomId = store.doc.rooms[0] ? store.doc.rooms[0].id : null;
   store.activeCharacterId = null;
-  store.sidebarTab = 'rooms';
+  store.sidebarTab = 'level';
   store.hintDismissed = false;
+  store.paintMode = 'room';
 }
 
 export function renameLevel(name) { store.doc.name = name; }

@@ -17,7 +17,7 @@ It is a PWA: you can install it on iPad/iPhone ("Add to Home Screen"). Do not op
 
 ## Creation flow
 
-On first load the sidebar opens on **Rooms** and a four-step guide appears above the grid:
+On first load the sidebar opens on **Level** and a four-step guide appears above the grid:
 
 1. **Draw your first room** — pick the Room tool and drag on the grid.
 2. **Add some furniture** — opens the Objects tab.
@@ -29,7 +29,7 @@ The guide can be dismissed with ✕ and comes back when you create a new level. 
 ## Offline and fonts
 
 - `sw.js` is **cache-first** and precaches every asset listed in `ASSETS` (including `src/js/render/_tint.js` and the fonts).
-- After any JS/CSS/asset change, **bump `CACHE`** (currently `casegrid-v68`) and reload with Cmd+Shift+R.
+- After any JS/CSS/asset change, **bump `CACHE`** (currently `casegrid-v69`) and reload with Cmd+Shift+R.
 - *Press Start 2P* and *VT323* are **self-hosted** in `assets/fonts/` (Latin subset, woff2, OFL license in `assets/fonts/OFL-*.txt`): no Google Fonts request, the app looks the same offline.
 
 ## Architecture
@@ -67,12 +67,11 @@ Every button has a tooltip; the groups are paint tools, wall markers and zoom.
 
 | Tool | What it does |
 |---|---|
-| Select | Stops painting; use it to pan or inspect the grid. |
+| Pan | Stops painting; use it to move the grid without editing (also the safe mode on touch). |
 | Grid | Restores plain cells, clearing room and void. |
 | Void | Carves a hole; removes room, objects, floors and marks. |
-| Room | Paints cells into the selected room (the label shows its name). |
+| Paint | Paints the selected room or floor, depending on what you picked in the sidebar. The label shows the current target. |
 | Wand | Fills a connected area into the selected room. |
-| Floor | Paints the floor pattern and color chosen in Rooms. |
 | Window | Click a cell edge to add or remove a window. |
 | Door | Click a cell edge to add or remove a door. |
 | Rotate / Mirror | Appears for rotatable or mirrorable objects (R / M keys). |
@@ -240,7 +239,8 @@ node scripts/generate-assets.mjs --sheet  # add a preview contact sheet
 - Difficulty: very easy / easy / medium / hard / expert.
 - Multi-cell objects: rug and table = autotile; bed/tarp = rotatable (R+M); car/bus = fixed horizontal.
 - Water = single tile with a walkable yes/no flag.
-- Edit sidebar: 4 tabs (Level · Rooms · Objects · Characters).
+- Edit sidebar: 4 tabs (Level · Rooms · Objects · Characters); it opens on Level.
+- Toolbar: Pan (move without editing) and Paint (the selected room or floor) plus Grid, Void, Wand, Window and Door.
 - Guided four-step creation flow + *The Manor Case* demo level.
 - "Chair" → **"Armchair"** (UI label); the id stays `chair` and `objectById` accepts the legacy `chair`/`Chair` aliases.
 - **Classic / medieval** setting with noble rooms and character classes (noble/villager/knight).

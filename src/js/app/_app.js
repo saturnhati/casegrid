@@ -173,16 +173,20 @@ function onClick(e) {
   switch (action) {
     case 'tool': {
       const tool = el.dataset.tool;
-      if (tool === 'room') {
+      if (tool === 'paint') {
+        if (store.paintMode === 'floor') setTool({ type: 'floor', objectType: null });
+        else { ensureSelectedRoom(); setTool({ type: 'room', objectType: null }); }
+      } else if (tool === 'room') {
+        store.paintMode = 'room';
         ensureSelectedRoom();
         setTool({ type: 'room', objectType: null });
       } else if (tool === 'select') setTool({ type: 'select', objectType: null });
       else if (tool === 'grid') setTool({ type: 'grid', objectType: null });
       else if (tool === 'void') setTool({ type: 'void', objectType: null });
-      else if (tool === 'wand') { ensureSelectedRoom(); setTool({ type: 'wand', objectType: null }); }
+      else if (tool === 'wand') { store.paintMode = 'room'; ensureSelectedRoom(); setTool({ type: 'wand', objectType: null }); }
       else if (tool === 'window') setTool({ type: 'window', objectType: null });
       else if (tool === 'door') setTool({ type: 'door', objectType: null });
-      else if (tool === 'floor') setTool({ type: 'floor', objectType: null });
+      else if (tool === 'floor') { store.paintMode = 'floor'; setTool({ type: 'floor', objectType: null }); }
       else if (tool === 'character') setTool({ type: 'character', objectType: null });
       else if (tool === 'mark') setTool({ type: 'mark', objectType: null });
       else if (tool === 'erase') setTool({ type: 'erase', objectType: null });
@@ -219,10 +223,10 @@ function onClick(e) {
       break;
     }
     case 'eraser': setTool({ type: 'object', objectType: null }); refresh(); break;
-    case 'floor-pattern': store.floorType = el.dataset.type; if (el.dataset.color) store.floorColor = el.dataset.color; setTool({ type: 'floor', objectType: null }); refresh(); break;
-    case 'floor-color': store.floorColor = el.dataset.color; setTool({ type: 'floor', objectType: null }); refresh(); break;
-    case 'floor-water': store.floorType = 'water'; setTool({ type: 'floor', objectType: null }); refresh(); break;
-    case 'floor-eraser': store.floorType = null; setTool({ type: 'floor', objectType: null }); refresh(); break;
+    case 'floor-pattern': store.paintMode = 'floor'; store.floorType = el.dataset.type; if (el.dataset.color) store.floorColor = el.dataset.color; setTool({ type: 'floor', objectType: null }); refresh(); break;
+    case 'floor-color': store.paintMode = 'floor'; store.floorColor = el.dataset.color; setTool({ type: 'floor', objectType: null }); refresh(); break;
+    case 'floor-water': store.paintMode = 'floor'; store.floorType = 'water'; setTool({ type: 'floor', objectType: null }); refresh(); break;
+    case 'floor-eraser': store.paintMode = 'floor'; store.floorType = null; setTool({ type: 'floor', objectType: null }); refresh(); break;
     case 'rotate': rotateCW(); refresh(); break;
     case 'mirror': {
       const mo = objectById(store.tool.objectType);
@@ -236,11 +240,12 @@ function onClick(e) {
     case 'zoom-reset': store.zoom = 1; refresh(); break;
     case 'select-room': {
       store.selectedRoomId = id;
+      store.paintMode = 'room';
       setTool({ type: 'room', objectType: null });
       refresh();
       break;
     }
-    case 'add-room': addRoom(); setTool({ type: 'room', objectType: null }); refresh(); break;
+    case 'add-room': store.paintMode = 'room'; addRoom(); setTool({ type: 'room', objectType: null }); refresh(); break;
     case 'delete-room': deleteRoom(id); refresh(); break;
     case 'toggle-noble': toggleRoomNoble(id); refresh(); break;
     case 'edit-character': startEditCharacter(id); break;
@@ -250,6 +255,7 @@ function onClick(e) {
     case 'tab': store.sidebarTab = el.dataset.tab; renderSidebar(); break;
     case 'close-sidebar': closeSidebar(); break;
     case 'start-room':
+      store.paintMode = 'room';
       ensureSelectedRoom();
       setTool({ type: 'room', objectType: null });
       store.sidebarTab = 'rooms';

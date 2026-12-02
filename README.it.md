@@ -17,7 +17,7 @@ pnpm dev              # server statico zero-dip (scripts/serve.mjs, porta 8000)
 
 ## Flusso di creazione
 
-All'avvio la sidebar mostra **Rooms** e sopra la griglia compare una guida in 4 step:
+All'avvio la sidebar mostra **Level** e sopra la griglia compare una guida in 4 step:
 
 1. **Draw your first room** — scegli il tool Room e trascina sulla griglia.
 2. **Add some furniture** — apre il tab Objects.
@@ -29,7 +29,7 @@ La guida si chiude con ✕ e torna quando crei un nuovo livello. Il pulsante **L
 ## Offline e font
 
 - `sw.js` fa **cache-first** e precarica tutti gli asset elencati in `ASSETS` (incluso `src/js/render/_tint.js` e i font).
-- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v68`) e ricaricare con Cmd+Shift+R.
+- Dopo ogni modifica a JS/CSS/asset **bumpare `CACHE`** (oggi `casegrid-v69`) e ricaricare con Cmd+Shift+R.
 - I font *Press Start 2P* e *VT323* sono **self-hosted** in `assets/fonts/` (subset latin, woff2, licenza OFL in `assets/fonts/OFL-*.txt`): nessuna richiesta a Google Fonts, l'app è identica offline.
 
 ## Architettura
@@ -67,12 +67,11 @@ Ogni pulsante ha un tooltip; i gruppi sono tool di pittura, marker dei muri e zo
 
 | Tool | Cosa fa |
 |---|---|
-| Select | Ferma la pittura; serve per spostare o ispezionare la griglia. |
+| Pan | Ferma la pittura; serve per spostare la griglia senza modificare (anche modalità sicura su touch). |
 | Grid | Riporta le celle a griglia normale, togliendo stanza e void. |
 | Void | Scava un buco; rimuove stanza, oggetti, pavimenti e segni. |
-| Room | Dipinge le celle nella stanza selezionata (l'etichetta mostra il nome). |
+| Paint | Dipinge la stanza o il pavimento selezionato nella sidebar; l'etichetta mostra il target attivo. |
 | Wand | Riempie un'area contigua nella stanza selezionata. |
-| Floor | Dipinge il pavimento scelto nel tab Rooms. |
 | Window | Clicca sul bordo di una cella per aggiungere o togliere una finestra. |
 | Door | Clicca sul bordo di una cella per aggiungere o togliere una porta. |
 | Rotate / Mirror | Compare per gli oggetti rotabili o specchiabili (tasti R / M). |
@@ -240,7 +239,8 @@ node scripts/generate-assets.mjs --sheet  # aggiunge un contact sheet di antepri
 - Difficoltà: very easy / easy / medium / hard / expert.
 - Oggetti multi-cella: tappeto e tavolo = autotile; letto/telo = rotabili (R+M); auto/bus = fissi orizzontali.
 - Acqua = tile unica con flag calpestabile/sì-no.
-- Sidebar edit: 4 tab (Level · Rooms · Objects · Characters).
+- Sidebar edit: 4 tab (Level · Rooms · Objects · Characters); si apre su Level.
+- Toolbar: Pan (sposta senza modificare) e Paint (stanza o pavimento selezionato) più Grid, Void, Wand, Window e Door.
 - Flusso di creazione guidato a 4 step + livello demo *The Manor Case*.
 - "Chair" → **"Armchair"** (label UI); l'id resta `chair` e `objectById` accetta alias legacy `chair`/`Chair`.
 - Setting **classic / medieval** con stanze nobili e classi personaggio (noble/villager/knight).

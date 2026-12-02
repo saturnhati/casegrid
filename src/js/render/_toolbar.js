@@ -1,5 +1,5 @@
 import { store, roomById } from '../state/index.js';
-import { objectById } from '../defaults/index.js';
+import { objectById, FLOOR_PATTERNS } from '../defaults/index.js';
 import { esc } from './_util.js';
 
 function toolBtn(type, label, active, title) {
@@ -21,6 +21,10 @@ export function renderToolbar() {
     const t = store.tool;
     const selectedRoom = roomById(doc, store.selectedRoomId);
     const roomLabel = selectedRoom ? `Room: ${esc(selectedRoom.name)}` : 'Room';
+    const floorPattern = FLOOR_PATTERNS.find((p) => p.id === store.floorType);
+    const floorLabel = store.floorType === null ? 'Floor: Remove' : store.floorType === 'water' ? 'Floor: Water' : `Floor: ${floorPattern ? floorPattern.label : 'Floor'}`;
+    const paintLabel = store.paintMode === 'floor' ? floorLabel : roomLabel;
+    const paintActive = t.type === 'room' || t.type === 'floor';
     const rotateArrows = ['↑', '→', '↓', '←'];
     const activeObj = t.type === 'object' ? objectById(t.objectType) : null;
     let rotControls = '';
@@ -32,12 +36,11 @@ export function renderToolbar() {
     }
     bar.innerHTML = `
       <div class="tool-group">
-        ${toolBtn('select', '⟲ Select', t.type === 'select', 'Select: stop painting and pan or inspect the grid')}
+        ${toolBtn('select', '✥ Pan', t.type === 'select', 'Pan: move or inspect the grid without drawing')}
         ${toolBtn('grid', '▢ Grid', t.type === 'grid', 'Grid: restore plain cells, clearing room and void')}
         ${toolBtn('void', '⛶ Void', t.type === 'void', 'Void: carve a hole; removes room, objects, floors and marks')}
-        ${toolBtn('room', `▦ <span class="tool-name">${roomLabel}</span>`, t.type === 'room', `Room: paint cells into ${selectedRoom ? esc(selectedRoom.name) : 'the selected room'}`)}
+        ${toolBtn('paint', `✎ <span class="tool-name">${paintLabel}</span>`, paintActive, `Paint ${paintLabel}; choose a room or floor in the sidebar to switch`)}
         ${toolBtn('wand', '✧ Wand', t.type === 'wand', 'Wand: fill a connected area into the selected room')}
-        ${toolBtn('floor', '▥ Floor', t.type === 'floor', 'Floor: paint the pattern and color chosen in Rooms')}
       </div>
       ${toolSep()}
       <div class="tool-group">

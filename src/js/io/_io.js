@@ -65,7 +65,7 @@ export function loadFromFile(file) {
         store.selectedRoomId = doc.rooms[0] ? doc.rooms[0].id : null;
         store.activeCharacterId = null;
         store.tool = { type: 'select', objectType: null };
-        store.sidebarTab = 'rooms';
+        store.sidebarTab = 'level';
         store.hintDismissed = false;
         resolve();
       } catch (err) {
@@ -89,6 +89,7 @@ export function loadExampleDoc() {
   store.selectedRoomId = store.doc.rooms[0] ? store.doc.rooms[0].id : null;
   store.activeCharacterId = null;
   store.tool = { type: 'select', objectType: null };
-  store.sidebarTab = 'rooms';
+  store.sidebarTab = 'level';
   store.hintDismissed = false;
+  store.paintMode = 'room';
 }
