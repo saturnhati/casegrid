@@ -1,6 +1,6 @@
 # Handoff — Casegrid
 
-Data: **2 dic 2026** — punto di ripartenza per la prossima sessione.
+Data: **3 dic 2026** — punto di ripartenza per la prossima sessione.
 
 ## Come avviare
 
@@ -10,7 +10,7 @@ pnpm dev               # server statico zero-dip (scripts/serve.mjs, porta 8000)
 ```
 
 Non aprire `index.html` direttamente (servono HTTP per i moduli ES e il service worker).
-Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `casegrid-v73`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
+Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `casegrid-v75`) e fare **Cmd+Shift+R** per forzare l'aggiornamento.
 
 ## Stato attuale (funzionante)
 
@@ -88,7 +88,7 @@ Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `caseg
 
 ## Desktop-only gate (2 dic 2026)
 
-- Commit `44b1db6`, cache **`casegrid-v74`**, deployato.
+- Commit `44b1db6`, cache **`casegrid-v74`** all'epoca; ora **`casegrid-v75`**, deployato.
 - L'editor è nascosto su `max-width: 900px`, `max-height: 600px` o
   `(hover: none) and (pointer: coarse)`; al suo posto compare un avviso IT/EN
   che rimanda al desktop.
@@ -96,3 +96,10 @@ Dopo ogni modifica a JS/CSS/asset, **bumpare `CACHE` in `sw.js`** (ora è `caseg
   resta nel codice ma non è raggiungibile.
 - Verificato a 390×844, 844×390, 768×1024, 900×800, 901×800, 1280×900 e
   1280×600, con reload offline.
+
+## Privacy e cache (3 dic 2026)
+
+- Aggiunta `privacy.html`: livelli e impostazioni restano sul dispositivo, nessun cookie,
+  nessun analytics e nessuna richiesta a terze parti.
+- Link `Privacy` nella topbar e nella gate mobile; pagina inclusa nel precache.
+- Cache portata a **`casegrid-v75`**; deploy allineato.
