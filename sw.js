@@ -1,7 +1,8 @@
-const CACHE = 'casegrid-v74';
+const CACHE = 'casegrid-v75';
 const ASSETS = [
   './',
   './manifest.webmanifest',
+  './privacy.html',
   './src/css/index.css',
   './src/css/_base.css',
   './src/css/_layout.css',
